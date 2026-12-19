@@ -1,0 +1,54 @@
+name: Publish LLMR Desktop
+
+on:
+  push:
+    tags:
+      - 'v[0-9]+.[0-9]+.[0-9]+'
+
+permissions:
+  contents: write
+
+jobs:
+  windows:
+    runs-on: windows-2025
+    timeout-minutes: 20
+    defaults:
+      run:
+        shell: pwsh
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@924ae3a1cded613372ab5595356fb5720e22ba16 # v6
+        with:
+          go-version-file: go.mod
+          cache: false
+      - uses: actions/setup-dotnet@26b0ec14cb23fa6904739307f278c14f94c95bf1 # v5
+        with:
+          dotnet-version: '9.0.x'
+      - name: Build and verify Windows package
+        run: |
+          $version = $env:GITHUB_REF_NAME.Substring(1)
+          if ($version -notmatch '^\d+\.\d+\.\d+$') { throw 'Expected a semantic version.' }
+          if (!(Test-Path -LiteralPath "docs/releases/$version.md")) { throw 'Missing release notes.' }
+          ./desktop/package.ps1 -Version $version -OutputDirectory dist
+      - name: Publish assets and verify the downloads
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $tag = $env:GITHUB_REF_NAME
+          $version = $tag.Substring(1)
+          $assets = @("LLMR-Desktop-$version-win-x64.zip", "LLMR-Desktop-Guide.pdf", "SHA256SUMS.txt")
+          $paths = $assets | ForEach-Object { "dist/$_" }
+          gh release create $tag @paths --verify-tag --title "LLMR Desktop $tag" --notes-file "docs/releases/$version.md"
+          if ($LASTEXITCODE) { throw 'Release creation failed.' }
+          gh release download $tag --dir downloaded
+          if ($LASTEXITCODE) { throw 'Could not verify release downloads.' }
+          foreach ($name in $assets) {
+            $remote = Get-FileHash -Algorithm SHA256 -LiteralPath "downloaded/$name"
+            if ($remote.Hash -ne (Get-FileHash -Algorithm SHA256 -LiteralPath "dist/$name").Hash) {
+              throw "Checksum mismatch for $name"
+            }
+            Write-Output "Verified $name $($remote.Hash)"
+          }
+          gh release view $tag --json url,tagName,isDraft,isPrerelease

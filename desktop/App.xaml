@@ -1,0 +1,77 @@
+<Application x:Class="LLMR.Desktop.App" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <Application.Resources>
+    <SolidColorBrush x:Key="Ink" Color="#1C2338"/>
+    <SolidColorBrush x:Key="Quiet" Color="#55627B"/>
+    <SolidColorBrush x:Key="Indigo" Color="#5145D9"/>
+    <SolidColorBrush x:Key="Line" Color="#DFE3EF"/>
+    <DrawingImage x:Key="Logo">
+      <DrawingImage.Drawing><DrawingGroup>
+        <GeometryDrawing Brush="#5145D9"><GeometryDrawing.Geometry>
+          <RectangleGeometry Rect="0,0,64,64" RadiusX="13" RadiusY="13"/>
+        </GeometryDrawing.Geometry></GeometryDrawing>
+        <GeometryDrawing Geometry="M19,32 L30,32 L43,19 M30,32 L43,45">
+          <GeometryDrawing.Pen><Pen Brush="White" Thickness="3.5" LineJoin="Round"/></GeometryDrawing.Pen>
+        </GeometryDrawing>
+        <GeometryDrawing Geometry="M10,32 A4,4 0 1 0 18,32 A4,4 0 1 0 10,32 M42,16 A4,4 0 1 0 50,16 A4,4 0 1 0 42,16 M42,48 A4,4 0 1 0 50,48 A4,4 0 1 0 42,48">
+          <GeometryDrawing.Pen><Pen Brush="White" Thickness="3.5"/></GeometryDrawing.Pen>
+        </GeometryDrawing>
+        <GeometryDrawing Brush="White"><GeometryDrawing.Geometry><EllipseGeometry Center="30,32" RadiusX="5" RadiusY="5"/></GeometryDrawing.Geometry></GeometryDrawing>
+      </DrawingGroup></DrawingImage.Drawing>
+    </DrawingImage>
+    <Style TargetType="TextBlock">
+      <Setter Property="TextWrapping" Value="Wrap"/>
+    </Style>
+    <Style TargetType="Button">
+      <Setter Property="Foreground" Value="{StaticResource Ink}"/>
+      <Setter Property="Background" Value="White"/>
+      <Setter Property="BorderBrush" Value="{StaticResource Line}"/>
+      <Setter Property="BorderThickness" Value="1"/>
+      <Setter Property="FontWeight" Value="SemiBold"/>
+      <Setter Property="Padding" Value="13,8"/>
+      <Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="Template">
+        <Setter.Value><ControlTemplate TargetType="Button">
+          <Border x:Name="Box" Background="{TemplateBinding Background}" CornerRadius="7" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" Padding="{TemplateBinding Padding}">
+            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" RecognizesAccessKey="True"/>
+          </Border>
+          <ControlTemplate.Triggers>
+            <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Box" Property="BorderBrush" Value="#8075EC"/><Setter TargetName="Box" Property="Opacity" Value=".82"/></Trigger>
+            <Trigger Property="IsPressed" Value="True"><Setter TargetName="Box" Property="Opacity" Value=".66"/></Trigger>
+            <Trigger Property="IsEnabled" Value="False"><Setter TargetName="Box" Property="Opacity" Value=".44"/></Trigger>
+          </ControlTemplate.Triggers>
+        </ControlTemplate></Setter.Value>
+      </Setter>
+    </Style>
+    <Style x:Key="Action" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
+      <Setter Property="Background" Value="{StaticResource Indigo}"/>
+      <Setter Property="BorderBrush" Value="{StaticResource Indigo}"/>
+      <Setter Property="Foreground" Value="White"/>
+    </Style>
+    <Style x:Key="Link" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
+      <Setter Property="Foreground" Value="{StaticResource Indigo}"/>
+      <Setter Property="BorderBrush" Value="Transparent"/>
+      <Setter Property="Background" Value="Transparent"/>
+      <Setter Property="Padding" Value="9,6"/>
+    </Style>
+    <Style TargetType="ComboBox">
+      <Setter Property="Padding" Value="8,6"/>
+      <Setter Property="MinHeight" Value="32"/>
+      <Setter Property="Foreground" Value="{StaticResource Ink}"/>
+    </Style>
+    <Style TargetType="TextBox">
+      <Setter Property="Foreground" Value="{StaticResource Ink}"/>
+      <Setter Property="BorderBrush" Value="{StaticResource Line}"/>
+      <Setter Property="Padding" Value="8,7"/>
+      <Setter Property="SelectionBrush" Value="{StaticResource Indigo}"/>
+    </Style>
+    <Style x:Key="Small" TargetType="TextBlock" BasedOn="{StaticResource {x:Type TextBlock}}">
+      <Setter Property="Foreground" Value="{StaticResource Quiet}"/>
+      <Setter Property="FontSize" Value="13"/>
+      <Setter Property="LineHeight" Value="20"/>
+    </Style>
+    <Style x:Key="Title" TargetType="TextBlock" BasedOn="{StaticResource {x:Type TextBlock}}">
+      <Setter Property="FontSize" Value="23"/>
+      <Setter Property="FontWeight" Value="SemiBold"/>
+    </Style>
+  </Application.Resources>
+</Application>

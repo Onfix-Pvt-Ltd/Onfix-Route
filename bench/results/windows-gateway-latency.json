@@ -1,0 +1,951 @@
+{
+  "schema": "llmr.latency-series.v1",
+  "description": "Scripted loopback. Before and after the Phase 12 forwarding and receipt changes. Diagnostic runs were collected between the two full series. All stages used the same gateway latency harness.",
+  "blocks": [
+    {
+      "stage": "before",
+      "schema": "llmr.latency-runs.v1",
+      "platform": "windows-amd64",
+      "go": "go version go1.24.5 windows/amd64",
+      "logical_processors": 16,
+      "release": "0.12.0-dev",
+      "runs": [
+        {
+          "schema": "llmr.latency.v1",
+          "preset": "standard",
+          "bytes": 4096,
+          "deployments": 20,
+          "rate": 100,
+          "count": 500,
+          "clock": "QueryPerformanceCounter",
+          "direct": {
+            "cold_ms": 1.568,
+            "sent": 500,
+            "errors": 0,
+            "on_time": 500,
+            "attempts": 500,
+            "rps": 100.35648631067278,
+            "first": {
+              "p50": 0.67,
+              "p95": 0.878,
+              "p99": 1.15
+            },
+            "total": {
+              "p50": 0.799,
+              "p95": 0.992,
+              "p99": 1.37
+            },
+            "lag": {
+              "p50": 0.18200000000001637,
+              "p95": 0.6570000000001528,
+              "p99": 0.8710000000000946
+            },
+            "cpu_seconds": 0.6499850999999999,
+            "alloc_bytes": 23171496
+          },
+          "gateway": {
+            "cold_ms": 1.833,
+            "sent": 500,
+            "errors": 0,
+            "on_time": 500,
+            "attempts": 500,
+            "rps": 100.17582861438397,
+            "first": {
+              "p50": 1.138,
+              "p95": 1.769,
+              "p99": 2.096
+            },
+            "total": {
+              "p50": 1.316,
+              "p95": 1.981,
+              "p99": 2.255
+            },
+            "lag": {
+              "p50": 0.3140000000000782,
+              "p95": 0.7490000000000236,
+              "p99": 1.0650000000000546
+            },
+            "cpu_seconds": 3.0630363999999997,
+            "alloc_bytes": 62500816
+          },
+          "delta_p95_ms": 0.8909999999999999,
+          "valid": true
+        },
+        {
+          "schema": "llmr.latency.v1",
+          "preset": "standard",
+          "bytes": 4096,
+          "deployments": 20,
+          "rate": 100,
+          "count": 500,
+          "clock": "QueryPerformanceCounter",
+          "direct": {
+            "cold_ms": 0.869,
+            "sent": 500,
+            "errors": 0,
+            "on_time": 500,
+            "attempts": 500,
+            "rps": 100.36690124418827,
+            "first": {
+              "p50": 0.727,
+              "p95": 1.045,
+              "p99": 1.311
+            },
+            "total": {
+              "p50": 0.852,
+              "p95": 1.149,
+              "p99": 1.44
+            },
+            "lag": {
+              "p50": 0.011000000000024102,
+              "p95": 0.5090000000000146,
+              "p99": 0.6219999999999573
+            },
+            "cpu_seconds": 0.7070149000000017,
+            "alloc_bytes": 23905376
+          },
+          "gateway": {
+            "cold_ms": 1.338,
+            "sent": 500,
+            "errors": 0,
+            "on_time": 500,
+            "attempts": 500,
+            "rps": 100.18148878508305,
+            "first": {
+              "p50": 1.183,
+              "p95": 1.825,
+              "p99": 2.167
+            },
+            "total": {
+              "p50": 1.36,
+              "p95": 2.033,
+              "p99": 2.321
+            },
+            "lag": {
+              "p50": 0.1769999999999925,
+              "p95": 0.55600000000004,
+              "p99": 0.6639999999999873
+            },
+            "cpu_seconds": 3.097205099999999,
+            "alloc_bytes": 65317080
+          },
+          "delta_p95_ms": 0.78,
+          "valid": true
+        },
+        {
+          "schema": "llmr.latency.v1",
+          "preset": "standard",
+          "bytes": 4096,
+          "deployments": 20,
+          "rate": 100,
+          "count": 500,
+          "clock": "QueryPerformanceCounter",
+          "direct": {
+            "cold_ms": 0.828,
+            "sent": 500,
+            "errors": 0,
+            "on_time": 500,
+            "attempts": 500,
+            "rps": 100.37848712354806,
+            "first": {
+              "p50": 0.673,
+              "p95": 0.87,
+              "p99": 1.217
+            },
+            "total": {
+              "p50": 0.805,
+              "p95": 1.004,
+              "p99": 1.369
+            },
+            "lag": {
+              "p50": 0.08600000000001273,
+              "p95": 0.4789999999999992,
+              "p99": 0.6580000000000155
+            },
+            "cpu_seconds": 0.5857836999999986,
+            "alloc_bytes": 24348368
+          },
+          "gateway": {
+            "cold_ms": 1.319,
+            "sent": 500,
+            "errors": 0,
+            "on_time": 500,
+            "attempts": 500,
+            "rps": 100.20710805091964,
+            "first": {
+              "p50": 1.118,
+              "p95": 1.821,
+              "p99": 2.098
+            },
+            "total": {
+              "p50": 1.302,
+              "p95": 2.002,
+              "p99": 2.281
+            },
+            "lag": {
+              "p50": 0.15599999999994907,
+              "p95": 0.5119999999999436,
+              "p99": 0.6660000000001673
+            },
+            "cpu_seconds": 3.1035608000000003,
+            "alloc_bytes": 64634464
+          },
+          "delta_p95_ms": 0.951,
+          "valid": true
+        },
+        {
+          "schema": "llmr.latency.v1",
+          "preset": "large",
+          "bytes": 131072,
+          "deployments": 20,
+          "rate": 100,
+          "count": 150,
+          "clock": "QueryPerformanceCounter",
+          "direct": {
+            "cold_ms": 1.448,
+            "sent": 150,
+            "errors": 0,
+            "on_time": 150,
+            "attempts": 150,
+            "rps": 101.17559293956242,
+            "first": {
+              "p50": 0.968,
+              "p95": 1.599,
+              "p99": 1.812
+            },
+            "total": {
+              "p50": 1.073,
+              "p95": 1.724,
+              "p99": 1.923
+            },
+            "lag": {
+              "p50": 0.3229999999999791,
+              "p95": 0.6000000000000014,
+              "p99": 0.8719999999999573
+            },
+            "cpu_seconds": 0.34162990000000093,
+            "alloc_bytes": 93611816
+          },
+          "gateway": {
+            "cold_ms": 6.365,
+            "sent": 150,
+            "errors": 0,
+            "on_time": 150,
+            "attempts": 150,
+            "rps": 100.17503918513616,
+            "first": {
+              "p50": 5.142,
+              "p95": 6.414,
+              "p99": 7.681
+            },
+            "total": {
+              "p50": 5.302,
+              "p95": 6.616,
+              "p99": 8.063
+            },
+            "lag": {
+              "p50": 0.04599999999999227,
+              "p95": 0.4200000000000159,
+              "p99": 0.5099999999999909
+            },
+            "cpu_seconds": 1.6292514999999987,
+            "alloc_bytes": 301806032
+          },
+          "delta_p95_ms": 4.8149999999999995,
+          "valid": true
+        },
+        {
+          "schema": "llmr.latency.v1",
+          "preset": "long",
+          "bytes": 1048576,
+          "deployments": 20,
+          "rate": 100,
+          "count": 100,
+          "clock": "QueryPerformanceCounter",
+          "direct": {
+            "cold_ms": 2.742,
+            "sent": 100,
+            "errors": 0,
+            "on_time": 100,
+            "attempts": 100,
+            "rps": 101.50017255029334,
+            "first": {
+              "p50": 2.325,
+              "p95": 2.782,
+              "p99": 2.867
+            },
+            "total": {
+              "p50": 2.397,
+              "p95": 2.858,
+              "p99": 2.964
+            },
+            "lag": {
+              "p50": 0.20199999999999818,
+              "p95": 0.5129999999999768,
+              "p99": 0.7250000000000227
+            },
+            "cpu_seconds": 0.446308700000003,
+            "alloc_bytes": 536453160
+          },
+          "gateway": {
+            "cold_ms": 30.078,
+            "sent": 100,
+            "errors": 0,
+            "on_time": 100,
+            "attempts": 100,
+            "rps": 93.27810026089885,
+            "first": {
+              "p50": 50.081,
+              "p95": 63.29,
+              "p99": 64.832
+            },
+            "total": {
+              "p50": 50.23,
+              "p95": 63.382,
+              "p99": 64.918
+            },
+            "lag": {
+              "p50": 0.1670000000000016,
+              "p95": 0.6239999999999952,
+              "p99": 2.4839999999999804
+            },
+            "cpu_seconds": 5.452662199999999,
+            "alloc_bytes": 1785315000
+          },
+          "delta_p95_ms": 60.507999999999996,
+          "valid": true
+        },
+        {
+          "schema": "llmr.latency.v1",
+          "preset": "burst",
+          "bytes": 4096,
+          "deployments": 20,
+          "rate": 1000,
+          "count": 500,
+          "clock": "QueryPerformanceCounter",
+          "direct": {
+            "cold_ms": 0.917,
+            "sent": 500,
+            "errors": 0,
+            "on_time": 500,
+            "attempts": 500,
+            "rps": 1002.7756830907953,
+            "first": {
+              "p50": 0.471,
+              "p95": 0.747,
+              "p99": 1.074
+            },
+            "total": {
+              "p50": 0.589,
+              "p95": 0.881,
+              "p99": 1.266
+            },
+            "lag": {
+              "p50": 0,
+              "p95": 0.4089999999999918,
+              "p99": 0.9900000000000091
+            },
+            "cpu_seconds": 0.5939224999999979,
+            "alloc_bytes": 26972160
+          },
+          "gateway": {
+            "cold_ms": 1.951,
+            "sent": 500,
+            "errors": 174,
+            "on_time": 326,
+            "attempts": 326,
+            "rps": 179.68946793728065,
+            "first": {
+              "p50": 1.062,
+              "p95": 1.971,
+              "p99": 4.479
+            },
+            "total": {
+              "p50": 1.243,
+              "p95": 2.164,
+              "p99": 4.551
+            },
+            "lag": {
+              "p50": 159.68599999999998,
+              "p95": 463.462,
+              "p99": 483.586
+            },
+            "cpu_seconds": 2.5248942999999997,
+            "alloc_bytes": 62576888
+          },
+          "delta_p95_ms": null,
+          "valid": false
+        }
+      ]
+    },
+    {
+      "stage": "diagnostic",
+      "schema": "llmr.latency-runs.v1",
+      "platform": "windows-amd64",
+      "go": "go version go1.24.5 windows/amd64",
+      "logical_processors": 16,
+      "release": "0.12.0-dev",
+      "runs": [
+        {
+          "schema": "llmr.latency.v1",
+          "preset": "burst",
+          "bytes": 4096,
+          "deployments": 20,
+          "rate": 1000,
+          "count": 500,
+          "clock": "QueryPerformanceCounter",
+          "direct": {
+            "cold_ms": 1.281,
+            "sent": 500,
+            "errors": 0,
+            "on_time": 500,
+            "attempts": 500,
+            "rps": 1004.245951884568,
+            "first": {
+              "p50": 0.482,
+              "p95": 0.756,
+              "p99": 1.017
+            },
+            "total": {
+              "p50": 0.601,
+              "p95": 0.876,
+              "p99": 1.146
+            },
+            "lag": {
+              "p50": 0,
+              "p95": 0.02,
+              "p99": 0.6800000000000068
+            },
+            "cpu_seconds": 0.3784207999999999,
+            "alloc_bytes": 25498280
+          },
+          "gateway": {
+            "cold_ms": 2.216,
+            "sent": 500,
+            "errors": 0,
+            "on_time": 500,
+            "attempts": 500,
+            "rps": 973.5183556369991,
+            "first": {
+              "p50": 1.337,
+              "p95": 2.194,
+              "p99": 2.6
+            },
+            "total": {
+              "p50": 1.52,
+              "p95": 2.388,
+              "p99": 2.728
+            },
+            "lag": {
+              "p50": 0,
+              "p95": 0.5500000000000114,
+              "p99": 0.9259999999999999
+            },
+            "cpu_seconds": 1.6103215,
+            "alloc_bytes": 91118304
+          },
+          "delta_p95_ms": 1.438,
+          "valid": true
+        },
+        {
+          "schema": "llmr.latency.v1",
+          "preset": "long",
+          "bytes": 1048576,
+          "deployments": 20,
+          "rate": 100,
+          "count": 100,
+          "clock": "QueryPerformanceCounter",
+          "direct": {
+            "cold_ms": 3.32,
+            "sent": 100,
+            "errors": 0,
+            "on_time": 100,
+            "attempts": 100,
+            "rps": 101.52418255266313,
+            "first": {
+              "p50": 2.343,
+              "p95": 2.983,
+              "p99": 3.482
+            },
+            "total": {
+              "p50": 2.456,
+              "p95": 3.05,
+              "p99": 3.694
+            },
+            "lag": {
+              "p50": 0,
+              "p95": 0.30000000000001137,
+              "p99": 0.38700000000000045
+            },
+            "cpu_seconds": 0.5232754999999991,
+            "alloc_bytes": 536405848
+          },
+          "gateway": {
+            "cold_ms": 35.497,
+            "sent": 100,
+            "errors": 0,
+            "on_time": 100,
+            "attempts": 100,
+            "rps": 94.20364944937967,
+            "first": {
+              "p50": 34.008,
+              "p95": 44.998,
+              "p99": 53.348
+            },
+            "total": {
+              "p50": 34.11,
+              "p95": 45.141,
+              "p99": 53.453
+            },
+            "lag": {
+              "p50": 0.1629999999999967,
+              "p95": 0.6960000000000015,
+              "p99": 1.5840000000000032
+            },
+            "cpu_seconds": 4.0181206000000005,
+            "alloc_bytes": 1173620808
+          },
+          "delta_p95_ms": 42.015,
+          "valid": true
+        },
+        {
+          "schema": "llmr.latency.v1",
+          "preset": "burst",
+          "bytes": 4096,
+          "deployments": 20,
+          "rate": 1000,
+          "count": 500,
+          "clock": "QueryPerformanceCounter",
+          "direct": {
+            "cold_ms": 0.865,
+            "sent": 500,
+            "errors": 0,
+            "on_time": 500,
+            "attempts": 500,
+            "rps": 1000.9809613421153,
+            "first": {
+              "p50": 0.479,
+              "p95": 0.793,
+              "p99": 1.146
+            },
+            "total": {
+              "p50": 0.597,
+              "p95": 0.899,
+              "p99": 1.254
+            },
+            "lag": {
+              "p50": 0.0759999999999934,
+              "p95": 0.7379999999999995,
+              "p99": 1.2590000000000003
+            },
+            "cpu_seconds": 0.4061111000000004,
+            "alloc_bytes": 27183728
+          },
+          "gateway": {
+            "cold_ms": 2.21,
+            "sent": 500,
+            "errors": 0,
+            "on_time": 500,
+            "attempts": 500,
+            "rps": 974.5771796905912,
+            "first": {
+              "p50": 1.393,
+              "p95": 2.217,
+              "p99": 2.607
+            },
+            "total": {
+              "p50": 1.582,
+              "p95": 2.425,
+              "p99": 2.855
+            },
+            "lag": {
+              "p50": 0.1910000000000025,
+              "p95": 0.7090000000000032,
+              "p99": 1.441999999999993
+            },
+            "cpu_seconds": 1.6561392999999995,
+            "alloc_bytes": 92236112
+          },
+          "delta_p95_ms": 1.424,
+          "valid": true
+        }
+      ]
+    },
+    {
+      "stage": "after",
+      "schema": "llmr.latency-runs.v1",
+      "platform": "windows-amd64",
+      "go": "go version go1.24.5 windows/amd64",
+      "logical_processors": 16,
+      "release": "0.12.0-dev",
+      "runs": [
+        {
+          "schema": "llmr.latency.v1",
+          "preset": "standard",
+          "bytes": 4096,
+          "deployments": 20,
+          "rate": 100,
+          "count": 500,
+          "clock": "QueryPerformanceCounter",
+          "direct": {
+            "cold_ms": 1.35,
+            "sent": 500,
+            "errors": 0,
+            "on_time": 500,
+            "attempts": 500,
+            "rps": 100.36222735095507,
+            "first": {
+              "p50": 0.741,
+              "p95": 0.975,
+              "p99": 1.234
+            },
+            "total": {
+              "p50": 0.857,
+              "p95": 1.09,
+              "p99": 1.392
+            },
+            "lag": {
+              "p50": 0,
+              "p95": 0.3809999999998581,
+              "p99": 0.5229999999999109
+            },
+            "cpu_seconds": 0.7257385999999997,
+            "alloc_bytes": 24118864
+          },
+          "gateway": {
+            "cold_ms": 2.736,
+            "sent": 500,
+            "errors": 0,
+            "on_time": 500,
+            "attempts": 500,
+            "rps": 100.18522243924568,
+            "first": {
+              "p50": 1.398,
+              "p95": 2.011,
+              "p99": 2.364
+            },
+            "total": {
+              "p50": 1.563,
+              "p95": 2.252,
+              "p99": 2.509
+            },
+            "lag": {
+              "p50": 0.1790000000000873,
+              "p95": 0.4830000000001746,
+              "p99": 0.6309999999999718
+            },
+            "cpu_seconds": 3.1714363000000003,
+            "alloc_bytes": 69740928
+          },
+          "delta_p95_ms": 1.036,
+          "valid": true
+        },
+        {
+          "schema": "llmr.latency.v1",
+          "preset": "standard",
+          "bytes": 4096,
+          "deployments": 20,
+          "rate": 100,
+          "count": 500,
+          "clock": "QueryPerformanceCounter",
+          "direct": {
+            "cold_ms": 0.824,
+            "sent": 500,
+            "errors": 0,
+            "on_time": 500,
+            "attempts": 500,
+            "rps": 100.36381884330697,
+            "first": {
+              "p50": 0.737,
+              "p95": 0.993,
+              "p99": 1.364
+            },
+            "total": {
+              "p50": 0.853,
+              "p95": 1.087,
+              "p99": 1.462
+            },
+            "lag": {
+              "p50": 0,
+              "p95": 0.3810000000000855,
+              "p99": 0.5520000000001346
+            },
+            "cpu_seconds": 0.6564839999999998,
+            "alloc_bytes": 24473088
+          },
+          "gateway": {
+            "cold_ms": 2.08,
+            "sent": 500,
+            "errors": 0,
+            "on_time": 500,
+            "attempts": 500,
+            "rps": 100.20586292479268,
+            "first": {
+              "p50": 1.415,
+              "p95": 2.166,
+              "p99": 2.359
+            },
+            "total": {
+              "p50": 1.576,
+              "p95": 2.348,
+              "p99": 2.556
+            },
+            "lag": {
+              "p50": 0.22700000000008913,
+              "p95": 0.5490000000000066,
+              "p99": 0.6770000000000209
+            },
+            "cpu_seconds": 3.2266572999999994,
+            "alloc_bytes": 74166624
+          },
+          "delta_p95_ms": 1.173,
+          "valid": true
+        },
+        {
+          "schema": "llmr.latency.v1",
+          "preset": "standard",
+          "bytes": 4096,
+          "deployments": 20,
+          "rate": 100,
+          "count": 500,
+          "clock": "QueryPerformanceCounter",
+          "direct": {
+            "cold_ms": 0.915,
+            "sent": 500,
+            "errors": 0,
+            "on_time": 500,
+            "attempts": 500,
+            "rps": 100.36901672689811,
+            "first": {
+              "p50": 0.79,
+              "p95": 1.184,
+              "p99": 1.516
+            },
+            "total": {
+              "p50": 0.888,
+              "p95": 1.319,
+              "p99": 1.581
+            },
+            "lag": {
+              "p50": 0,
+              "p95": 0.5039999999999054,
+              "p99": 0.6979999999999791
+            },
+            "cpu_seconds": 0.6614439999999995,
+            "alloc_bytes": 24199456
+          },
+          "gateway": {
+            "cold_ms": 1.476,
+            "sent": 500,
+            "errors": 0,
+            "on_time": 500,
+            "attempts": 500,
+            "rps": 100.15120829428271,
+            "first": {
+              "p50": 1.359,
+              "p95": 2.117,
+              "p99": 3.019
+            },
+            "total": {
+              "p50": 1.514,
+              "p95": 2.269,
+              "p99": 3.195
+            },
+            "lag": {
+              "p50": 0.13299999999981083,
+              "p95": 0.5289999999999964,
+              "p99": 0.6240000000000236
+            },
+            "cpu_seconds": 3.1591655000000003,
+            "alloc_bytes": 71130392
+          },
+          "delta_p95_ms": 0.933,
+          "valid": true
+        },
+        {
+          "schema": "llmr.latency.v1",
+          "preset": "large",
+          "bytes": 131072,
+          "deployments": 20,
+          "rate": 100,
+          "count": 150,
+          "clock": "QueryPerformanceCounter",
+          "direct": {
+            "cold_ms": 1.471,
+            "sent": 150,
+            "errors": 0,
+            "on_time": 150,
+            "attempts": 150,
+            "rps": 101.23575106803717,
+            "first": {
+              "p50": 1.021,
+              "p95": 1.704,
+              "p99": 1.824
+            },
+            "total": {
+              "p50": 1.135,
+              "p95": 1.819,
+              "p99": 1.906
+            },
+            "lag": {
+              "p50": 0,
+              "p95": 0.382000000000005,
+              "p99": 0.6429999999999723
+            },
+            "cpu_seconds": 0.3444024999999993,
+            "alloc_bytes": 93308112
+          },
+          "gateway": {
+            "cold_ms": 6.964,
+            "sent": 150,
+            "errors": 0,
+            "on_time": 150,
+            "attempts": 150,
+            "rps": 100.35109503114897,
+            "first": {
+              "p50": 4.411,
+              "p95": 5.318,
+              "p99": 5.931
+            },
+            "total": {
+              "p50": 4.589,
+              "p95": 5.478,
+              "p99": 6.024
+            },
+            "lag": {
+              "p50": 0,
+              "p95": 0.3669999999999618,
+              "p99": 0.4149999999999636
+            },
+            "cpu_seconds": 1.4869009000000002,
+            "alloc_bytes": 229244248
+          },
+          "delta_p95_ms": 3.614,
+          "valid": true
+        },
+        {
+          "schema": "llmr.latency.v1",
+          "preset": "long",
+          "bytes": 1048576,
+          "deployments": 20,
+          "rate": 100,
+          "count": 100,
+          "clock": "QueryPerformanceCounter",
+          "direct": {
+            "cold_ms": 3.458,
+            "sent": 100,
+            "errors": 0,
+            "on_time": 100,
+            "attempts": 100,
+            "rps": 101.59720973423185,
+            "first": {
+              "p50": 2.349,
+              "p95": 2.777,
+              "p99": 11.283
+            },
+            "total": {
+              "p50": 2.476,
+              "p95": 2.887,
+              "p99": 11.32
+            },
+            "lag": {
+              "p50": 0,
+              "p95": 0.030000000000001137,
+              "p99": 0.07600000000002183
+            },
+            "cpu_seconds": 0.46806149999999747,
+            "alloc_bytes": 536440880
+          },
+          "gateway": {
+            "cold_ms": 24.635,
+            "sent": 100,
+            "errors": 0,
+            "on_time": 100,
+            "attempts": 100,
+            "rps": 95.15037574421902,
+            "first": {
+              "p50": 34.449,
+              "p95": 44.02,
+              "p99": 53.923
+            },
+            "total": {
+              "p50": 34.756,
+              "p95": 44.42,
+              "p99": 54.001
+            },
+            "lag": {
+              "p50": 0,
+              "p95": 0.5509999999999877,
+              "p99": 1.2059999999999889
+            },
+            "cpu_seconds": 3.963992700000002,
+            "alloc_bytes": 1173542840
+          },
+          "delta_p95_ms": 41.243,
+          "valid": true
+        },
+        {
+          "schema": "llmr.latency.v1",
+          "preset": "burst",
+          "bytes": 4096,
+          "deployments": 20,
+          "rate": 1000,
+          "count": 500,
+          "clock": "QueryPerformanceCounter",
+          "direct": {
+            "cold_ms": 0.882,
+            "sent": 500,
+            "errors": 0,
+            "on_time": 500,
+            "attempts": 500,
+            "rps": 999.2605471950757,
+            "first": {
+              "p50": 0.482,
+              "p95": 0.955,
+              "p99": 1.44
+            },
+            "total": {
+              "p50": 0.6,
+              "p95": 1.112,
+              "p99": 1.571
+            },
+            "lag": {
+              "p50": 0,
+              "p95": 0.7249999999999943,
+              "p99": 1.3229999999999933
+            },
+            "cpu_seconds": 0.38565230000000383,
+            "alloc_bytes": 29137552
+          },
+          "gateway": {
+            "cold_ms": 1.381,
+            "sent": 500,
+            "errors": 0,
+            "on_time": 500,
+            "attempts": 500,
+            "rps": 975.2995632608556,
+            "first": {
+              "p50": 1.351,
+              "p95": 2.099,
+              "p99": 2.44
+            },
+            "total": {
+              "p50": 1.542,
+              "p95": 2.24,
+              "p99": 2.72
+            },
+            "lag": {
+              "p50": 0,
+              "p95": 0.2779999999999916,
+              "p99": 1.2409999999999997
+            },
+            "cpu_seconds": 1.5719569999999976,
+            "alloc_bytes": 93573456
+          },
+          "delta_p95_ms": 1.1440000000000001,
+          "valid": true
+        }
+      ]
+    }
+  ]
+}

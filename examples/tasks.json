@@ -1,0 +1,23 @@
+{
+  "cap_micro_usd": 1000000,
+  "first_ms": 10000,
+  "completion_ms": 60000,
+  "max_tokens": 512,
+  "models": [
+    {
+      "name": "Gateway",
+      "base_url": "http://127.0.0.1:8787/v1",
+      "model": "auto",
+      "key_env": "LLMR_KEY",
+      "input_usd_per_million": 1,
+      "output_usd_per_million": 3
+    },
+    {
+      "name": "Direct",
+      "base_url": "http://127.0.0.1:11434/v1",
+      "model": "replace-with-local-model-id",
+      "input_usd_per_million": 1,
+      "output_usd_per_million": 3
+    }
+  ]
+}

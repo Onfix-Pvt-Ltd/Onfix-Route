@@ -1,0 +1,85 @@
+.studio-source-stage {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  isolation: isolate;
+  overflow: hidden;
+  background: white;
+}
+
+.studio-source-stage #studio-code,
+#studio-syntax {
+  box-sizing: border-box;
+  padding: 14px 12px;
+  margin: 0;
+  border: 0;
+  font: 400 13px/22px var(--mono);
+  font-variant-ligatures: none;
+  letter-spacing: normal;
+  text-transform: none;
+  tab-size: 2;
+  white-space: pre;
+  unicode-bidi: plaintext;
+  overflow-wrap: normal;
+  word-break: normal;
+}
+
+#studio-syntax {
+  position: absolute;
+  inset: 0 auto auto 0;
+  display: none;
+  width: max-content;
+  max-width: none;
+  max-height: none;
+  overflow: visible;
+  color: #272d49;
+  pointer-events: none;
+  user-select: none;
+}
+
+.studio-source-stage #studio-code {
+  position: relative;
+  display: block;
+  max-height: none;
+  overflow: auto;
+}
+.studio-colored #studio-syntax { display: block; }
+.studio-colored #studio-code { color: transparent; caret-color: #252b43; background: transparent; }
+.studio-colored #studio-code::selection { background: #cecaf0; color: #23203c; }
+.studio-token-keyword { color: #5a42a2; }
+.studio-token-literal { color: #8c411c; }
+.studio-token-string { color: #18634f; }
+.studio-token-comment { color: #647184; }
+#studio-syntax::highlight(studio-find-match) { color: #241d45; background: #dfdbfa; }
+
+#studio-find-bar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 3px;
+  padding: 5px 9px;
+  border-bottom: 1px solid #e1e3ec;
+  background: #f8f8fb;
+}
+#studio-find-bar[hidden] { display: none; }
+#studio-find {
+  flex: 1 1 9em;
+  width: 9em;
+  min-width: 5em;
+  max-width: 24em;
+  padding: 5px 8px;
+  min-height: 32px;
+  border: 1px solid #c8cbd7;
+  border-radius: 4px;
+  font-size: 13px;
+}
+#studio-find-status { margin: 0 2px; color: #555e72; font-size: 12px; }
+#studio-find-bar button { min-width: 30px; padding: 4px; font: 500 16px/1 var(--mono); }
+@media (pointer: coarse) {
+  #studio-find-bar button { min-width: 38px; min-height: 38px; }
+}
+@media (forced-colors: active) {
+  .studio-colored #studio-syntax { display: none; }
+  .studio-colored #studio-code { color: FieldText; background: Field; caret-color: auto; }
+}

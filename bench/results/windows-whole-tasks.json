@@ -1,0 +1,1723 @@
+{
+  "schema": "llmr.tasks.v1",
+  "simulated": true,
+  "first_ms": 2000,
+  "total_ms": 15000,
+  "max_tokens": 512,
+  "cap_micro_usd": 1000000,
+  "ceiling_micro_usd": 933888,
+  "candidate": {
+    "name": "LLMR",
+    "tasks": 24,
+    "correct": 22,
+    "on_time": 24,
+    "successful": 22,
+    "calls": 48,
+    "edits": 12,
+    "total_usd": 0.014207999999999991,
+    "per_success_usd": 0.0006458181818181814,
+    "p95_first_ms": 13.15,
+    "p95_total_ms": 37.88
+  },
+  "baseline": {
+    "name": "Direct",
+    "tasks": 24,
+    "correct": 22,
+    "on_time": 24,
+    "successful": 22,
+    "calls": 48,
+    "edits": 12,
+    "total_usd": 0.014207999999999991,
+    "per_success_usd": 0.0006458181818181814,
+    "p95_first_ms": 0.422,
+    "p95_total_ms": 1.856
+  },
+  "rows": [
+    {
+      "task": "code-01",
+      "title": "Free shipping threshold",
+      "family": "code",
+      "candidate": {
+        "status": "passed",
+        "correct": true,
+        "on_time": true,
+        "success": true,
+        "edits": 1,
+        "first_ms": 7.4879999999999995,
+        "total_ms": 32.361,
+        "cost_usd": 0.0008879999999999999,
+        "turns": [
+          {
+            "action": "read",
+            "first_ms": 7.367,
+            "total_ms": 7.397,
+            "input_tokens": 200,
+            "output_tokens": 32,
+            "cost_usd": 0.000296,
+            "complete": true
+          },
+          {
+            "action": "edit",
+            "first_ms": 12.311,
+            "total_ms": 12.387,
+            "input_tokens": 200,
+            "output_tokens": 32,
+            "cost_usd": 0.000296,
+            "complete": true
+          },
+          {
+            "action": "finish",
+            "first_ms": 11.608,
+            "total_ms": 11.741,
+            "input_tokens": 200,
+            "output_tokens": 32,
+            "cost_usd": 0.000296,
+            "complete": true
+          }
+        ]
+      },
+      "baseline": {
+        "status": "passed",
+        "correct": true,
+        "on_time": true,
+        "success": true,
+        "edits": 1,
+        "first_ms": 1.254,
+        "total_ms": 2.137,
+        "cost_usd": 0.0008879999999999999,
+        "turns": [
+          {
+            "action": "read",
+            "first_ms": 1.226,
+            "total_ms": 1.233,
+            "input_tokens": 200,
+            "output_tokens": 32,
+            "cost_usd": 0.000296,
+            "complete": true
+          },
+          {
+            "action": "edit",
+            "first_ms": 0.31,
+            "total_ms": 0.317,
+            "input_tokens": 200,
+            "output_tokens": 32,
+            "cost_usd": 0.000296,
+            "complete": true
+          },
+          {
+            "action": "finish",
+            "first_ms": 0.264,
+            "total_ms": 0.272,
+            "input_tokens": 200,
+            "output_tokens": 32,
+            "cost_usd": 0.000296,
+            "complete": true
+          }
+        ]
+      }
+    },
+    {
+      "task": "code-02",
+      "title": "Pagination offset",
+      "family": "code",
+      "candidate": {
+        "status": "passed",
+        "correct": true,
+        "on_time": true,
+        "success": true,
+        "edits": 1,
+        "first_ms": 7.6690000000000005,
+        "total_ms": 32.489,
+        "cost_usd": 0.0008879999999999999,
+        "turns": [
+          {
+            "action": "read",
+            "first_ms": 7.65,
+            "total_ms": 7.73,
+            "input_tokens": 200,
+            "output_tokens": 32,
+            "cost_usd": 0.000296,
+            "complete": true
+          },
+          {
+            "action": "edit",
+            "first_ms": 12.881,
+            "total_ms": 12.963,
+            "input_tokens": 200,
+            "output_tokens": 32,
+            "cost_usd": 0.000296,
+            "complete": true
+          },
+          {
+            "action": "finish",
+            "first_ms": 11.281,
+            "total_ms": 11.4,
+            "input_tokens": 200,
+            "output_tokens": 32,
+            "cost_usd": 0.000296,
+            "complete": true
+          }
+        ]
+      },
+      "baseline": {
+        "status": "passed",
+        "correct": true,
+        "on_time": true,
+        "success": true,
+        "edits": 1,
+        "first_ms": 0.328,
+        "total_ms": 1.22,
+        "cost_usd": 0.0008879999999999999,
+        "turns": [
+          {
+            "action": "read",
+            "first_ms": 0.31,
+            "total_ms": 0.315,
+            "input_tokens": 200,
+            "output_tokens": 32,
+            "cost_usd": 0.000296,
+            "complete": true
+          },
+          {
+            "action": "edit",
+            "first_ms": 0.37,
+            "total_ms": 0.376,
+            "input_tokens": 200,
+            "output_tokens": 32,
+            "cost_usd": 0.000296,
+            "complete": true
+          },
+          {
+            "action": "finish",
+            "first_ms": 0.244,
+            "total_ms": 0.252,
+            "input_tokens": 200,
+            "output_tokens": 32,
+            "cost_usd": 0.000296,
+            "complete": true
+          }
+        ]
+      }
+    },
+    {
+      "task": "code-03",
+      "title": "Credential time window",
+      "family": "code",
+      "candidate": {
+        "status": "passed",
+        "correct": true,
+        "on_time": true,
+        "success": true,
+        "edits": 1,
+        "first_ms": 11.581999999999999,
+        "total_ms": 36.587,
+        "cost_usd": 0.0008879999999999999,
+        "turns": [
+          {
+            "action": "read",
+            "first_ms": 11.546,
+            "total_ms": 11.638,
+            "input_tokens": 200,
+            "output_tokens": 32,
+            "cost_usd": 0.000296,
+            "complete": true
+          },
+          {
+            "action": "edit",
+            "first_ms": 13.005,
+            "total_ms": 13.064,
+            "input_tokens": 200,
+            "output_tokens": 32,
+            "cost_usd": 0.000296,
+            "complete": true
+          },
+          {
+            "action": "finish",
+            "first_ms": 11.383,
+            "total_ms": 11.504,
+            "input_tokens": 200,
+            "output_tokens": 32,
+            "cost_usd": 0.000296,
+            "complete": true
+          }
+        ]
+      },
+      "baseline": {
+        "status": "passed",
+        "correct": true,
+        "on_time": true,
+        "success": true,
+        "edits": 1,
+        "first_ms": 0.333,
+        "total_ms": 1.856,
+        "cost_usd": 0.0008879999999999999,
+        "turns": [
+          {
+            "action": "read",
+            "first_ms": 0.304,
+            "total_ms": 0.31,
+            "input_tokens": 200,
+            "output_tokens": 32,
+            "cost_usd": 0.000296,
+            "complete": true
+          },
+          {
+            "action": "edit",
+            "first_ms": 0.575,
+            "total_ms": 0.579,
+            "input_tokens": 200,
+            "output_tokens": 32,
+            "cost_usd": 0.000296,
+            "complete": true
+          },
+          {
+            "action": "finish",
+            "first_ms": 0.326,
+            "total_ms": 0.336,
+            "input_tokens": 200,
+            "output_tokens": 32,
+            "cost_usd": 0.000296,
+            "complete": true
+          }
+        ]
+      }
+    },
+    {
+      "task": "code-04",
+      "title": "Quota admission",
+      "family": "code",
+      "candidate": {
+        "status": "incorrect",
+        "correct": false,
+        "on_time": true,
+        "success": false,
+        "edits": 1,
+        "first_ms": 9.792,
+        "total_ms": 37.88,
+        "cost_usd": 0.0008879999999999999,
+        "turns": [
+          {
+            "action": "read",
+            "first_ms": 9.781,
+            "total_ms": 9.852,
+            "input_tokens": 200,
+            "output_tokens": 32,
+            "cost_usd": 0.000296,
+            "complete": true
+          },
+          {
+            "action": "edit",
+            "first_ms": 13.684,
+            "total_ms": 13.735,
+            "input_tokens": 200,
+            "output_tokens": 32,
+            "cost_usd": 0.000296,
+            "complete": true
+          },
+          {
+            "action": "finish",
+            "first_ms": 13.78,
+            "total_ms": 13.921,
+            "input_tokens": 200,
+            "output_tokens": 32,
+            "cost_usd": 0.000296,
+            "complete": true
+          }
+        ]
+      },
+      "baseline": {
+        "status": "incorrect",
+        "correct": false,
+        "on_time": true,
+        "success": false,
+        "edits": 1,
+        "first_ms": 0.264,
+        "total_ms": 0.932,
+        "cost_usd": 0.0008879999999999999,
+        "turns": [
+          {
+            "action": "read",
+            "first_ms": 0.251,
+            "total_ms": 0.257,
+            "input_tokens": 200,
+            "output_tokens": 32,
+            "cost_usd": 0.000296,
+            "complete": true
+          },
+          {
+            "action": "edit",
+            "first_ms": 0.278,
+            "total_ms": 0.283,
+            "input_tokens": 200,
+            "output_tokens": 32,
+            "cost_usd": 0.000296,
+            "complete": true
+          },
+          {
+            "action": "finish",
+            "first_ms": 0.238,
+            "total_ms": 0.244,
+            "input_tokens": 200,
+            "output_tokens": 32,
+            "cost_usd": 0.000296,
+            "complete": true
+          }
+        ]
+      }
+    },
+    {
+      "task": "code-05",
+      "title": "Queue batch size",
+      "family": "code",
+      "candidate": {
+        "status": "passed",
+        "correct": true,
+        "on_time": true,
+        "success": true,
+        "edits": 1,
+        "first_ms": 11.293000000000001,
+        "total_ms": 35.003,
+        "cost_usd": 0.0008879999999999999,
+        "turns": [
+          {
+            "action": "read",
+            "first_ms": 11.275,
+            "total_ms": 11.326,
+            "input_tokens": 200,
+            "output_tokens": 32,
+            "cost_usd": 0.000296,
+            "complete": true
+          },
+          {
+            "action": "edit",
+            "first_ms": 12.337,
+            "total_ms": 12.426,
+            "input_tokens": 200,
+            "output_tokens": 32,
+            "cost_usd": 0.000296,
+            "complete": true
+          },
+          {
+            "action": "finish",
+            "first_ms": 10.66,
+            "total_ms": 10.844,
+            "input_tokens": 200,
+            "output_tokens": 32,
+            "cost_usd": 0.000296,
+            "complete": true
+          }
+        ]
+      },
+      "baseline": {
+        "status": "passed",
+        "correct": true,
+        "on_time": true,
+        "success": true,
+        "edits": 1,
+        "first_ms": 0.384,
+        "total_ms": 1.803,
+        "cost_usd": 0.0008879999999999999,
+        "turns": [
+          {
+            "action": "read",
+            "first_ms": 0.352,
+            "total_ms": 0.357,
+            "input_tokens": 200,
+            "output_tokens": 32,
+            "cost_usd": 0.000296,
+            "complete": true
+          },
+          {
+            "action": "edit",
+            "first_ms": 0.664,
+            "total_ms": 0.67,
+            "input_tokens": 200,
+            "output_tokens": 32,
+            "cost_usd": 0.000296,
+            "complete": true
+          },
+          {
+            "action": "finish",
+            "first_ms": 0.293,
+            "total_ms": 0.303,
+            "input_tokens": 200,
+            "output_tokens": 32,
+            "cost_usd": 0.000296,
+            "complete": true
+          }
+        ]
+      }
+    },
+    {
+      "task": "code-06",
+      "title": "Discount rounding",
+      "family": "code",
+      "candidate": {
+        "status": "passed",
+        "correct": true,
+        "on_time": true,
+        "success": true,
+        "edits": 1,
+        "first_ms": 7.993,
+        "total_ms": 31.877,
+        "cost_usd": 0.0008879999999999999,
+        "turns": [
+          {
+            "action": "read",
+            "first_ms": 7.977,
+            "total_ms": 8.067,
+            "input_tokens": 200,
+            "output_tokens": 32,
+            "cost_usd": 0.000296,
+            "complete": true
+          },
+          {
+            "action": "edit",
+            "first_ms": 11.828,
+            "total_ms": 11.924,
+            "input_tokens": 200,
+            "output_tokens": 32,
+            "cost_usd": 0.000296,
+            "complete": true
+          },
+          {
+            "action": "finish",
+            "first_ms": 11.414,
+            "total_ms": 11.545,
+            "input_tokens": 200,
+            "output_tokens": 32,
+            "cost_usd": 0.000296,
+            "complete": true
+          }
+        ]
+      },
+      "baseline": {
+        "status": "passed",
+        "correct": true,
+        "on_time": true,
+        "success": true,
+        "edits": 1,
+        "first_ms": 0.31,
+        "total_ms": 0.968,
+        "cost_usd": 0.0008879999999999999,
+        "turns": [
+          {
+            "action": "read",
+            "first_ms": 0.288,
+            "total_ms": 0.294,
+            "input_tokens": 200,
+            "output_tokens": 32,
+            "cost_usd": 0.000296,
+            "complete": true
+          },
+          {
+            "action": "edit",
+            "first_ms": 0.28,
+            "total_ms": 0.284,
+            "input_tokens": 200,
+            "output_tokens": 32,
+            "cost_usd": 0.000296,
+            "complete": true
+          },
+          {
+            "action": "finish",
+            "first_ms": 0.212,
+            "total_ms": 0.223,
+            "input_tokens": 200,
+            "output_tokens": 32,
+            "cost_usd": 0.000296,
+            "complete": true
+          }
+        ]
+      }
+    },
+    {
+      "task": "code-07",
+      "title": "Overlapping bookings",
+      "family": "code",
+      "candidate": {
+        "status": "passed",
+        "correct": true,
+        "on_time": true,
+        "success": true,
+        "edits": 1,
+        "first_ms": 13.15,
+        "total_ms": 36.649,
+        "cost_usd": 0.0008879999999999999,
+        "turns": [
+          {
+            "action": "read",
+            "first_ms": 13.122,
+            "total_ms": 13.173,
+            "input_tokens": 200,
+            "output_tokens": 32,
+            "cost_usd": 0.000296,
+            "complete": true
+          },
+          {
+            "action": "edit",
+            "first_ms": 11.554,
+            "total_ms": 11.611,
+            "input_tokens": 200,
+            "output_tokens": 32,
+            "cost_usd": 0.000296,
+            "complete": true
+          },
+          {
+            "action": "finish",
+            "first_ms": 11.393,
+            "total_ms": 11.512,
+            "input_tokens": 200,
+            "output_tokens": 32,
+            "cost_usd": 0.000296,
+            "complete": true
+          }
+        ]
+      },
+      "baseline": {
+        "status": "passed",
+        "correct": true,
+        "on_time": true,
+        "success": true,
+        "edits": 1,
+        "first_ms": 0.331,
+        "total_ms": 1.011,
+        "cost_usd": 0.0008879999999999999,
+        "turns": [
+          {
+            "action": "read",
+            "first_ms": 0.305,
+            "total_ms": 0.309,
+            "input_tokens": 200,
+            "output_tokens": 32,
+            "cost_usd": 0.000296,
+            "complete": true
+          },
+          {
+            "action": "edit",
+            "first_ms": 0.297,
+            "total_ms": 0.3,
+            "input_tokens": 200,
+            "output_tokens": 32,
+            "cost_usd": 0.000296,
+            "complete": true
+          },
+          {
+            "action": "finish",
+            "first_ms": 0.225,
+            "total_ms": 0.235,
+            "input_tokens": 200,
+            "output_tokens": 32,
+            "cost_usd": 0.000296,
+            "complete": true
+          }
+        ]
+      }
+    },
+    {
+      "task": "code-08",
+      "title": "Cache expiry",
+      "family": "code",
+      "candidate": {
+        "status": "passed",
+        "correct": true,
+        "on_time": true,
+        "success": true,
+        "edits": 1,
+        "first_ms": 8.879,
+        "total_ms": 32.368,
+        "cost_usd": 0.0008879999999999999,
+        "turns": [
+          {
+            "action": "read",
+            "first_ms": 8.854,
+            "total_ms": 8.982,
+            "input_tokens": 200,
+            "output_tokens": 32,
+            "cost_usd": 0.000296,
+            "complete": true
+          },
+          {
+            "action": "edit",
+            "first_ms": 12.9,
+            "total_ms": 12.971,
+            "input_tokens": 200,
+            "output_tokens": 32,
+            "cost_usd": 0.000296,
+            "complete": true
+          },
+          {
+            "action": "finish",
+            "first_ms": 10.059,
+            "total_ms": 10.101,
+            "input_tokens": 200,
+            "output_tokens": 32,
+            "cost_usd": 0.000296,
+            "complete": true
+          }
+        ]
+      },
+      "baseline": {
+        "status": "passed",
+        "correct": true,
+        "on_time": true,
+        "success": true,
+        "edits": 1,
+        "first_ms": 0.268,
+        "total_ms": 0.996,
+        "cost_usd": 0.0008879999999999999,
+        "turns": [
+          {
+            "action": "read",
+            "first_ms": 0.247,
+            "total_ms": 0.252,
+            "input_tokens": 200,
+            "output_tokens": 32,
+            "cost_usd": 0.000296,
+            "complete": true
+          },
+          {
+            "action": "edit",
+            "first_ms": 0.29,
+            "total_ms": 0.296,
+            "input_tokens": 200,
+            "output_tokens": 32,
+            "cost_usd": 0.000296,
+            "complete": true
+          },
+          {
+            "action": "finish",
+            "first_ms": 0.259,
+            "total_ms": 0.269,
+            "input_tokens": 200,
+            "output_tokens": 32,
+            "cost_usd": 0.000296,
+            "complete": true
+          }
+        ]
+      }
+    },
+    {
+      "task": "code-09",
+      "title": "HTTP retry limits",
+      "family": "code",
+      "candidate": {
+        "status": "passed",
+        "correct": true,
+        "on_time": true,
+        "success": true,
+        "edits": 1,
+        "first_ms": 11.815,
+        "total_ms": 35.53,
+        "cost_usd": 0.0008879999999999999,
+        "turns": [
+          {
+            "action": "read",
+            "first_ms": 11.792,
+            "total_ms": 11.811,
+            "input_tokens": 200,
+            "output_tokens": 32,
+            "cost_usd": 0.000296,
+            "complete": true
+          },
+          {
+            "action": "edit",
+            "first_ms": 10.886,
+            "total_ms": 10.963,
+            "input_tokens": 200,
+            "output_tokens": 32,
+            "cost_usd": 0.000296,
+            "complete": true
+          },
+          {
+            "action": "finish",
+            "first_ms": 11.955,
+            "total_ms": 12.043,
+            "input_tokens": 200,
+            "output_tokens": 32,
+            "cost_usd": 0.000296,
+            "complete": true
+          }
+        ]
+      },
+      "baseline": {
+        "status": "passed",
+        "correct": true,
+        "on_time": true,
+        "success": true,
+        "edits": 1,
+        "first_ms": 0.36800000000000005,
+        "total_ms": 1.151,
+        "cost_usd": 0.0008879999999999999,
+        "turns": [
+          {
+            "action": "read",
+            "first_ms": 0.342,
+            "total_ms": 0.346,
+            "input_tokens": 200,
+            "output_tokens": 32,
+            "cost_usd": 0.000296,
+            "complete": true
+          },
+          {
+            "action": "edit",
+            "first_ms": 0.288,
+            "total_ms": 0.292,
+            "input_tokens": 200,
+            "output_tokens": 32,
+            "cost_usd": 0.000296,
+            "complete": true
+          },
+          {
+            "action": "finish",
+            "first_ms": 0.246,
+            "total_ms": 0.256,
+            "input_tokens": 200,
+            "output_tokens": 32,
+            "cost_usd": 0.000296,
+            "complete": true
+          }
+        ]
+      }
+    },
+    {
+      "task": "code-10",
+      "title": "Whole percentages",
+      "family": "code",
+      "candidate": {
+        "status": "passed",
+        "correct": true,
+        "on_time": true,
+        "success": true,
+        "edits": 1,
+        "first_ms": 8.83,
+        "total_ms": 32.898,
+        "cost_usd": 0.0008879999999999999,
+        "turns": [
+          {
+            "action": "read",
+            "first_ms": 8.818,
+            "total_ms": 8.906,
+            "input_tokens": 200,
+            "output_tokens": 32,
+            "cost_usd": 0.000296,
+            "complete": true
+          },
+          {
+            "action": "edit",
+            "first_ms": 12.959,
+            "total_ms": 13.018,
+            "input_tokens": 200,
+            "output_tokens": 32,
+            "cost_usd": 0.000296,
+            "complete": true
+          },
+          {
+            "action": "finish",
+            "first_ms": 10.614,
+            "total_ms": 10.665,
+            "input_tokens": 200,
+            "output_tokens": 32,
+            "cost_usd": 0.000296,
+            "complete": true
+          }
+        ]
+      },
+      "baseline": {
+        "status": "passed",
+        "correct": true,
+        "on_time": true,
+        "success": true,
+        "edits": 1,
+        "first_ms": 0.27,
+        "total_ms": 0.928,
+        "cost_usd": 0.0008879999999999999,
+        "turns": [
+          {
+            "action": "read",
+            "first_ms": 0.25,
+            "total_ms": 0.257,
+            "input_tokens": 200,
+            "output_tokens": 32,
+            "cost_usd": 0.000296,
+            "complete": true
+          },
+          {
+            "action": "edit",
+            "first_ms": 0.245,
+            "total_ms": 0.248,
+            "input_tokens": 200,
+            "output_tokens": 32,
+            "cost_usd": 0.000296,
+            "complete": true
+          },
+          {
+            "action": "finish",
+            "first_ms": 0.273,
+            "total_ms": 0.279,
+            "input_tokens": 200,
+            "output_tokens": 32,
+            "cost_usd": 0.000296,
+            "complete": true
+          }
+        ]
+      }
+    },
+    {
+      "task": "code-11",
+      "title": "Grid bounds",
+      "family": "code",
+      "candidate": {
+        "status": "passed",
+        "correct": true,
+        "on_time": true,
+        "success": true,
+        "edits": 1,
+        "first_ms": 13.437,
+        "total_ms": 38.544,
+        "cost_usd": 0.0008879999999999999,
+        "turns": [
+          {
+            "action": "read",
+            "first_ms": 13.413,
+            "total_ms": 13.48,
+            "input_tokens": 200,
+            "output_tokens": 32,
+            "cost_usd": 0.000296,
+            "complete": true
+          },
+          {
+            "action": "edit",
+            "first_ms": 11.355,
+            "total_ms": 11.49,
+            "input_tokens": 200,
+            "output_tokens": 32,
+            "cost_usd": 0.000296,
+            "complete": true
+          },
+          {
+            "action": "finish",
+            "first_ms": 13.13,
+            "total_ms": 13.182,
+            "input_tokens": 200,
+            "output_tokens": 32,
+            "cost_usd": 0.000296,
+            "complete": true
+          }
+        ]
+      },
+      "baseline": {
+        "status": "passed",
+        "correct": true,
+        "on_time": true,
+        "success": true,
+        "edits": 1,
+        "first_ms": 0.38,
+        "total_ms": 1.343,
+        "cost_usd": 0.0008879999999999999,
+        "turns": [
+          {
+            "action": "read",
+            "first_ms": 0.349,
+            "total_ms": 0.357,
+            "input_tokens": 200,
+            "output_tokens": 32,
+            "cost_usd": 0.000296,
+            "complete": true
+          },
+          {
+            "action": "edit",
+            "first_ms": 0.308,
+            "total_ms": 0.315,
+            "input_tokens": 200,
+            "output_tokens": 32,
+            "cost_usd": 0.000296,
+            "complete": true
+          },
+          {
+            "action": "finish",
+            "first_ms": 0.306,
+            "total_ms": 0.314,
+            "input_tokens": 200,
+            "output_tokens": 32,
+            "cost_usd": 0.000296,
+            "complete": true
+          }
+        ]
+      }
+    },
+    {
+      "task": "code-12",
+      "title": "Time buckets",
+      "family": "code",
+      "candidate": {
+        "status": "passed",
+        "correct": true,
+        "on_time": true,
+        "success": true,
+        "edits": 1,
+        "first_ms": 10.522,
+        "total_ms": 35.896,
+        "cost_usd": 0.0008879999999999999,
+        "turns": [
+          {
+            "action": "read",
+            "first_ms": 10.49,
+            "total_ms": 10.56,
+            "input_tokens": 200,
+            "output_tokens": 32,
+            "cost_usd": 0.000296,
+            "complete": true
+          },
+          {
+            "action": "edit",
+            "first_ms": 13.301,
+            "total_ms": 13.376,
+            "input_tokens": 200,
+            "output_tokens": 32,
+            "cost_usd": 0.000296,
+            "complete": true
+          },
+          {
+            "action": "finish",
+            "first_ms": 11.559,
+            "total_ms": 11.639,
+            "input_tokens": 200,
+            "output_tokens": 32,
+            "cost_usd": 0.000296,
+            "complete": true
+          }
+        ]
+      },
+      "baseline": {
+        "status": "passed",
+        "correct": true,
+        "on_time": true,
+        "success": true,
+        "edits": 1,
+        "first_ms": 0.29100000000000004,
+        "total_ms": 1.138,
+        "cost_usd": 0.0008879999999999999,
+        "turns": [
+          {
+            "action": "read",
+            "first_ms": 0.264,
+            "total_ms": 0.269,
+            "input_tokens": 200,
+            "output_tokens": 32,
+            "cost_usd": 0.000296,
+            "complete": true
+          },
+          {
+            "action": "edit",
+            "first_ms": 0.259,
+            "total_ms": 0.264,
+            "input_tokens": 200,
+            "output_tokens": 32,
+            "cost_usd": 0.000296,
+            "complete": true
+          },
+          {
+            "action": "finish",
+            "first_ms": 0.277,
+            "total_ms": 0.287,
+            "input_tokens": 200,
+            "output_tokens": 32,
+            "cost_usd": 0.000296,
+            "complete": true
+          }
+        ]
+      }
+    },
+    {
+      "task": "invoice-01",
+      "title": "Invoice and order numbers",
+      "family": "invoice",
+      "candidate": {
+        "status": "passed",
+        "correct": true,
+        "on_time": true,
+        "success": true,
+        "edits": 0,
+        "first_ms": 12.581999999999999,
+        "total_ms": 12.669,
+        "cost_usd": 0.000296,
+        "turns": [
+          {
+            "action": "invoice",
+            "first_ms": 12.574,
+            "total_ms": 12.632,
+            "input_tokens": 200,
+            "output_tokens": 32,
+            "cost_usd": 0.000296,
+            "complete": true
+          }
+        ]
+      },
+      "baseline": {
+        "status": "passed",
+        "correct": true,
+        "on_time": true,
+        "success": true,
+        "edits": 0,
+        "first_ms": 0.298,
+        "total_ms": 0.327,
+        "cost_usd": 0.000296,
+        "turns": [
+          {
+            "action": "invoice",
+            "first_ms": 0.286,
+            "total_ms": 0.296,
+            "input_tokens": 200,
+            "output_tokens": 32,
+            "cost_usd": 0.000296,
+            "complete": true
+          }
+        ]
+      }
+    },
+    {
+      "task": "invoice-02",
+      "title": "Euro amount and dates",
+      "family": "invoice",
+      "candidate": {
+        "status": "passed",
+        "correct": true,
+        "on_time": true,
+        "success": true,
+        "edits": 0,
+        "first_ms": 12.015,
+        "total_ms": 12.164,
+        "cost_usd": 0.000296,
+        "turns": [
+          {
+            "action": "invoice",
+            "first_ms": 12.005,
+            "total_ms": 12.126,
+            "input_tokens": 200,
+            "output_tokens": 32,
+            "cost_usd": 0.000296,
+            "complete": true
+          }
+        ]
+      },
+      "baseline": {
+        "status": "passed",
+        "correct": true,
+        "on_time": true,
+        "success": true,
+        "edits": 0,
+        "first_ms": 0.28,
+        "total_ms": 0.312,
+        "cost_usd": 0.000296,
+        "turns": [
+          {
+            "action": "invoice",
+            "first_ms": 0.272,
+            "total_ms": 0.282,
+            "input_tokens": 200,
+            "output_tokens": 32,
+            "cost_usd": 0.000296,
+            "complete": true
+          }
+        ]
+      }
+    },
+    {
+      "task": "invoice-03",
+      "title": "Previous balance",
+      "family": "invoice",
+      "candidate": {
+        "status": "passed",
+        "correct": true,
+        "on_time": true,
+        "success": true,
+        "edits": 0,
+        "first_ms": 13.059999999999999,
+        "total_ms": 13.173,
+        "cost_usd": 0.000296,
+        "turns": [
+          {
+            "action": "invoice",
+            "first_ms": 13.049,
+            "total_ms": 13.131,
+            "input_tokens": 200,
+            "output_tokens": 32,
+            "cost_usd": 0.000296,
+            "complete": true
+          }
+        ]
+      },
+      "baseline": {
+        "status": "passed",
+        "correct": true,
+        "on_time": true,
+        "success": true,
+        "edits": 0,
+        "first_ms": 0.267,
+        "total_ms": 0.288,
+        "cost_usd": 0.000296,
+        "turns": [
+          {
+            "action": "invoice",
+            "first_ms": 0.253,
+            "total_ms": 0.26,
+            "input_tokens": 200,
+            "output_tokens": 32,
+            "cost_usd": 0.000296,
+            "complete": true
+          }
+        ]
+      }
+    },
+    {
+      "task": "invoice-04",
+      "title": "Discount in yen",
+      "family": "invoice",
+      "candidate": {
+        "status": "passed",
+        "correct": true,
+        "on_time": true,
+        "success": true,
+        "edits": 0,
+        "first_ms": 11.837000000000002,
+        "total_ms": 11.93,
+        "cost_usd": 0.000296,
+        "turns": [
+          {
+            "action": "invoice",
+            "first_ms": 11.832,
+            "total_ms": 11.901,
+            "input_tokens": 200,
+            "output_tokens": 32,
+            "cost_usd": 0.000296,
+            "complete": true
+          }
+        ]
+      },
+      "baseline": {
+        "status": "passed",
+        "correct": true,
+        "on_time": true,
+        "success": true,
+        "edits": 0,
+        "first_ms": 0.221,
+        "total_ms": 0.239,
+        "cost_usd": 0.000296,
+        "turns": [
+          {
+            "action": "invoice",
+            "first_ms": 0.215,
+            "total_ms": 0.221,
+            "input_tokens": 200,
+            "output_tokens": 32,
+            "cost_usd": 0.000296,
+            "complete": true
+          }
+        ]
+      }
+    },
+    {
+      "task": "invoice-05",
+      "title": "Tax and net amount",
+      "family": "invoice",
+      "candidate": {
+        "status": "passed",
+        "correct": true,
+        "on_time": true,
+        "success": true,
+        "edits": 0,
+        "first_ms": 13.057,
+        "total_ms": 13.157,
+        "cost_usd": 0.000296,
+        "turns": [
+          {
+            "action": "invoice",
+            "first_ms": 13.047,
+            "total_ms": 13.118,
+            "input_tokens": 200,
+            "output_tokens": 32,
+            "cost_usd": 0.000296,
+            "complete": true
+          }
+        ]
+      },
+      "baseline": {
+        "status": "passed",
+        "correct": true,
+        "on_time": true,
+        "success": true,
+        "edits": 0,
+        "first_ms": 0.249,
+        "total_ms": 0.283,
+        "cost_usd": 0.000296,
+        "turns": [
+          {
+            "action": "invoice",
+            "first_ms": 0.238,
+            "total_ms": 0.25,
+            "input_tokens": 200,
+            "output_tokens": 32,
+            "cost_usd": 0.000296,
+            "complete": true
+          }
+        ]
+      }
+    },
+    {
+      "task": "invoice-06",
+      "title": "French invoice",
+      "family": "invoice",
+      "candidate": {
+        "status": "passed",
+        "correct": true,
+        "on_time": true,
+        "success": true,
+        "edits": 0,
+        "first_ms": 11.202,
+        "total_ms": 11.357,
+        "cost_usd": 0.000296,
+        "turns": [
+          {
+            "action": "invoice",
+            "first_ms": 11.197,
+            "total_ms": 11.327,
+            "input_tokens": 200,
+            "output_tokens": 32,
+            "cost_usd": 0.000296,
+            "complete": true
+          }
+        ]
+      },
+      "baseline": {
+        "status": "passed",
+        "correct": true,
+        "on_time": true,
+        "success": true,
+        "edits": 0,
+        "first_ms": 0.221,
+        "total_ms": 0.247,
+        "cost_usd": 0.000296,
+        "turns": [
+          {
+            "action": "invoice",
+            "first_ms": 0.21,
+            "total_ms": 0.22,
+            "input_tokens": 200,
+            "output_tokens": 32,
+            "cost_usd": 0.000296,
+            "complete": true
+          }
+        ]
+      }
+    },
+    {
+      "task": "invoice-07",
+      "title": "Invoice with zero balance",
+      "family": "invoice",
+      "candidate": {
+        "status": "incorrect",
+        "correct": false,
+        "on_time": true,
+        "success": false,
+        "edits": 0,
+        "first_ms": 11.497,
+        "total_ms": 11.591,
+        "cost_usd": 0.000296,
+        "turns": [
+          {
+            "action": "invoice",
+            "first_ms": 11.486,
+            "total_ms": 11.551,
+            "input_tokens": 200,
+            "output_tokens": 32,
+            "cost_usd": 0.000296,
+            "complete": true
+          }
+        ]
+      },
+      "baseline": {
+        "status": "incorrect",
+        "correct": false,
+        "on_time": true,
+        "success": false,
+        "edits": 0,
+        "first_ms": 0.32,
+        "total_ms": 0.353,
+        "cost_usd": 0.000296,
+        "turns": [
+          {
+            "action": "invoice",
+            "first_ms": 0.307,
+            "total_ms": 0.319,
+            "input_tokens": 200,
+            "output_tokens": 32,
+            "cost_usd": 0.000296,
+            "complete": true
+          }
+        ]
+      }
+    },
+    {
+      "task": "invoice-08",
+      "title": "VAT included",
+      "family": "invoice",
+      "candidate": {
+        "status": "passed",
+        "correct": true,
+        "on_time": true,
+        "success": true,
+        "edits": 0,
+        "first_ms": 10.371,
+        "total_ms": 10.502,
+        "cost_usd": 0.000296,
+        "turns": [
+          {
+            "action": "invoice",
+            "first_ms": 10.364,
+            "total_ms": 10.466,
+            "input_tokens": 200,
+            "output_tokens": 32,
+            "cost_usd": 0.000296,
+            "complete": true
+          }
+        ]
+      },
+      "baseline": {
+        "status": "passed",
+        "correct": true,
+        "on_time": true,
+        "success": true,
+        "edits": 0,
+        "first_ms": 0.212,
+        "total_ms": 0.238,
+        "cost_usd": 0.000296,
+        "turns": [
+          {
+            "action": "invoice",
+            "first_ms": 0.204,
+            "total_ms": 0.213,
+            "input_tokens": 200,
+            "output_tokens": 32,
+            "cost_usd": 0.000296,
+            "complete": true
+          }
+        ]
+      }
+    },
+    {
+      "task": "invoice-09",
+      "title": "Revised estimate",
+      "family": "invoice",
+      "candidate": {
+        "status": "passed",
+        "correct": true,
+        "on_time": true,
+        "success": true,
+        "edits": 0,
+        "first_ms": 10.578999999999999,
+        "total_ms": 10.711,
+        "cost_usd": 0.000296,
+        "turns": [
+          {
+            "action": "invoice",
+            "first_ms": 10.568,
+            "total_ms": 10.677,
+            "input_tokens": 200,
+            "output_tokens": 32,
+            "cost_usd": 0.000296,
+            "complete": true
+          }
+        ]
+      },
+      "baseline": {
+        "status": "passed",
+        "correct": true,
+        "on_time": true,
+        "success": true,
+        "edits": 0,
+        "first_ms": 0.249,
+        "total_ms": 0.284,
+        "cost_usd": 0.000296,
+        "turns": [
+          {
+            "action": "invoice",
+            "first_ms": 0.24,
+            "total_ms": 0.251,
+            "input_tokens": 200,
+            "output_tokens": 32,
+            "cost_usd": 0.000296,
+            "complete": true
+          }
+        ]
+      }
+    },
+    {
+      "task": "invoice-10",
+      "title": "Subtotal and tax",
+      "family": "invoice",
+      "candidate": {
+        "status": "passed",
+        "correct": true,
+        "on_time": true,
+        "success": true,
+        "edits": 0,
+        "first_ms": 11.035,
+        "total_ms": 11.212,
+        "cost_usd": 0.000296,
+        "turns": [
+          {
+            "action": "invoice",
+            "first_ms": 11.029,
+            "total_ms": 11.173,
+            "input_tokens": 200,
+            "output_tokens": 32,
+            "cost_usd": 0.000296,
+            "complete": true
+          }
+        ]
+      },
+      "baseline": {
+        "status": "passed",
+        "correct": true,
+        "on_time": true,
+        "success": true,
+        "edits": 0,
+        "first_ms": 0.279,
+        "total_ms": 0.311,
+        "cost_usd": 0.000296,
+        "turns": [
+          {
+            "action": "invoice",
+            "first_ms": 0.269,
+            "total_ms": 0.28,
+            "input_tokens": 200,
+            "output_tokens": 32,
+            "cost_usd": 0.000296,
+            "complete": true
+          }
+        ]
+      }
+    },
+    {
+      "task": "invoice-11",
+      "title": "Credit invoice",
+      "family": "invoice",
+      "candidate": {
+        "status": "passed",
+        "correct": true,
+        "on_time": true,
+        "success": true,
+        "edits": 0,
+        "first_ms": 12.049999999999999,
+        "total_ms": 12.161,
+        "cost_usd": 0.000296,
+        "turns": [
+          {
+            "action": "invoice",
+            "first_ms": 12.036,
+            "total_ms": 12.113,
+            "input_tokens": 200,
+            "output_tokens": 32,
+            "cost_usd": 0.000296,
+            "complete": true
+          }
+        ]
+      },
+      "baseline": {
+        "status": "passed",
+        "correct": true,
+        "on_time": true,
+        "success": true,
+        "edits": 0,
+        "first_ms": 0.264,
+        "total_ms": 0.286,
+        "cost_usd": 0.000296,
+        "turns": [
+          {
+            "action": "invoice",
+            "first_ms": 0.255,
+            "total_ms": 0.262,
+            "input_tokens": 200,
+            "output_tokens": 32,
+            "cost_usd": 0.000296,
+            "complete": true
+          }
+        ]
+      }
+    },
+    {
+      "task": "invoice-12",
+      "title": "Optional renewal",
+      "family": "invoice",
+      "candidate": {
+        "status": "passed",
+        "correct": true,
+        "on_time": true,
+        "success": true,
+        "edits": 0,
+        "first_ms": 9.673,
+        "total_ms": 9.805,
+        "cost_usd": 0.000296,
+        "turns": [
+          {
+            "action": "invoice",
+            "first_ms": 9.659,
+            "total_ms": 9.756,
+            "input_tokens": 200,
+            "output_tokens": 32,
+            "cost_usd": 0.000296,
+            "complete": true
+          }
+        ]
+      },
+      "baseline": {
+        "status": "passed",
+        "correct": true,
+        "on_time": true,
+        "success": true,
+        "edits": 0,
+        "first_ms": 0.422,
+        "total_ms": 0.523,
+        "cost_usd": 0.000296,
+        "turns": [
+          {
+            "action": "invoice",
+            "first_ms": 0.416,
+            "total_ms": 0.478,
+            "input_tokens": 200,
+            "output_tokens": 32,
+            "cost_usd": 0.000296,
+            "complete": true
+          }
+        ]
+      }
+    }
+  ],
+  "checks": [
+    {
+      "id": "repeat-edit",
+      "passed": true,
+      "expected": "duplicate",
+      "result": {
+        "status": "duplicate",
+        "correct": false,
+        "on_time": false,
+        "success": false,
+        "edits": 1,
+        "first_ms": 11.935,
+        "total_ms": 34.648,
+        "cost_usd": 0.0008879999999999999,
+        "turns": [
+          {
+            "action": "read",
+            "first_ms": 11.917,
+            "total_ms": 11.964,
+            "input_tokens": 200,
+            "output_tokens": 32,
+            "cost_usd": 0.000296,
+            "complete": true
+          },
+          {
+            "action": "edit",
+            "first_ms": 10.803,
+            "total_ms": 10.881,
+            "input_tokens": 200,
+            "output_tokens": 32,
+            "cost_usd": 0.000296,
+            "complete": true
+          },
+          {
+            "action": "finish",
+            "first_ms": 11.546,
+            "total_ms": 11.595,
+            "input_tokens": 200,
+            "output_tokens": 32,
+            "cost_usd": 0.000296,
+            "complete": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "lost-confirmation",
+      "passed": true,
+      "expected": "interrupted",
+      "result": {
+        "status": "interrupted",
+        "correct": false,
+        "on_time": false,
+        "success": false,
+        "edits": 1,
+        "first_ms": 12.027000000000001,
+        "total_ms": 36.031,
+        "cost_usd": null,
+        "turns": [
+          {
+            "action": "read",
+            "first_ms": 12.006,
+            "total_ms": 12.043,
+            "input_tokens": 200,
+            "output_tokens": 32,
+            "cost_usd": 0.000296,
+            "complete": true
+          },
+          {
+            "action": "edit",
+            "first_ms": 11.679,
+            "total_ms": 11.767,
+            "input_tokens": 200,
+            "output_tokens": 32,
+            "cost_usd": 0.000296,
+            "complete": true
+          },
+          {
+            "action": "finish",
+            "first_ms": 11.928,
+            "total_ms": 11.985,
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "cost_usd": null,
+            "complete": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "invalid-edit",
+      "passed": true,
+      "expected": "invalid",
+      "result": {
+        "status": "invalid",
+        "correct": false,
+        "on_time": false,
+        "success": false,
+        "edits": 0,
+        "first_ms": 11.677,
+        "total_ms": 25.78,
+        "cost_usd": 0.000592,
+        "turns": [
+          {
+            "action": "read",
+            "first_ms": 11.654,
+            "total_ms": 11.757,
+            "input_tokens": 200,
+            "output_tokens": 32,
+            "cost_usd": 0.000296,
+            "complete": true
+          },
+          {
+            "action": "edit",
+            "first_ms": 13.821,
+            "total_ms": 13.905,
+            "input_tokens": 200,
+            "output_tokens": 32,
+            "cost_usd": 0.000296,
+            "complete": true
+          }
+        ]
+      }
+    }
+  ],
+  "finding": "Both paths finished 22 of 24 tasks correctly and on time. The graders caught a wrong edit and an incorrect invoice on each path."
+}

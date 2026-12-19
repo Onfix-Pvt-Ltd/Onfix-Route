@@ -1,0 +1,32 @@
+{
+  "cap_micro_usd": 1000000,
+  "first_ms": 10000,
+  "completion_ms": 60000,
+  "max_tokens": 512,
+  "models": [
+    {
+      "name": "local",
+      "base_url": "http://127.0.0.1:11434/v1",
+      "model": "replace-with-local-model-id",
+      "input_usd_per_million": 0,
+      "output_usd_per_million": 0,
+      "fixed_micro_usd": 100
+    },
+    {
+      "name": "economy",
+      "base_url": "https://economy.example.invalid/v1",
+      "model": "replace-with-economy-id",
+      "key_env": "LLMR_ECONOMY_KEY",
+      "input_usd_per_million": 0.25,
+      "output_usd_per_million": 1
+    },
+    {
+      "name": "reference",
+      "base_url": "https://reference.example.invalid/v1",
+      "model": "replace-with-reference-id",
+      "key_env": "LLMR_REFERENCE_KEY",
+      "input_usd_per_million": 2,
+      "output_usd_per_million": 8
+    }
+  ]
+}

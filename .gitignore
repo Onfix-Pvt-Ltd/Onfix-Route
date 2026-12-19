@@ -1,0 +1,27 @@
+/.cache/
+/bin/*
+!/bin/Check Claude Key.cmd
+!/bin/Check Claude Token Count.cmd
+!/bin/check_claude_key.py
+/desktop/bin/
+/desktop/obj/
+/tests/desktop/attachments/bin/
+/tests/desktop/attachments/obj/
+/Spot/
+/Spot-Rust/
+/runs/
+__pycache__/
+*.py[cod]
+node_modules/
+*.pem
+*.pfx
+*.key
+*.p12
+*.sqlite*
+*.log
+*.exe
+.env
+.env.*
+!.env.example
+control.json
+*.local.json

@@ -1,0 +1,22 @@
+[
+  {
+    "group": "example-harbor-stationery",
+    "document": "Harbor Stationery\nInvoice H-422 · issued 2026-05-03\nPO 889\nSubtotal USD 10.00\nAmount due USD 10.85",
+    "answer": {
+      "invoice_number": "H-422",
+      "invoice_date": "2026-05-03",
+      "currency": "USD",
+      "total_minor": 1085
+    }
+  },
+  {
+    "group": "example-atelier-du-lac",
+    "document": "Atelier du Lac · Facture L-1987\nDate de facture 22/04/2026\nTotal TTC 46,50 EUR\nAcompte reçu 10,00 EUR\nNet à payer 36,50 EUR",
+    "answer": {
+      "invoice_number": "L-1987",
+      "invoice_date": "2026-04-22",
+      "currency": "EUR",
+      "total_minor": 3650
+    }
+  }
+]

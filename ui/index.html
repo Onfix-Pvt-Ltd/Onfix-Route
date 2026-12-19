@@ -1,0 +1,1720 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>LLMR · Local gateway</title>
+  <link rel="icon" href="/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/practice.css">
+  <link rel="stylesheet" href="/scorecard.css">
+  <link rel="stylesheet" href="/workspace.css">
+  <link rel="stylesheet" href="/projects.css">
+  <link rel="stylesheet" href="/groups.css">
+  <link rel="stylesheet" href="/pairing.css">
+  <link rel="stylesheet" href="/studio.css">
+  <link rel="stylesheet" href="/studio-source.css">
+  <link rel="stylesheet" href="/studio-team.css">
+  <link rel="stylesheet" href="/studio-native.css">
+  <link rel="stylesheet" href="/studio-changes.css">
+  <link rel="stylesheet" href="/studio-git.css">
+  <link rel="stylesheet" href="/studio-atlassian.css">
+  <link rel="stylesheet" href="/studio-handoff.css">
+  <link rel="stylesheet" href="/agents.css">
+  <script src="/app.js" type="module"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
+    <symbol id="i-external" viewBox="0 0 24 24"><path d="M14 4h6v6M10 14 20 4M10 5H5a1 1 0 0 0-1 1v13a1 1 0 0 0 1 1h13a1 1 0 0 0 1-1v-5"/></symbol>
+    <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+    <symbol id="i-commit" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M2 12h5m10 0h5"/></symbol>
+    <symbol id="i-pull" viewBox="0 0 24 24"><circle cx="6" cy="5" r="2"/><circle cx="6" cy="19" r="2"/><circle cx="18" cy="19" r="2"/><path d="M6 7v10M18 17V9a4 4 0 0 0-4-4h-3m3-3-3 3 3 3"/></symbol>
+    <symbol id="i-ticket" viewBox="0 0 24 24"><path d="M2 6h20v4a2 2 0 0 0 0 4v4H2v-4a2 2 0 0 0 0-4V6Zm14 0v2m0 3v2m0 3v2M6 12h6"/></symbol>
+    <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 7V5a1 1 0 0 1 1-1h6l2 3h8a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V7Zm0 1h18"/></symbol>
+    <symbol id="i-branch" viewBox="0 0 24 24"><circle cx="6" cy="5" r="2"/><circle cx="6" cy="19" r="2"/><circle cx="18" cy="7" r="2"/><path d="M6 7v10m0-1c0-6 12-1 12-7"/></symbol>
+    <symbol id="i-document" viewBox="0 0 24 24"><path d="M5 3h9l5 5v13H5zM14 3v5h5"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M7 18h12a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v16l4-3Z"/><path d="M7 8.5h10M7 12.5h6"/></symbol>
+    <symbol id="i-groups" viewBox="0 0 24 24"><path d="M7 14h8a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v13l5-4Z"/><path d="M7 18h10l5 3.5V10a2 2 0 0 0-2-2M6 8.5h7"/></symbol>
+    <symbol id="i-agents" viewBox="0 0 24 24"><rect x="2" y="3" width="7" height="7" rx="2"/><rect x="15" y="14" width="7" height="7" rx="2"/><path d="M13 6h3a3 3 0 0 1 3 3v1m-8 8H8a3 3 0 0 1-3-3v-1"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 2 3.08 6.23L22 9.26l-5 4.89 1.18 6.88L12 17.8l-6.18 3.23L7 14.15l-5-4.9 6.92-1.02Z"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="m3 4 .3 6L9 9M3.5 9a9 9 0 0 1 17 1M21 20l-.3-6-5.7 1m5.5 0a9 9 0 0 1-17-1"/></symbol>
+    <symbol id="i-send" viewBox="0 0 24 24"><path d="M12 20V4m-7 7 7-7 7 7"/></symbol>
+    <symbol id="i-mark" viewBox="0 0 28 28"><path d="M5 14h7m5-1.5 6-7m-6 10 6 7M12 14l4-4 4 4-4 4-4-4Z"/><circle cx="4" cy="14" r="2"/><circle cx="24" cy="4" r="2"/><circle cx="24" cy="24" r="2"/></symbol>
+    <symbol id="i-home" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M3 10h18m-11 0v11"/></symbol>
+    <symbol id="i-compare" viewBox="0 0 24 24"><path d="M4 4v16h16M8 16v-5m5 5V6m5 10V9"/></symbol>
+    <symbol id="i-lab" viewBox="0 0 24 24"><path d="M4 4v16h16M6 14l5-4 4 2 5-6"/><circle cx="11" cy="10" r="1.5"/><circle cx="15" cy="12" r="1.5"/></symbol>
+    <symbol id="i-rollout" viewBox="0 0 24 24"><path d="M3 18h5v-5h5V8h5V3h3M18 3h3v3"/><circle cx="4" cy="18" r="1.5"/><circle cx="13" cy="13" r="1.5"/><circle cx="18" cy="8" r="1.5"/></symbol>
+    <symbol id="i-models" viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5 9-5Zm-9 10 9 5 9-5M3 18l9 5 9-5"/></symbol>
+    <symbol id="i-connect" viewBox="0 0 24 24"><path d="M9 3v5m6-5v5M7 8h10v3a5 5 0 0 1-5 5 5 5 0 0 1-5-5V8Zm5 8v5"/></symbol>
+    <symbol id="i-activity" viewBox="0 0 24 24"><path d="M3 12h4l3-7 4 14 3-7h4"/></symbol>
+    <symbol id="i-outcomes" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="m8 9 2 2 5-5M8 15h8"/><path d="M8 18h5"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="m12 3 8 3v5c0 5-3.4 8.2-8 10-4.6-1.8-8-5-8-10V6l8-3Z"/><path d="m8.5 12 2 2 5-5"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c4 4 4 14 0 18-4-4-4-14 0-18Z"/></symbol>
+    <symbol id="i-terminal" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m7 9 3 3-3 3m6 0h4"/></symbol>
+    <symbol id="i-claude" viewBox="0 0 24 24"><path d="M12 2v20M2 12h20M4.9 4.9l14.2 14.2m0-14.2L4.9 19.1M8.2 2.8l7.6 18.4M2.8 15.8l18.4-7.6"/></symbol>
+    <symbol id="i-codex" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="m7 9 3 3-3 3m6 0h4M3 7h18"/></symbol>
+    <symbol id="i-tool" viewBox="0 0 24 24"><path d="M14 6a5 5 0 0 0-6 6l-5 5 4 4 5-5a5 5 0 0 0 6-6l-3 3-4-4 3-3Z"/></symbol>
+    <symbol id="i-cpu" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 9h6v6H9zm0-6v3m6-3v3m-6 12v3m6-3v3M3 9h3m-3 6h3m12-6h3m-3 6h3"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14m-5-5 5 5-5 5"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m8 10 4 4 4-4"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="m8 5 12 7-12 7V5Z"/></symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.5 12s3.6-6 9.5-6 9.5 6 9.5 6-3.6 6-9.5 6-9.5-6-9.5-6Z"/><circle cx="12" cy="12" r="2.5"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+    <symbol id="i-stop" viewBox="0 0 24 24"><rect x="7" y="7" width="10" height="10" rx="1.5"/></symbol>
+    <symbol id="i-undo" viewBox="0 0 24 24"><path d="m9 5-5 5 5 5M4 10h10a6 6 0 0 1 6 6v2"/></symbol>
+    <symbol id="i-log-out" viewBox="0 0 24 24"><path d="M10 4H5v16h5m-1-8h12m-4-4 4 4-4 4"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6"/><path d="m15 15 5 5"/></symbol>
+    <symbol id="i-edit" viewBox="0 0 24 24"><path d="m14 5 5 5m-3-7 5 5L9 20l-6 1 1-6L16 3Z"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13m-8 4v5m4-5v5"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8h.01"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4m-4 4v2"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  </svg>
+  <div id="loading" class="startup" role="status">
+    <div class="brand-icon"><svg><use href="#i-mark"/></svg></div>
+    <p>Connecting to LLMR…</p>
+  </div>
+  <main id="login" class="login" hidden>
+    <div class="login-card">
+      <div class="brand"><span class="brand-icon"><svg><use href="#i-mark"/></svg></span> LLMR</div>
+      <h1>Unlock your gateway</h1>
+      <p>Enter the administrator token printed by <code>llmr start</code> in your terminal.</p>
+      <form id="login-form">
+        <label for="admin-token">Administrator token</label>
+        <input id="admin-token" type="password" required autocomplete="off" spellcheck="false">
+        <button class="button primary full" type="submit">Sign in <svg><use href="#i-arrow"/></svg></button>
+      </form>
+      <p id="login-error" class="message error" role="alert" hidden></p>
+      <div class="quiet privacy-note"><svg><use href="#i-lock"/></svg> Your session stays in this browser.</div>
+    </div>
+  </main>
+  <div id="app" class="shell" hidden>
+    <aside class="sidebar">
+      <a href="#overview" class="brand" aria-label="LLMR home"><span class="brand-icon"><svg><use href="#i-mark"/></svg></span><span>LLMR <small>LOCAL GATEWAY</small></span></a>
+      <nav class="navigation" aria-label="Main navigation">
+        <div class="nav-group">Workspace</div>
+        <a href="#overview" data-page="overview" title="Overview" aria-label="Overview"><svg><use href="#i-home"/></svg><span>Overview</span></a>
+        <a href="#projects" data-page="projects" title="Projects" aria-label="Projects"><svg><use href="#i-folder"/></svg><span>Projects</span></a>
+        <a href="#chat" data-page="chat" title="Chat" aria-label="Chat"><svg><use href="#i-chat"/></svg><span>Chat</span></a>
+        <a href="#groups" data-page="groups" title="Group chat" aria-label="Group chat"><svg><use href="#i-groups"/></svg><span>Group chat</span></a>
+        <a href="#agents" data-page="agents" title="Native agents" aria-label="Native agents"><svg><use href="#i-agents"/></svg><span>Native agents</span></a>
+        <div class="nav-group">Models &amp; apps</div>
+        <a href="#models" data-page="models" title="Models" aria-label="Models"><svg><use href="#i-models"/></svg><span>Models</span><span id="nav-count" class="nav-count" aria-hidden="true"></span></a>
+        <a href="#connect" data-page="connect" title="Connect" aria-label="Connect"><svg><use href="#i-connect"/></svg><span>Connect</span></a>
+        <div class="nav-group">Coding tools</div>
+        <a href="#claude" data-page="claude" title="Claude Code" aria-label="Claude Code"><svg><use href="#i-claude"/></svg><span>Claude <span class="nav-code">Code</span></span></a>
+        <a href="#codex" data-page="codex" title="Codex" aria-label="Codex"><svg><use href="#i-codex"/></svg><span>Codex</span></a>
+        <div class="nav-group">Advanced</div>
+        <a href="#compare" data-page="compare" title="Compare" aria-label="Compare"><svg><use href="#i-compare"/></svg><span>Compare</span></a>
+        <a href="#lab" data-page="lab" title="Routing Lab" aria-label="Routing Lab"><svg><use href="#i-lab"/></svg><span>Routing Lab</span></a>
+        <a href="#rollout" data-page="rollout" title="Rollout" aria-label="Rollout"><svg><use href="#i-rollout"/></svg><span>Rollout</span></a>
+        <a href="#activity" data-page="activity" title="Activity" aria-label="Activity"><svg><use href="#i-activity"/></svg><span>Activity</span></a>
+        <a href="#outcomes" data-page="outcomes" title="Outcomes" aria-label="Outcomes"><svg><use href="#i-outcomes"/></svg><span>Outcomes</span></a>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="sidebar-policy"><div class="sidebar-policy-head"><svg><use href="#i-shield"/></svg><strong id="sidebar-policy-title">Local only</strong></div><p id="sidebar-policy-detail">Routes stay on trusted loopback endpoints.</p></div>
+        <button id="logout" class="button bare sign-out"><svg><use href="#i-log-out"/></svg> Sign out</button>
+      </div>
+    </aside>
+    <main id="main" tabindex="-1" class="main">
+      <header class="topbar">
+        <div class="breadcrumb"><span>Workspace</span><span class="crumb-divider">/</span><strong id="page-crumb">Overview</strong></div>
+        <div class="topbar-status"><span class="live-dot"></span> <span id="health-label">Gateway ready</span></div>
+      </header>
+      <div class="content">
+        <div id="global-message" class="message" role="status" hidden></div>
+        <section id="overview" class="page" aria-labelledby="overview-title">
+          <div class="page-head">
+            <div><h1 id="overview-title">Test your gateway</h1><p>Preview a route, test your selected model or connect an app.</p></div>
+            <div class="row page-actions"><button class="button subtle" data-go="chat"><svg><use href="#i-chat"/></svg> Chat</button><button class="button subtle" data-go="projects"><svg><use href="#i-folder"/></svg> Projects</button><button class="button primary" data-go="connect"><svg><use href="#i-connect"/></svg> Connect an app <svg class="trailing"><use href="#i-arrow"/></svg></button></div>
+          </div>
+          <section class="setup-entry panel" id="setup-entry" aria-labelledby="setup-title" hidden>
+            <div class="setup-main">
+              <span class="setup-icon" aria-hidden="true"><svg><use href="#i-connect"/></svg></span>
+              <div><span class="setup-kicker" id="setup-kicker">Getting started</span><h2 id="setup-title">Add your first real model</h2><p id="setup-detail">Start with a model running locally or a provider you trust.</p></div>
+              <button id="setup-next" type="button" class="button primary small"><span id="setup-next-label">Add a model</span><svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
+            </div>
+            <div class="setup-practice">
+              <div><strong>Learn with simulated models</strong><p>Connect, recover and restore in five guided steps.</p></div>
+              <button id="practice-open" type="button" class="button subtle small" data-go="practice"><svg aria-hidden="true"><use href="#i-play"/></svg> Practice setup</button>
+            </div>
+          </section>
+          <section class="route-panel panel" aria-labelledby="route-title">
+            <header class="panel-head route-heading">
+              <div><div class="row gap"><h2 id="route-title">Current route</h2><span class="tag" id="route-kind">Simulated</span></div><p id="overview-route-description">Requests use the pinned model through the <code>auto</code> alias.</p></div>
+              <div class="row route-actions"><button id="overview-undo" class="button subtle small" hidden><svg><use href="#i-undo"/></svg> Undo</button><button id="overview-add-model" class="button subtle small"><svg><use href="#i-plus"/></svg> Add model</button><button class="button subtle small" data-go="models">Change model <svg class="trailing"><use href="#i-chevron"/></svg></button></div>
+            </header>
+            <div id="route-map" class="route-map">
+              <div class="route-grid">
+                <article class="route-node client-node">
+                  <div class="node-top"><span class="node-icon"><svg><use href="#i-terminal"/></svg></span><span class="node-index">01</span></div>
+                  <span class="node-caption">SOURCE</span>
+                  <strong>Your application</strong>
+                  <span class="node-detail" id="source-protocol">Chat Completions client</span>
+                </article>
+                <div class="route-link"><span class="link-caption">REQUEST</span><svg viewBox="0 0 84 20" preserveAspectRatio="none" aria-hidden="true"><path d="M0 10h74m-7-4 7 4-7 4"/><circle cx="7" cy="10" r="2.6" class="packet"/></svg></div>
+                <article class="route-node gateway-node">
+                  <div class="node-top"><span class="node-icon"><svg><use href="#i-mark"/></svg></span><span class="node-index">02</span></div>
+                  <span class="node-caption">GATEWAY</span>
+                  <strong>LLMR <code>auto</code></strong>
+                  <span class="node-detail" id="overview-route-mode">Pinned routing</span>
+                </article>
+                <div class="route-link second"><span class="link-caption">ROUTE</span><svg viewBox="0 0 84 20" preserveAspectRatio="none" aria-hidden="true"><path d="M0 10h74m-7-4 7 4-7 4"/><circle cx="7" cy="10" r="2.6" class="packet"/></svg></div>
+                <article class="route-node destination-node">
+                  <div class="node-top"><span class="node-icon"><svg><use id="dest-icon" href="#i-cpu"/></svg></span><span id="dest-indicator" class="node-status">Ready</span></div>
+                  <span class="node-caption">DESTINATION</span>
+                  <strong id="dest-label">Demo model</strong>
+                  <span id="dest-detail" class="node-detail">Simulated · No inference</span>
+                </article>
+              </div>
+              <div class="map-note"><svg><use href="#i-info"/></svg><span id="route-note">Try a simulated request before adding your first model.</span></div>
+            </div>
+            <footer class="route-footer">
+              <div class="endpoint-block"><span class="field-caption">BASE URL</span><button id="overview-copy" class="copy-value" aria-label="Copy API base URL"><code id="overview-url"></code><svg><use href="#i-copy"/></svg></button></div>
+              <div class="boundary-block"><span class="field-caption">DATA POLICY</span><button id="policy-action" class="button bare policy-link"><svg><use href="#i-shield"/></svg><span id="overview-policy">Local only</span><svg class="trailing"><use href="#i-chevron"/></svg></button></div>
+            </footer>
+          </section>
+          <section id="overview-rollout" class="panel overview-rollout" aria-label="Invoice rollout" hidden>
+            <span class="test-icon"><svg><use href="#i-rollout"/></svg></span><div><h2 id="overview-rollout-title">Invoice rollout</h2><p id="overview-rollout-detail"></p></div><button class="button subtle small" data-go="rollout">Open rollout <svg><use href="#i-arrow"/></svg></button>
+          </section>
+          <div class="compare-entry"><svg><use href="#i-compare"/></svg><button class="button bare small" data-go="compare">Test my models <svg><use href="#i-arrow"/></svg></button></div>
+          <div class="overview-bottom">
+            <section class="panel test-panel" aria-labelledby="test-title">
+              <header class="panel-head"><div><h2 id="test-title">Try the gateway</h2><p id="test-description">Test the workflow without a provider or API key.</p></div><span class="test-icon"><svg><use href="#i-terminal"/></svg></span></header>
+              <form id="test-form">
+                <label for="test-prompt">Test prompt</label>
+                <textarea id="test-prompt" rows="2" required maxlength="4000">Say hello in one short sentence.</textarea>
+                <div class="form-actions"><button id="preview" type="button" class="button subtle"><svg><use href="#i-eye"/></svg> Preview route</button><button id="send-test" type="submit" class="button primary"><svg><use href="#i-play"/></svg> Send test</button><button id="stop-test" type="button" class="button danger-outline" hidden><svg><use href="#i-stop"/></svg> Stop</button></div>
+              </form>
+              <div id="test-result" class="test-result" aria-live="polite" hidden></div>
+            </section>
+            <section class="panel activity-panel" aria-labelledby="latest-title">
+              <header class="panel-head"><div><h2 id="latest-title">Recent activity</h2><p>Every request has a traceable decision.</p></div><button class="button bare view-all" data-go="activity">View all <svg><use href="#i-arrow"/></svg></button></header>
+              <div id="recent-list" class="recent-list"></div>
+              <div class="activity-footer"><svg><use href="#i-lock"/></svg> Prompt and response content are never stored in receipts.</div>
+            </section>
+          </div>
+        </section>
+        <section id="practice" class="page practice-page" aria-labelledby="practice-title" data-status="loading" hidden>
+          <header class="practice-head">
+            <div><div class="practice-scope"><svg aria-hidden="true"><use href="#i-shield"/></svg> Isolated practice <span></span> Simulated models</div><h1 id="practice-title">Practice setup</h1><p>Rehearse the real connection workflow with two local sample models.</p></div>
+            <button id="practice-back" type="button" class="button subtle" data-go="overview"><svg class="practice-back-icon" aria-hidden="true"><use href="#i-arrow"/></svg> Back to overview</button>
+          </header>
+          <div id="practice-error" class="practice-error" role="alert" hidden><div><strong id="practice-error-title">Unable to load practice</strong><p id="practice-error-text"></p></div><button id="practice-refresh" type="button" class="button subtle small"><svg aria-hidden="true"><use href="#i-undo"/></svg> Refresh</button></div>
+          <div id="practice-loading" class="panel practice-loading" role="status">Loading practice…</div>
+          <div id="practice-workspace" class="practice-workspace" hidden>
+            <aside class="panel practice-progress" aria-label="Practice progress">
+              <header><h2>Your steps</h2><span id="practice-progress-count">0 of 5 complete</span></header>
+              <ol id="practice-steps"></ol>
+              <p class="practice-progress-note"><svg aria-hidden="true"><use href="#i-clock"/></svg> A run expires after 15 minutes of inactivity.</p>
+            </aside>
+            <div class="practice-body">
+              <section class="panel practice-panel" id="practice-action" aria-labelledby="practice-step-title">
+                <div class="practice-panel-inner">
+                  <div class="practice-panel-meta"><span class="practice-eyebrow" id="practice-step-meta">5 guided steps</span><span id="practice-status" class="tag simulated">Ready to practice</span></div>
+                  <h2 id="practice-step-title" tabindex="-1">Practice a safe connection</h2><p class="practice-description" id="practice-detail"></p>
+                  <div class="practice-prior" id="practice-prior" hidden><svg aria-hidden="true"><use href="#i-check"/></svg><p><strong>Previous check</strong> <span id="practice-prior-evidence"></span></p></div>
+                  <section id="practice-config" class="practice-config" aria-label="Redacted configuration preview" hidden><h3><svg aria-hidden="true"><use href="#i-terminal"/></svg> Sample <code>.env</code> preview <span>Redacted</span></h3><pre><code id="practice-preview"></code></pre></section>
+                  <form id="practice-form" hidden>
+                    <fieldset id="practice-choices" class="practice-choices" hidden><legend>Choose one answer</legend><div id="practice-options"></div></fieldset>
+                  </form>
+                  <div id="practice-feedback" class="practice-feedback" role="status" aria-live="polite" hidden></div>
+                  <div id="practice-hint-panel" class="practice-hint-panel" hidden><strong><svg aria-hidden="true"><use href="#i-info"/></svg> Hint</strong><p id="practice-hint-text"></p></div>
+                  <section id="practice-receipt" aria-labelledby="practice-receipt-title" hidden>
+                    <h3 id="practice-receipt-title">Practice receipt</h3><dl id="practice-summary" class="practice-summary"></dl><ol id="practice-evidence" class="practice-evidence"></ol>
+                  </section>
+                  <div class="practice-actions">
+                    <button type="button" id="practice-start" class="button primary"><svg aria-hidden="true"><use href="#i-play"/></svg><span>Start practice</span><svg class="trailing" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+                    <button type="submit" form="practice-form" id="practice-next" class="button primary" hidden><span>Continue</span><svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
+                    <button type="button" id="practice-hint" class="button subtle" hidden><svg aria-hidden="true"><use href="#i-info"/></svg> Get a hint</button>
+                    <button type="button" id="practice-export" class="button subtle" hidden><svg aria-hidden="true"><use href="#i-copy"/></svg> Export receipt</button>
+                    <button type="button" id="practice-stop" class="button bare practice-stop" hidden>Stop practice</button>
+                    <button type="button" id="practice-clear" class="button bare practice-stop" hidden>Forget receipt</button>
+                  </div>
+                  <p id="practice-working" class="practice-working" role="status" hidden>Working on the practice run…</p>
+                  <div id="practice-real-next" class="practice-real-next" hidden><div><h3>Use your real gateway</h3><p>Review your actual models and connect your app when ready.</p></div><button type="button" class="button subtle small" data-go="models">Models <svg aria-hidden="true"><use href="#i-arrow"/></svg></button><button type="button" class="button subtle small" data-go="connect">Connect <svg aria-hidden="true"><use href="#i-arrow"/></svg></button></div>
+                </div>
+                <footer class="practice-safety"><svg aria-hidden="true"><use href="#i-lock"/></svg><span>Runs in a disposable environment. No provider requests or changes to your real setup.</span></footer>
+              </section>
+              <section class="panel practice-route" aria-labelledby="practice-route-title" data-outage="false">
+                <header><h2 id="practice-route-title">Practice route</h2><span class="tag simulated">Simulated</span></header>
+                <div class="practice-route-grid">
+                  <div class="practice-route-node" id="practice-app-node"><span class="node-icon"><svg aria-hidden="true"><use href="#i-terminal"/></svg></span><div><strong>Sample app</strong><small id="practice-app-state">Original config</small></div></div>
+                  <svg class="practice-route-arrow" aria-hidden="true"><use href="#i-arrow"/></svg>
+                  <div class="practice-route-node practice-gateway-node"><span class="node-icon"><svg aria-hidden="true"><use href="#i-mark"/></svg></span><div><strong>LLMR <code>auto</code></strong><small>Practice gateway</small></div></div>
+                  <svg class="practice-route-arrow" aria-hidden="true"><use href="#i-arrow"/></svg>
+                  <div class="practice-route-node" id="practice-destination-node"><span class="node-icon"><svg aria-hidden="true"><use href="#i-cpu"/></svg></span><div><strong id="practice-destination">Cedar</strong><small id="practice-dest-state">Local model</small></div></div>
+                </div>
+                <p class="practice-route-note" id="practice-route-note"></p>
+              </section>
+            </div>
+          </div>
+        </section>
+        <section id="compare" class="page" aria-labelledby="compare-title" hidden>
+          <div class="page-head"><div><h1 id="compare-title">Test my models</h1><p>Compare quality, speed and cost before changing where requests go.</p></div><div class="row page-actions"><select id="compare-history" aria-label="Recent comparison reports" hidden></select><button id="compare-new" class="button subtle" hidden><svg><use href="#i-plus"/></svg> New comparison</button></div></div>
+          <div id="compare-error" class="message error" role="alert" hidden></div>
+          <div id="compare-workspace" class="comparison-layout">
+            <div class="comparison-main">
+              <section id="compare-welcome" class="comparison-welcome panel">
+                <div class="comparison-emblem"><svg><use href="#i-compare"/></svg></div>
+                <div class="field-caption">SIMULATED COMPARISON</div>
+                <h2>Try a sample run</h2><p>See two example models answer the same tasks. Explore the scorecard without a provider, API key or spend.</p>
+                <button id="compare-demo" class="button primary"><svg><use href="#i-play"/></svg> Run simulated comparison</button>
+              </section>
+              <section id="compare-setup-entry" class="panel compare-inset"><div class="row"><svg><use href="#i-models"/></svg><h2>Compare your connections</h2></div><p>Choose a verified Chat reference and up to three challengers. Review every prompt and its spending ceiling before you run.</p><button id="compare-real" class="button subtle">Set up a comparison <svg><use href="#i-arrow"/></svg></button></section>
+              <form id="compare-form" class="panel" hidden>
+                <header class="panel-head"><div><h2>Configure comparison</h2><p>Each connection receives the same prompts.</p></div></header>
+                <div class="compare-form-body">
+                  <label for="compare-suite">Test suite</label><select id="compare-suite"><option value="screen">Screen · 28 graded cases</option><option value="pilot">Development pilot · 300 cases</option><option value="study">Private development</option><option value="holdout">Private invoice holdout</option></select>
+                  <label for="compare-reference">Reference model</label><select id="compare-reference" required></select>
+                  <fieldset><legend>Challengers</legend><div id="compare-challengers"></div></fieldset>
+                  <details class="compare-disclosure"><summary>Connection readiness and quotas</summary><div id="compare-readiness"></div><button type="button" class="button bare small" data-go="models">Manage models <svg><use href="#i-arrow"/></svg></button></details>
+                  <div id="compare-private" hidden><label for="compare-file">Invoice cases · JSON file</label><input id="compare-file" type="file" accept=".json,application/json"><p class="helper">Supply an array of 1–1,200 cases. Preview sends the file to this gateway. Running sends only prompts to the selected models.</p><details class="compare-disclosure"><summary>Case format</summary><pre>[{
+  "group": "vendor-template",
+  "document": "Invoice A7, 2026-11-05, USD 4.00",
+  "answer": {
+    "invoice_number": "A7",
+    "invoice_date": "2026-11-05",
+    "currency": "USD",
+    "total_minor": 400
+  }
+}]</pre></details><p id="compare-study-note" class="message" hidden>Use the same group for related vendor or template documents. Replay requires at least two distinct groups. Starting a study uses its groups and documents for development, even if the run is cancelled. They become unavailable for future qualification.</p><label id="compare-independent-label" class="compare-check"><input id="compare-independent" type="checkbox"> These vendor and template groups are independent and unused in development or previous qualification.</label></div>
+                  <label for="compare-cap">Maximum estimated spend · USD</label><input id="compare-cap" type="number" min="0" step="any" value="0" required><p class="helper">Use zero for connections with explicit zero token prices.</p>
+                  <details class="compare-disclosure"><summary>Output and timing limits</summary><div class="compare-limits"><label>Output tokens<input id="compare-tokens" type="number" min="1" value="256" required></label><label>First output · ms<input id="compare-first" type="number" min="1" value="2000" required></label><label>Completion · ms<input id="compare-total" type="number" min="1" value="15000" required></label></div></details>
+                  <p id="compare-form-hint" class="helper" aria-live="polite"></p><button id="compare-preview" class="button primary" type="submit"><svg><use href="#i-eye"/></svg> Review preflight</button> <button id="compare-form-models" type="button" class="button subtle" data-go="models" hidden>Open Models <svg><use href="#i-arrow"/></svg></button>
+                </div>
+              </form>
+              <section id="compare-review" class="panel compare-inset" hidden aria-label="Preflight review"></section>
+              <section id="compare-results" aria-label="Comparison report" hidden></section>
+            </div>
+            <aside class="comparison-rail"><section id="compare-profile" class="panel compare-inset" aria-label="Workload routing"></section>
+            <section id="compare-guide" class="compare-guide"><h2>How comparisons work</h2><ol><li><strong>Review the test</strong><p>Inspect models, prompts and limits.</p></li><li><strong>Run the same cases</strong><p>Grade each answer against a known result.</p></li><li><strong>Read the evidence</strong><p>See which model succeeds within both deadlines.</p></li></ol></section></aside>
+          </div>
+        </section>
+        <section id="rollout" class="page rollout-page" aria-labelledby="rollout-title" hidden>
+          <div class="page-head"><div><h1 id="rollout-title">Invoice rollout</h1><p>Review live invoice evidence and expand a qualified route in controlled stages.</p></div><button class="button subtle" id="rollout-refresh" type="button">Refresh</button></div>
+          <div id="rollout-error" class="message error" role="alert" hidden></div>
+          <p id="rollout-loading" class="panel rollout-loading" role="status">Loading rollout status…</p>
+          <div id="rollout-preview-bar" class="rollout-preview-bar" hidden>
+            <div><span class="tag simulated">READ-ONLY EXAMPLE</span><p>Synthetic evidence for exploring the workflow. Your live route is unchanged.</p></div>
+            <div class="rollout-preview-controls"><label for="rollout-scenario">Scenario</label><select id="rollout-scenario"><option value="ready">Ready for 25%</option><option value="collecting">Collecting reviews</option><option value="waiting">Waiting 24 hours</option><option value="full">Full rollout</option><option value="paused">Paused</option></select><button class="button subtle small" id="rollout-exit" type="button">Exit preview</button></div>
+          </div>
+          <div id="rollout-content" hidden>
+            <section class="panel rollout-primary" aria-labelledby="rollout-status-title">
+              <header class="rollout-status-head"><div><div class="row gap"><span class="field-caption">ROUTING STATUS</span><span id="rollout-mode" class="tag">Off</span></div><h2 id="rollout-status-title"></h2><p id="rollout-status-detail"></p><div id="rollout-status-next" class="rollout-status-next" hidden><strong>Next step</strong><span id="rollout-status-next-detail"></span><button id="rollout-jump-reviews" class="button bare small" type="button" hidden>View reviews <svg><use href="#i-arrow"/></svg></button></div></div><button id="rollout-stop" class="button danger-outline small" type="button" hidden><svg><use href="#i-stop"/></svg> Return to pin</button></header>
+              <div class="rollout-path">
+                <div class="rollout-path-caption"><h3>Stage progression</h3><span>Challenger share of eligible traffic</span></div>
+                <ol class="rollout-stages" id="rollout-stages" aria-label="Invoice rollout stages"></ol>
+              </div>
+              <div id="rollout-intro" class="rollout-intro" hidden>
+                <div><h3>Start with strong evidence</h3><p>Compare two verified models on an independent invoice holdout, enable shadow routing, then approve the 1% pilot in Compare. Return here to review real receipts and decide whether to expand.</p><button class="button primary" data-go="compare">Open Compare <svg><use href="#i-arrow"/></svg></button></div>
+                <div><h3>Explore the workflow</h3><p>See a realistic rollout with stage evidence, reviews, safeguards and transition history.</p><button class="button subtle" id="rollout-demo" type="button"><svg><use href="#i-eye"/></svg> Explore an example</button></div>
+              </div>
+              <div id="rollout-live-info" hidden>
+                <div id="rollout-allocation" class="rollout-allocation"></div>
+                <div class="rollout-route-footer"><div id="rollout-profile-facts"></div><details><summary>Routing limits and profile</summary><dl class="rollout-facts" id="rollout-limits"></dl></details></div>
+              </div>
+            </section>
+            <section id="rollout-evidence" class="panel rollout-evidence" aria-labelledby="rollout-evidence-title" hidden>
+              <header class="rollout-section-head"><div><h2 id="rollout-evidence-title">Stage evidence</h2><p id="rollout-evidence-subtitle"></p></div><span id="rollout-gate-badge" class="tag"></span></header>
+              <div class="rollout-evidence-grid"><div id="rollout-gate-checks" class="rollout-checks"></div>
+                <aside class="rollout-next"><div class="field-caption">NEXT SAFE STEP</div><h3 id="rollout-next-title"></h3><p id="rollout-next-reason"></p><button id="rollout-advance" class="button primary" type="button" hidden></button><button class="button subtle small" id="rollout-shadow-compare" type="button" data-go="compare" hidden>Open Compare <svg><use href="#i-arrow"/></svg></button><p id="rollout-next-note"></p></aside>
+              </div>
+            </section>
+            <section id="rollout-review-panel" class="panel rollout-reviews" aria-labelledby="rollout-reviews-title" hidden>
+              <header class="rollout-section-head"><div><h2 id="rollout-reviews-title" tabindex="-1">Independent reviews</h2><p>Match each receipt ID to the original task in your application. LLMR retains neither its prompt nor its answer.</p><button class="button bare small" id="rollout-open-outcomes" type="button" data-go="outcomes" hidden>Connect a grader in Outcomes <svg><use href="#i-arrow"/></svg></button></div><span class="tag" id="rollout-review-count"></span></header>
+              <p id="rollout-review-warning" class="rollout-review-warning"><svg><use href="#i-info"/></svg> Review the original answer before marking a receipt. An incorrect review immediately freezes the rollout and returns new jobs to the pin. Clearing Activity leaves this review queue intact.</p>
+              <div id="rollout-review-rows"></div>
+              <footer class="rollout-review-footer" id="rollout-review-footer" hidden><span id="rollout-review-page"></span><div class="row"><button id="rollout-review-prev" class="button subtle small" type="button">Previous</button><button id="rollout-review-next" class="button subtle small" type="button">Next</button></div></footer>
+            </section>
+            <section id="rollout-stage-panel" class="panel" aria-labelledby="rollout-stage-title" hidden><header class="rollout-section-head"><div><h2 id="rollout-stage-title">Stage record</h2><p>Completed challenger jobs and independent reviews in each started stage.</p></div></header><div id="rollout-stage-record"></div></section>
+            <section id="rollout-history-panel" class="panel" aria-labelledby="rollout-history-title" hidden><header class="rollout-section-head"><div><h2 id="rollout-history-title">Decision history</h2><p>Recent transitions, including pauses and return to pin.</p></div></header><div id="rollout-history"></div></section>
+            <p id="rollout-updated" class="rollout-updated"></p>
+          </div>
+        </section>
+        <section id="lab" class="page lab-page" aria-labelledby="lab-title" hidden>
+          <div class="page-head">
+            <div><h1 id="lab-title">Routing Lab</h1><p id="lab-description">Explore smarter routing using saved comparison evidence.</p></div>
+            <button id="lab-export" class="button subtle" type="button" disabled>Export JSON</button>
+            <button id="match-export" class="button subtle" type="button" hidden disabled>Export match JSON</button>
+            <button id="scorecard-export" class="button subtle" type="button" hidden disabled>Export scorecard JSON</button>
+            <button id="scorecard-jump-results" class="button subtle" type="button" hidden>Jump to results <svg class="sc-down" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+          </div>
+          <div id="lab-boundary" class="lab-boundary"><svg aria-hidden="true"><use href="#i-shield"/></svg><strong>Offline experiment</strong><span>Zero dispatch · No traffic changes</span></div>
+          <div class="lab-mode" role="group" aria-label="Lab mode">
+            <button id="lab-overview-open" type="button" aria-pressed="true" aria-controls="lab-results">Policy overview</button>
+            <button id="lab-match-open" type="button" aria-pressed="false" aria-controls="lab-match">Head to head</button>
+            <button id="lab-tasks-open" type="button" aria-pressed="false" aria-controls="lab-whole-tasks">Whole tasks</button>
+            <button id="lab-scorecard-open" type="button" aria-pressed="false" aria-controls="lab-scorecard">Scorecard</button>
+          </div>
+          <form id="lab-form" class="panel lab-config">
+            <div class="lab-config-main">
+              <div><label for="lab-source">Comparison evidence</label><select id="lab-source" required><option value="">Loading sources…</option></select><p id="lab-source-note" class="helper"></p></div>
+              <div><label for="lab-family">Workload</label><select id="lab-family"><option value="">All workloads</option></select></div>
+            </div>
+            <details id="lab-assumptions" class="lab-disclosure">
+              <summary>Scenario assumptions <span id="lab-scenario-summary"></span></summary>
+              <p>Use the same deadlines for every policy. Added costs and time are estimates in this replay.</p>
+              <div class="lab-inputs">
+                <label>First output (ms)<input id="lab-first" type="number" min="1" max="120000" step="1" value="2000" required></label>
+                <label>Completion (ms)<input id="lab-total" type="number" min="1" max="120000" step="1" value="15000" required></label>
+                <label>Future task volume<input id="lab-volume" type="number" min="0" max="1000000000" step="1" value="0" required><span>0 excludes evaluation cost</span></label>
+                <label>Route fee (USD/request)<input id="lab-router-usd" type="number" min="0" max="1000000" step="any" value="0" required></label>
+                <label>Routing time (ms/request)<input id="lab-router-ms" type="number" min="0" max="120000" step="any" value="0" required></label>
+                <label>Check fee (USD/check)<input id="lab-check-usd" type="number" min="0" max="1000000" step="any" value="0" required></label>
+                <label>Checking time (ms/check)<input id="lab-check-ms" type="number" min="0" max="120000" step="any" value="0" required></label>
+                <label>Extra compute (USD/attempt)<input id="lab-extra-usd" type="number" min="0" max="1000000" step="any" value="0" required></label>
+              </div>
+              <fieldset class="lab-pool"><legend>Model pool</legend><p>Keep the reference and at least one challenger.</p><div id="lab-models"></div></fieldset>
+            </details>
+            <footer class="lab-config-footer">
+              <p id="lab-status" role="status" aria-live="polite">Loading comparison evidence…</p>
+              <div class="row"><button id="lab-reset" type="button" class="button subtle" disabled>Reset baseline</button><button id="lab-run" type="submit" class="button primary" disabled>Apply scenario <svg aria-hidden="true"><use href="#i-arrow"/></svg></button></div>
+            </footer>
+          </form>
+          <div class="message error lab-error" id="lab-error" role="alert" hidden><span id="lab-error-text"></span><button id="lab-retry" type="button" class="button subtle small">Retry</button></div>
+          <div id="lab-match" hidden>
+            <form id="match-form" class="panel match-config" aria-labelledby="match-title">
+              <header class="lab-evidence-head match-config-head"><div><h2 id="match-title">Compare two strategies</h2><p>Replay the same tasks with one model choice per strategy.</p></div><span id="match-scenario-kind" class="tag simulated"></span></header>
+              <div class="match-selectors">
+                <div class="match-side-field candidate"><label for="match-candidate"><span class="match-dot candidate"></span>Candidate</label><select id="match-candidate"></select></div>
+                <div class="match-side-field baseline"><label for="match-baseline"><span class="match-dot baseline"></span>Baseline</label><select id="match-baseline"></select></div>
+                <div class="match-budget-field"><label for="match-budget">Shared budget <span>optional</span></label><div class="match-money"><span aria-hidden="true">$</span><input id="match-budget" type="number" min="0" max="1000000000" step="any" placeholder="No cap" aria-describedby="match-budget-note"></div><p id="match-budget-note" class="helper">USD per strategy</p></div>
+              </div>
+              <details class="match-import" id="match-import">
+                <summary id="match-worksheet-open">Compare against another router <span>Import JSON</span></summary>
+                <div class="match-import-body">
+                  <p>Download a worksheet for this applied scenario, fill in the routing choices and measured decision overhead, then select the completed file. Use <code>routed</code>, <code>failed</code> or <code>unsupported</code> for every task. Unsupported tasks must have zero overhead.</p>
+                  <p class="match-privacy"><svg aria-hidden="true"><use href="#i-shield"/></svg><span>Local gateway only · JSON up to 1 MiB. Include only the worksheet fields. Keep prompts, grades and credentials out of the file.</span></p>
+                  <div class="match-import-actions"><button id="match-template" class="button subtle" type="button">Download worksheet</button><div><label for="match-file" class="compare-sr">Choose completed router JSON</label><button id="match-file-open" class="button subtle" type="button">Choose completed JSON</button><input id="match-file" class="compare-sr" type="file" accept=".json,application/json" tabindex="-1" aria-hidden="true"></div><button id="match-clear-import" class="button bare" type="button" hidden>Use built-in baseline</button></div>
+                  <p id="match-file-status" class="helper" role="status">No file selected.</p>
+                </div>
+              </details>
+              <footer class="lab-config-footer match-config-footer"><p id="match-status" role="status" aria-live="polite">Choose a scenario to start.</p><button id="match-run" class="button primary" type="submit" disabled>Compare <svg aria-hidden="true"><use href="#i-arrow"/></svg></button></footer>
+            </form>
+            <div id="match-error" class="message error lab-error" role="alert" hidden></div>
+            <div id="match-results" hidden>
+              <section class="panel match-evidence" aria-labelledby="match-result-title">
+                <header class="lab-evidence-head"><div><h2 id="match-result-title">Paired results</h2><p id="match-report-meta"></p></div><span id="match-kind" class="tag simulated"></span></header>
+                <div id="match-finding" class="match-finding"></div>
+                <div id="match-outcomes" class="match-outcomes"></div>
+                <div id="match-metrics" class="match-metrics"></div>
+                <div id="match-coverage" class="match-coverage"></div>
+              </section>
+              <section id="match-budget-results" class="panel match-budget-results" aria-labelledby="match-budget-title" hidden><header class="lab-evidence-head"><div><h2 id="match-budget-title">Under the same spending cap</h2><p id="match-budget-caption"></p></div></header><div id="match-budget-content"></div></section>
+              <details class="panel lab-disclosure match-detail" open><summary>Results by workload</summary><div id="match-families"></div></details>
+              <section id="match-tasks" class="panel match-tasks" aria-labelledby="match-tasks-title"><header class="lab-evidence-head"><div><h2 id="match-tasks-title" tabindex="-1">Task decisions</h2><p>Inspect paired outcomes and routing choices.</p></div><div><label for="match-filter">Show</label><select id="match-filter"><option value="all">All tasks</option><option value="both">Both succeeded</option><option value="candidate_only">Candidate only</option><option value="baseline_only">Baseline only</option><option value="neither">Neither succeeded</option><option value="changed">Changed route</option></select></div></header>
+                <div class="match-task-scroll" role="region" aria-label="Task decisions" tabindex="0"><table id="match-task-table" class="match-table"><caption class="compare-sr">Paired decisions and outcomes</caption><thead><tr><th scope="col">Task / workload</th><th scope="col">Candidate</th><th scope="col">Baseline</th></tr></thead><tbody id="match-task-rows"></tbody></table></div>
+                <footer class="lab-task-footer"><p id="match-page-info" role="status"></p><div class="row"><button id="match-prev" class="button subtle small" type="button">Previous</button><button id="match-next" class="button subtle small" type="button">Next</button></div></footer>
+              </section>
+              <details class="panel lab-disclosure match-detail"><summary>How to read these results</summary><div id="match-method"></div></details>
+            </div>
+          </div>
+          <div id="lab-results" hidden>
+            <section class="panel lab-evidence" aria-labelledby="lab-evidence-title">
+              <header class="lab-evidence-head"><div><h2 id="lab-evidence-title">Cost and success trade-off</h2><p id="lab-report-meta"></p></div><span id="lab-kind" class="tag simulated"></span></header>
+              <p id="lab-advice" class="lab-advice"></p>
+              <div class="lab-visual">
+                <figure class="lab-figure">
+                  <div id="lab-chart" class="lab-chart"></div>
+                  <figcaption id="lab-chart-caption">Lower cost and higher success move toward the top-left. Select a point or policy to inspect the outcome.</figcaption>
+                </figure>
+                <aside class="lab-outcome" aria-labelledby="lab-selected-title">
+                  <div class="lab-policy-field"><label for="lab-policy">Inspect policy</label><select id="lab-policy"></select></div>
+                  <div id="lab-selected"></div>
+                </aside>
+              </div>
+              <div class="lab-scroll" tabindex="0" role="region" aria-label="Policy comparison table"><table class="lab-table" id="lab-policies"><caption class="compare-sr">Policy outcomes on held-out tasks</caption><thead><tr><th scope="col">Policy</th><th scope="col">Success</th><th scope="col">Cost / success</th><th scope="col">Savings</th><th scope="col">P95 first / total</th></tr></thead><tbody></tbody></table></div>
+              <p class="lab-table-note">Success means correct within both deadlines. Savings compare cost per success against the reference. Unknown costs are excluded from the plot.</p>
+            </section>
+            <section class="panel lab-tasks" aria-labelledby="lab-tasks-title">
+              <header class="lab-evidence-head"><div><h2 id="lab-tasks-title">Task decisions</h2><p id="lab-task-policy"></p></div><div><label for="lab-filter">Show</label><select id="lab-filter"><option value="all">All tasks</option><option value="failed">Failed</option><option value="changed">Changed route</option></select></div></header>
+              <div class="lab-scroll" tabindex="0" role="region" aria-label="Task decision table"><table class="lab-table lab-task-table"><caption class="compare-sr">Task-level outcomes for the selected policy</caption><thead><tr><th scope="col">Task / group fold</th><th scope="col">Decision and reason</th><th scope="col">Outcome</th><th scope="col">USD</th><th scope="col">First / total</th></tr></thead><tbody id="lab-task-rows"></tbody></table></div>
+              <footer class="lab-task-footer"><p id="lab-page-info" role="status"></p><div class="row"><button id="lab-prev" class="button subtle small" type="button">Previous</button><button id="lab-next" class="button subtle small" type="button">Next</button></div></footer>
+            </section>
+            <details class="panel lab-disclosure lab-method"><summary>Methodology, headroom and calibration</summary><div id="lab-method"></div></details>
+          </div>
+          <div id="lab-whole-tasks" hidden>
+            <section class="panel tasks-setup" aria-labelledby="tasks-title">
+              <header class="tasks-setup-top">
+                <div><h2 id="tasks-title">Compare complete jobs</h2><p>Follow repeated tool calls through to a graded result, beyond the single model choice in a replay.</p></div>
+                <span class="tag local"><svg aria-hidden="true"><use href="#i-shield"/></svg> Local test</span>
+              </header>
+              <div id="tasks-intro" class="tasks-intro">
+                <div class="tasks-cases">
+                  <div><span class="tasks-case-icon"><svg aria-hidden="true"><use href="#i-edit"/></svg></span><p><strong>12 repository edits</strong><small>Graded by hidden tests</small></p></div>
+                  <div><span class="tasks-case-icon"><svg aria-hidden="true"><use href="#i-outcomes"/></svg></span><p><strong>12 invoices</strong><small>Graded by expected values</small></p></div>
+                </div>
+                <div class="tasks-path-map" aria-label="Each task runs independently through two paths on the same scripted loopback server">
+                  <div class="tasks-path-name"><span class="tasks-path-line gateway"></span>Via temporary LLMR</div><div class="tasks-path-arrow" aria-hidden="true">→</div>
+                  <div class="tasks-path-name"><span class="tasks-path-line direct"></span>Direct connection</div><div class="tasks-path-arrow" aria-hidden="true">→</div>
+                  <div class="tasks-loopback"><svg aria-hidden="true"><use href="#i-cpu"/></svg><strong>Scripted loopback</strong><small>Same server · fresh tasks</small></div>
+                </div>
+              </div>
+              <div class="tasks-actions">
+                <p id="tasks-status" role="status" aria-live="polite">No paid requests or live changes. Includes 3 separate recovery checks.</p>
+                <div class="tasks-action-buttons"><button id="tasks-run" type="button" class="button primary"><svg aria-hidden="true"><use href="#i-play"/></svg><span>Run local test</span></button><button id="tasks-file-open" type="button" class="button subtle">Open report</button><input id="tasks-file" type="file" accept=".json,application/json" aria-label="Open a whole-task report JSON" hidden><button id="tasks-export" type="button" class="button subtle" hidden>Export JSON</button></div>
+              </div>
+              <details class="tasks-cli"><summary>Use your own endpoints with the CLI</summary>
+                <p>To compare two Chat Completions endpoints, start with <code>examples/tasks.json</code> and save a private copy as <code>tasks.local.json</code>. Run the preview first to check the cost ceiling. Approve any paid requests explicitly when you choose to run live.</p>
+                <div><span>Run the scripted test</span><code>llmr lab tasks</code></div>
+                <div><span>Preview the configured test</span><code>llmr lab tasks -config tasks.local.json</code></div>
+                <div><span>Run after reviewing and approving cost</span><code>llmr lab tasks -config tasks.local.json -live -out results.json</code></div>
+                <p>Open the resulting JSON report here. Keep configuration files on your machine.</p>
+              </details>
+            </section>
+            <div id="tasks-error" class="message error lab-error" role="alert" hidden><span id="tasks-error-text"></span><button id="tasks-retry" type="button" class="button subtle small">Retry</button></div>
+            <div id="tasks-results" hidden>
+              <section class="panel tasks-summary" aria-labelledby="tasks-summary-title">
+                <header class="lab-evidence-head"><div><h2 id="tasks-summary-title">Paired results</h2><p id="tasks-report-meta"></p></div><span id="tasks-kind" class="tag simulated"></span></header>
+                <p id="tasks-import-note" class="tasks-notice" hidden>Imported measurements are self-reported. The viewer checks the report structure and recalculates scores.</p>
+                <p id="tasks-partial" class="tasks-notice warning" hidden></p>
+                <p id="tasks-finding" class="match-finding"></p>
+                <div id="tasks-metrics"></div>
+              </section>
+              <section class="panel tasks-explorer" aria-labelledby="tasks-explorer-title">
+                <header class="lab-evidence-head"><div><h2 id="tasks-explorer-title">Inspect a task</h2><p>Compare each path’s calls, final grade and timing.</p></div><div class="tasks-filter-wrap"><label for="tasks-filter">Show</label><select id="tasks-filter"><option value="all">All tasks</option><option value="code">Repository edits</option><option value="invoice">Invoices</option><option value="problems">Problems</option></select></div></header>
+                <div class="tasks-explorer-grid">
+                  <aside class="tasks-case-list" aria-label="Task list"><p id="tasks-list-count" role="status"></p><div id="tasks-list"></div></aside>
+                  <div id="tasks-detail" aria-live="polite"></div>
+                </div>
+              </section>
+              <section id="tasks-controls" class="panel tasks-controls" aria-labelledby="tasks-controls-title" hidden>
+                <header class="lab-evidence-head"><div><h2 id="tasks-controls-title">Recovery checks</h2><p>Isolated LLMR path only. These checks are separate from the 24 graded tasks.</p></div><span id="tasks-controls-count" class="tag local"></span></header>
+                <div id="tasks-controls-list"></div>
+              </section>
+            </div>
+          </div>
+          <div id="lab-scorecard" hidden>
+            <form id="scorecard-form" class="panel scorecard-setup" aria-labelledby="scorecard-title">
+              <header class="sc-setup-heading">
+                <div><h2 id="scorecard-title">Evidence scorecard</h2><p>Review savings, accuracy and timing before changing a route.</p></div>
+                <span class="sc-local"><svg aria-hidden="true"><use href="#i-shield"/></svg> Local evidence</span>
+              </header>
+              <div class="sc-fields">
+                <div><label for="scorecard-source">Evidence source</label><select id="scorecard-source"><option value="sample">Built-in sample</option></select><p id="scorecard-source-note" class="helper">Uses the source’s default scenario.</p></div>
+                <div><label for="scorecard-candidate">Candidate strategy</label><select id="scorecard-candidate"><option value="rules">Workload rules</option><option value="learned">Learned selection</option></select></div>
+                <div><label for="scorecard-budget">Trial budget (USD)</label><input id="scorecard-budget" type="number" min="0" step="any" placeholder="Optional"></div>
+              </div>
+              <details id="scorecard-evidence" class="sc-evidence">
+                <summary><span>Add optional evidence</span><span id="scorecard-evidence-count" class="sc-disclosure-note">3 report types · 5 incident flags</span></summary>
+                <div class="sc-evidence-inner">
+                  <p class="sc-privacy"><svg aria-hidden="true"><use href="#i-shield"/></svg> Files are processed by the local gateway for this report. Choose only the requested JSON evidence. The dashboard does not retain the files or your selections between sessions.</p>
+                  <fieldset class="sc-attachments">
+                    <legend>Evidence files</legend>
+                    <div class="sc-file">
+                      <label for="scorecard-router-file">Head to head worksheet <small>Completed routing decisions · 1 MiB max</small></label>
+                      <div class="sc-file-controls"><input id="scorecard-router-file" type="file" accept=".json,application/json" aria-describedby="scorecard-router-file-status"><button class="button subtle small" id="scorecard-router-remove" type="button" disabled aria-label="Remove Head to head worksheet">Remove</button></div>
+                      <p id="scorecard-router-file-status" class="sc-file-status" role="status"></p>
+                    </div>
+                    <div class="sc-file">
+                      <label for="scorecard-whole-file">Whole tasks report <small>Paired workflow outcomes · 512 KiB max</small></label>
+                      <div class="sc-file-controls"><input id="scorecard-whole-file" type="file" accept=".json,application/json" aria-describedby="scorecard-whole-file-status"><button class="button subtle small" id="scorecard-whole-remove" type="button" disabled aria-label="Remove Whole tasks report">Remove</button></div>
+                      <p id="scorecard-whole-file-status" class="sc-file-status" role="status"></p>
+                    </div>
+                    <div class="sc-file">
+                      <label for="scorecard-study-file">Moderator worksheet <small>Study observations · 1 MiB max</small></label>
+                      <div class="sc-file-controls"><input id="scorecard-study-file" type="file" accept=".json,application/json" aria-describedby="scorecard-study-file-status"><button class="button subtle small" id="scorecard-study-remove" type="button" disabled aria-label="Remove moderator worksheet">Remove</button></div>
+                      <p id="scorecard-study-file-status" class="sc-file-status" role="status"></p>
+                    </div>
+                  </fieldset>
+                  <fieldset class="sc-incidents" id="scorecard-incidents">
+                    <legend>Observed incidents</legend><p>Any selected incident blocks the recommendation.</p>
+                    <label><input type="checkbox" value="egress" name="scorecard-incident"> Unauthorized transfer</label>
+                    <label><input type="checkbox" value="leak" name="scorecard-incident"> Data leak across projects</label>
+                    <label><input type="checkbox" value="duplicate" name="scorecard-incident"> Duplicate tool effect</label>
+                    <label><input type="checkbox" value="contract" name="scorecard-incident"> Lost request requirement</label>
+                    <label><input type="checkbox" value="cap" name="scorecard-incident"> Hard spending limit breached</label>
+                  </fieldset>
+                </div>
+              </details>
+              <div class="sc-runbar">
+                <p id="scorecard-status" role="status" aria-live="polite">Choose evidence to generate a scorecard.</p>
+                <div class="sc-actions"><button id="scorecard-reset" type="button" class="button bare">Reset</button><button id="scorecard-run" type="submit" class="button primary">Update scorecard <svg aria-hidden="true"><use href="#i-arrow"/></svg></button></div>
+              </div>
+              <div class="sc-timing-controls">
+                <div><h3>Measure gateway latency</h3><p>Local scripted streams. No model charges.</p><p>Only Standard scores overhead. Other presets are diagnostic.</p><button id="scorecard-jump-latency" type="button" class="button bare small" hidden>See latency results <svg class="sc-down" aria-hidden="true"><use href="#i-arrow"/></svg></button></div>
+                <div class="sc-timing-actions"><div><label for="scorecard-preset">Latency preset</label><select id="scorecard-preset"><option value="quick">Quick · about 2 s</option><option value="standard">Standard · about 10 s</option><option value="large">Large · 128 KiB, about 3 s</option><option value="long">Long · 1 MiB, about 2 s</option><option value="burst">Burst · about 1 s</option></select></div><button id="scorecard-measure" type="button" class="button subtle"><svg aria-hidden="true"><use href="#i-clock"/></svg> Measure latency</button></div>
+              </div>
+            </form>
+            <div id="scorecard-error" class="message error lab-error" role="alert" hidden><span id="scorecard-error-text"></span><button id="scorecard-retry" type="button" class="button subtle small">Retry</button></div>
+            <div id="scorecard-empty" class="sc-empty"><svg aria-hidden="true"><use href="#i-outcomes"/></svg><p>Generate a scorecard to see observed values, thresholds and the evidence still needed.</p></div>
+            <div id="scorecard-results" hidden>
+              <section class="panel sc-ledger" aria-labelledby="scorecard-verdict">
+                <header class="sc-recommendation">
+                  <div class="sc-report-context"><span id="scorecard-kind" class="tag simulated"></span><span id="scorecard-report-meta"></span></div>
+                  <h2 id="scorecard-verdict" tabindex="-1"></h2>
+                  <p id="scorecard-summary"></p>
+                  <p class="sc-boundary"><svg aria-hidden="true"><use href="#i-info"/></svg> Exploratory evidence for a development trial. No traffic changes or deployment authorization.</p>
+                </header>
+                <div class="sc-check-heading"><div><h3>Evidence checks</h3><p>Open a check for its evidence and next action.</p></div><div id="scorecard-counts" class="sc-counts"></div></div>
+                <div class="sc-check-columns" aria-hidden="true"><span>Check</span><span>Observed value</span><span>Threshold</span><span>Status</span></div>
+                <div id="scorecard-checks"></div>
+              </section>
+              <section class="panel sc-latency" aria-labelledby="scorecard-latency-title">
+                <header class="sc-section-header"><div><h2 id="scorecard-latency-title" tabindex="-1">Gateway latency</h2><p id="scorecard-latency-meta">Local scripted measurements.</p></div></header>
+                <div id="scorecard-latency"></div>
+              </section>
+              <section class="panel sc-comparisons" aria-labelledby="scorecard-comparisons-title">
+                <header class="sc-section-header"><div><h2 id="scorecard-comparisons-title">Supporting comparisons</h2><p>Paired replay by control strategy and workload, using the same source.</p></div></header>
+                <div id="scorecard-comparisons"></div>
+              </section>
+            </div>
+          </div>
+          <div id="lab-guide" class="lab-guide"><div><h2>Test on your own tasks</h2><p>Run a development comparison or import private invoice cases in Compare, then return here to replay the saved outcomes. Reserve fresh independent groups for qualification.</p></div><button class="button subtle" type="button" data-go="compare">Open Compare <svg aria-hidden="true"><use href="#i-arrow"/></svg></button></div>
+        </section>
+        <section id="projects" class="page projects-page" aria-labelledby="projects-title" hidden>
+          <header class="page-head"><div>
+            <h1 id="projects-title">Projects</h1>
+            <p>Connect Gemini or a local model in <button type="button" class="project-shortcut" id="project-providers">Chat → Providers</button>. For a compatible API like DeepSeek, use <button type="button" class="project-shortcut" id="project-add-model">Models → Add model</button>.</p>
+            <p>Choose your model in <strong>Open editor → Manual → Model</strong>.</p>
+          </div></header>
+          <div id="project-status" role="status"></div>
+          <div id="project-error" role="alert" class="message error" hidden></div>
+          <div class="panel desktop-team" id="desktop-team" hidden>
+            <div><strong id="desktop-team-name"></strong><p>Choose a project, then open a new editor group with the same roles, limits and final answer. No attachment or history is transferred.</p></div>
+            <button id="desktop-team-open" type="button" class="button primary">Open team draft</button>
+            <button id="desktop-team-dismiss" type="button" class="button subtle">Dismiss</button>
+          </div>
+          <section class="panel project-desk">
+            <div class="project-identity">
+              <div class="project-mark" aria-hidden="true"><svg><use href="#i-folder"/></svg><svg class="project-mark-branch"><use href="#i-branch"/></svg></div>
+              <div><h2 id="project-title">Open your first project</h2><p id="project-location">Choose a local folder, clone a GitHub repository, or start with an empty folder.</p></div>
+              <div class="project-identity-actions">
+                <button type="button" id="project-editor" class="button primary" hidden><svg><use href="#i-edit"/></svg>Open editor</button>
+                <button type="button" id="project-agents" class="button subtle" hidden><svg aria-hidden="true"><use href="#i-agents"/></svg>Native agents</button>
+                <button type="button" id="project-forget" class="button bare small" aria-label="Forget project" title="Remove from recent projects" hidden><svg><use href="#i-close"/></svg> Forget</button>
+              </div>
+            </div>
+            <div id="project-add-actions" class="project-actions"><button id="project-open" class="button primary"><svg><use href="#i-folder"/></svg>Open folder</button><button id="project-clone" class="button subtle"><svg><use href="#i-branch"/></svg>Clone from GitHub</button><button id="project-create" class="button subtle"><svg><use href="#i-plus"/></svg>Create folder</button></div>
+            <section id="project-modes" hidden><h3>Work in this project</h3><div class="project-mode-tabs" aria-label="Work mode" role="group">
+              <button type="button" id="project-mode-chat"><svg><use href="#i-chat"/></svg>LLMR Chat</button>
+              <button type="button" id="project-mode-claude"><svg><use href="#i-claude"/></svg>Claude Code</button>
+              <button type="button" id="project-mode-codex"><svg><use href="#i-codex"/></svg>Codex</button>
+              <button type="button" id="project-mode-pair"><svg><use href="#i-branch"/></svg>Claude + Codex</button>
+            </div><div class="project-start-row" id="project-single-mode"><div><strong id="project-destination"></strong><p id="project-mode-note"></p></div><button class="button primary" type="button" id="project-start"></button></div>
+            <section id="pair-panel" aria-labelledby="pair-title" hidden>
+              <header class="pair-head"><h2 id="pair-title">Pair programming</h2><p>Work in Claude Code with Codex on your Claude and ChatGPT subscriptions.</p></header>
+              <div class="pair-grid">
+                <div class="pair-workflow">
+                  <div class="pair-handoff">
+                    <span class="pair-agent"><svg aria-hidden="true"><use href="#i-claude"/></svg><span><strong>Claude Code</strong><small>Lead</small></span></span>
+                    <span class="pair-connector" aria-hidden="true"></span>
+                    <span class="pair-agent"><svg aria-hidden="true"><use href="#i-codex"/></svg><span><strong>Codex</strong><small id="pair-role">Reviewer</small></span></span>
+                  </div>
+                  <fieldset id="pair-workflows"><legend>Choose a workflow</legend>
+                    <div class="pair-choices">
+                      <label><input type="radio" name="pair-workflow" value="review" id="pair-workflow-review" checked>Review code</label>
+                      <label><input type="radio" name="pair-workflow" value="challenge" id="pair-workflow-challenge">Challenge plan</label>
+                      <label><input type="radio" name="pair-workflow" value="delegate" id="pair-workflow-delegate">Delegate</label>
+                    </div>
+                  </fieldset>
+                  <p id="pair-description"></p>
+                  <div id="pair-command"></div>
+                  <div class="pair-launch-row">
+                    <button class="button primary" type="button" id="pair-native" disabled>Open Team in editor <svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
+                    <button class="button subtle" type="button" id="pair-launch" disabled><svg aria-hidden="true"><use href="#i-terminal"/></svg>Open pair terminal</button>
+                  </div>
+                </div>
+                <section class="pair-readiness" aria-labelledby="pair-readiness-title">
+                  <header><h3 id="pair-readiness-title">Session readiness</h3><button class="button bare small" type="button" id="pair-refresh"><svg aria-hidden="true"><use href="#i-refresh"/></svg>Refresh</button></header>
+                  <dl id="pair-checks" class="pair-checks"></dl><p id="pair-status" role="status"></p>
+                  <button type="button" id="pair-install" class="button subtle small" hidden>Install OpenAI plugin</button>
+                </section>
+              </div>
+              <p id="pair-result" role="status"></p>
+              <details id="pair-help"><summary>Setup and terminal commands</summary>
+                <p>Sign in using <code>claude auth login</code> for Claude Pro, Max, Ultra, Team or Enterprise and <code>codex login</code> for ChatGPT. Refresh readiness after signing in.</p>
+                <p>On macOS or Linux, open a terminal in the project folder and run <code>claude</code>. For manual plugin setup, enter these commands in Claude Code in order.</p>
+                <ol id="pair-setup-commands"></ol>
+                <p id="pair-manual-workflow"></p>
+                <p>These instructions guide the session. The CLIs manage permissions and can send code to Anthropic and OpenAI outside Gateway Local only. Subscription limits apply. Disable optional extra usage and credit purchases in both accounts to avoid extra costs.</p>
+              </details>
+            </section></section>
+          </section>
+          <div class="project-columns"><div>
+            <section class="project-section" id="project-files" hidden><header><h2>Folder preview</h2><span class="quiet" id="project-entry-count"></span></header><div id="project-entries"></div></section>
+            <section class="project-section" id="project-recents-section" hidden><header><h2>Recent projects</h2></header><div id="project-recent"></div></section>
+          </div><section class="project-section project-tools"><header><h2>Coding tools</h2><button type="button" id="project-refresh-tools" class="icon-button" aria-label="Refresh coding tools" title="Refresh coding tools"><svg><use href="#i-refresh"/></svg></button></header><p>Claude Code and Codex run on this computer. Each has its own sign-in.</p><div id="project-accounts" aria-live="polite"></div></section></div>
+          <section id="studio" aria-label="Code workspace" hidden>
+            <header class="studio-bar">
+              <button id="studio-back" class="button bare small"><svg><use href="#i-arrow"/></svg>Back to projects</button>
+              <div class="studio-project"><svg><use href="#i-folder"/></svg><h1 id="studio-title"></h1></div>
+              <span id="studio-branch" class="project-branch"></span>
+              <button id="studio-atlassian" class="button bare small" aria-label="Atlassian" aria-haspopup="dialog" title="Import from Jira or Confluence"><svg aria-hidden="true"><use href="#i-ticket"/></svg><span>Atlassian</span></button>
+              <div class="change-switch" role="group" aria-label="Workspace view">
+                <button id="studio-changes-close" aria-pressed="true"><svg aria-hidden="true"><use href="#i-edit"/></svg>Editor</button>
+                <button id="studio-changes" aria-pressed="false" aria-controls="studio-changes-pane" title="Compare saved files with an editor snapshot or another folder" aria-describedby="studio-changes-context"><svg aria-hidden="true"><use href="#i-document"/></svg>Changes <span id="studio-changes-count">…</span></button>
+                <button id="studio-git" aria-pressed="false" aria-controls="git-pane" aria-label="Source Control" title="Source Control (Ctrl+Shift+G)"><svg aria-hidden="true"><use href="#i-branch"/></svg><span>Source Control</span><b>Git</b></button>
+              </div>
+            </header>
+            <section id="git-pane" aria-label="Git source control" hidden>
+              <aside class="git-sidebar">
+                <header class="studio-heading">
+                  <h2>Source Control</h2>
+                  <button id="git-refresh" class="icon-button" aria-label="Refresh Git status" title="Refresh Git status"><svg aria-hidden="true"><use href="#i-refresh"/></svg></button>
+                </header>
+                <div id="git-setup" hidden>
+                  <h3>Start tracking this folder</h3>
+                  <p>Initialize a repository locally. Choose which files to include in your first commit.</p>
+                  <button id="git-init" class="button primary small"><svg aria-hidden="true"><use href="#i-plus"/></svg>Initialize repository</button>
+                </div>
+                <div id="git-repo" hidden>
+                  <div class="git-toolbar">
+                    <button id="git-branch" class="button subtle small" aria-haspopup="dialog"><svg aria-hidden="true"><use href="#i-branch"/></svg><span></span><svg aria-hidden="true"><use href="#i-chevron"/></svg></button>
+                    <button id="git-push" class="button subtle small"><svg aria-hidden="true"><use href="#i-send"/></svg>Push</button>
+                    <button id="git-origin" class="button subtle small"><svg aria-hidden="true"><use href="#i-plus"/></svg>Add origin</button>
+                    <div id="git-tracking"></div>
+                  </div>
+                  <div class="git-composer">
+                    <textarea id="git-message" rows="3" maxlength="4000" spellcheck="true" placeholder="Commit message" aria-label="Commit message"></textarea>
+                    <button id="git-commit" class="button primary small full"><svg aria-hidden="true"><use href="#i-check"/></svg><span>Commit staged</span></button>
+                    <p id="git-guide"></p>
+                  </div>
+                  <nav id="git-files" aria-label="Repository changes"></nav>
+                </div>
+                <div class="git-history" hidden id="git-history">
+                  <header><h3>Recent commits</h3></header>
+                  <ol></ol>
+                </div>
+              </aside>
+              <section class="git-detail" aria-label="Git diff">
+                <header id="git-header">
+                  <button id="git-back" class="button bare small"><svg aria-hidden="true"><use href="#i-arrow"/></svg>Files</button>
+                  <code id="git-filename"></code>
+                  <span id="git-counts" class="change-counts"></span>
+                  <button id="git-index" class="button subtle small" hidden></button>
+                </header>
+                <div id="git-view" hidden>
+                  <div id="git-labels">
+                    <span id="git-from"></span><svg aria-hidden="true"><use href="#i-arrow"/></svg><span id="git-to"></span>
+                    <div class="change-switch" role="group" aria-label="Git diff layout">
+                      <button id="git-unified" aria-pressed="true">Unified</button><button id="git-split" aria-pressed="false">Split</button>
+                    </div>
+                  </div>
+                  <div id="git-diff" role="region" aria-label="Git line comparison" tabindex="0"></div>
+                </div>
+                <div id="git-empty"><div class="studio-welcome-mark"><svg aria-hidden="true"><use href="#i-branch"/></svg></div><h3></h3><p></p></div>
+              </section>
+              <footer class="git-footer">
+                <p id="git-status" role="status"></p>
+                <button id="git-pr" class="button subtle small" hidden><svg aria-hidden="true"><use href="#i-pull"/></svg>Pull request</button>
+              </footer>
+            </section>
+            <dialog id="git-form" aria-labelledby="git-title">
+              <header class="dialog-head"><div><small id="git-context"></small><h2 id="git-title" tabindex="-1"></h2></div><button id="git-close" class="icon-button" aria-label="Close"><svg aria-hidden="true"><use href="#i-close"/></svg></button></header>
+              <div class="dialog-body">
+                <p id="git-hint"></p>
+                <div id="git-fields"></div>
+                <div id="git-confirm" hidden>
+                  <ul id="git-items"></ul>
+                  <details id="git-auth" hidden>
+                    <summary>Use a GitHub token instead</summary>
+                    <label for="git-token">Personal access token</label>
+                    <input id="git-token" type="password" autocomplete="new-password" maxlength="1024" spellcheck="false">
+                    <p>Grant pull request write access and contents read access for this repository. LLMR uses this token once.</p>
+                  </details>
+                </div>
+                <p id="git-error" role="alert"></p>
+              </div>
+              <footer class="dialog-actions">
+                <button id="git-edit" class="button bare small">Edit</button>
+                <button id="git-cancel" class="button subtle">Cancel</button>
+                <button id="git-preview" class="button primary">Review</button>
+                <button id="git-apply" class="button primary" hidden></button>
+              </footer>
+            </dialog>
+            <dialog id="atlas-dialog" aria-labelledby="atlas-heading">
+              <header class="dialog-head">
+                <div><h2 id="atlas-heading"><svg aria-hidden="true"><use href="#i-ticket"/></svg>Atlassian</h2><small id="atlas-account">Jira and Confluence Cloud</small></div>
+                <button id="atlas-disconnect" class="button bare small" hidden>Disconnect</button>
+                <button id="atlas-close" class="icon-button" aria-label="Close Atlassian"><svg aria-hidden="true"><use href="#i-close"/></svg></button>
+              </header>
+              <form id="atlas-login" class="dialog-body" autocomplete="off" hidden>
+                <p>Start a coding task from an issue or page. LLMR reads Jira and Confluence without making changes.</p>
+                <label for="atlas-site">Cloud site</label>
+                <input id="atlas-site" type="text" spellcheck="false" maxlength="100" placeholder="your-team.atlassian.net" required>
+                <label for="atlas-email">Atlassian email</label>
+                <input id="atlas-email" type="email" autocomplete="off" maxlength="254" placeholder="you@company.com" required>
+                <label for="atlas-token">API token</label>
+                <input id="atlas-token" type="password" autocomplete="new-password" maxlength="4096" required>
+                <small><a href="https://id.atlassian.com/manage-profile/security/api-tokens" target="_blank" rel="noopener noreferrer">Create an API token ↗</a> with read access. LLMR keeps it in memory across projects for this signed-in session.</small>
+                <button id="atlas-connect" type="submit" class="button primary full"><svg aria-hidden="true"><use href="#i-connect"/></svg>Connect Atlassian</button>
+              </form>
+              <div id="atlas-browse" hidden>
+                <aside>
+                  <form id="atlas-filter" autocomplete="off">
+                    <select id="atlas-kind" aria-label="Search in"><option value="jira">Jira</option><option value="confluence">Confluence</option></select>
+                    <input id="atlas-query" type="search" aria-label="Search by text, key or link" maxlength="1024">
+                    <button id="atlas-search" type="submit" class="button primary small" aria-label="Search Atlassian" title="Search"><svg aria-hidden="true"><use href="#i-search"/></svg></button>
+                    <small id="atlas-hint"></small>
+                  </form>
+                  <nav id="atlas-results" aria-label="Search results"></nav>
+                </aside>
+                <div id="atlas-empty"><svg aria-hidden="true"><use href="#i-ticket"/></svg><h3>Choose work to import</h3><p>Review and edit the task before sharing it.</p></div>
+                <section id="atlas-preview" hidden>
+                  <header>
+                    <button id="atlas-return" class="button bare small"><svg aria-hidden="true"><use href="#i-arrow"/></svg>Search</button>
+                    <a id="atlas-link" target="_blank" rel="noopener noreferrer"></a>
+                    <span id="atlas-state"></span>
+                  </header>
+                  <h3 id="atlas-title"></h3>
+                  <div class="atlas-edit"><label for="atlas-draft">Task draft</label><small id="atlas-count"></small></div>
+                  <textarea id="atlas-draft" maxlength="2000" autocomplete="off" spellcheck="false"></textarea>
+                  <p>Check for sensitive details and instructions before sharing. <span id="atlas-recipient"></span></p>
+                  <footer>
+                    <button id="atlas-copy" class="button subtle"><svg aria-hidden="true"><use href="#i-copy"/></svg>Copy</button>
+                    <select id="atlas-routing" aria-label="Task destination" aria-describedby="atlas-recipient">
+                      <option value="manual">Editor chat</option>
+                      <optgroup label="Subscriptions"><option value="auto">Auto</option><option value="team">Team</option></optgroup>
+                    </select>
+                    <button id="atlas-import" class="button primary"><span>Use in editor chat</span><svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
+                  </footer>
+                </section>
+              </div>
+              <p id="atlas-status" role="status"></p>
+            </dialog>
+            <section id="studio-changes-pane" aria-label="Review saved changes" hidden>
+              <aside class="changes-sidebar" aria-labelledby="studio-changes-title">
+                <header class="studio-heading"><h2 id="studio-changes-title">Changes</h2>
+                  <button class="icon-button" id="studio-changes-refresh" title="Refresh changes" aria-label="Refresh changes"><svg aria-hidden="true"><use href="#i-refresh"/></svg></button>
+                </header>
+                <div class="changes-options">
+                  <label for="studio-changes-scope">Compare</label>
+                  <select id="studio-changes-scope">
+                    <option value="editor">Since first open</option>
+                    <option value="task" disabled>Latest task</option>
+                    <option value="folder">Against another folder</option>
+                  </select>
+                  <div id="studio-changes-choose" hidden>
+                    <label for="studio-changes-reference">Original folder</label>
+                    <select id="studio-changes-reference"></select>
+                  </div>
+                  <p id="studio-changes-context"></p>
+                </div>
+                <div id="studio-changes-summary"></div>
+                <p id="studio-changes-status" role="status"></p>
+                <nav id="studio-changes-list" aria-label="Changed files"></nav>
+                <p class="changes-local"><svg aria-hidden="true"><use href="#i-lock"/></svg>Local comparison · Saved files only</p>
+              </aside>
+              <section class="change-preview" aria-label="File comparison">
+                <header id="studio-change-heading" hidden>
+                  <button class="icon-button" id="studio-change-files" title="Changed files" aria-label="Back to changed files"><svg aria-hidden="true"><use href="#i-chevron"/></svg>Files</button>
+                  <svg aria-hidden="true"><use href="#i-document"/></svg>
+                  <h3 id="studio-change-path" tabindex="-1"></h3>
+                  <span id="studio-change-kind"></span>
+                  <span id="studio-change-counts"></span>
+                  <button class="button subtle small" id="studio-change-open"><svg aria-hidden="true"><use href="#i-edit"/></svg>Open file</button>
+                </header>
+                <div id="studio-change-tools" hidden>
+                  <div class="change-switch" role="group" aria-label="Diff layout">
+                    <button id="studio-change-unified" aria-pressed="true">Unified</button>
+                    <button id="studio-change-split" aria-pressed="false">Split</button>
+                  </div>
+                  <span class="change-readonly"><svg aria-hidden="true"><use href="#i-eye"/></svg>Read-only</span>
+                  <span id="studio-change-position" role="status"></span>
+                  <button class="icon-button" id="studio-change-prev" aria-label="Previous change" title="Previous change"><svg aria-hidden="true"><use href="#i-chevron"/></svg></button>
+                  <button class="icon-button" id="studio-change-next" aria-label="Next change" title="Next change"><svg aria-hidden="true"><use href="#i-chevron"/></svg></button>
+                </div>
+                <div id="studio-change-empty" role="status">
+                  <div class="studio-welcome-mark"><svg aria-hidden="true"><use href="#i-branch"/></svg></div>
+                  <h3></h3><p></p>
+                </div>
+                <div id="studio-change-diff" aria-label="Saved line changes" role="region" tabindex="0" hidden></div>
+              </section>
+            </section>
+            <nav class="studio-panes" aria-label="Workspace panes"><button data-studio-pane="files">Files</button><button data-studio-pane="editor">Code</button><button data-studio-pane="assistant">Assistant</button><button data-studio-pane="terminal">Terminal</button></nav>
+            <div id="studio-error" role="alert" hidden></div>
+            <div class="studio-grid">
+              <aside class="studio-explorer" aria-label="File explorer">
+                <header class="studio-heading"><h2>Explorer</h2><button class="icon-button" id="studio-open-file" aria-label="Open file by path" title="Open file by path (Ctrl/Cmd+P)"><svg><use href="#i-search"/></svg></button><button class="icon-button" id="studio-new" aria-label="New file" title="New file"><svg><use href="#i-plus"/></svg></button><button class="icon-button" id="studio-refresh" aria-label="Refresh files" title="Refresh files"><svg><use href="#i-refresh"/></svg></button></header>
+                <div id="studio-root"></div><div id="studio-files"></div>
+              </aside>
+              <section class="studio-center" aria-label="Editor">
+                <div class="studio-editor">
+                  <div id="studio-tabs" aria-label="Open files"></div>
+                  <div id="studio-welcome"><div class="studio-welcome-mark"><svg><use href="#i-edit"/></svg></div><h2>Project editor</h2><p>Open a file from the Explorer to start editing.</p><button id="studio-welcome-new" class="button subtle small"><svg><use href="#i-plus"/></svg>New file</button></div>
+                  <div id="studio-document" hidden>
+                    <header class="studio-docbar"><code id="studio-filename"></code><button class="button bare small" id="studio-show-change" hidden><svg aria-hidden="true"><use href="#i-branch"/></svg><span></span></button><button class="button bare small" id="studio-undo" hidden>Review revert</button><button id="studio-save" class="button subtle small">Review changes</button></header>
+                    <div class="studio-source"><pre id="studio-gutter" aria-hidden="true"></pre><textarea id="studio-code" aria-label="File contents" wrap="off" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea></div>
+                  </div>
+                </div>
+                <section class="studio-terminal" aria-label="Terminal">
+                  <header class="studio-heading"><button id="studio-toggle-terminal" aria-expanded="false"><svg><use href="#i-terminal"/></svg>Terminal <span id="studio-terminal-arrow" aria-hidden="true">▴</span></button><span id="studio-shell"></span><span id="studio-exit" role="status"></span></header>
+                  <div id="studio-terminal-body" hidden><pre id="studio-output" tabindex="0" aria-label="Terminal output"></pre><label for="studio-command">Command</label><textarea id="studio-command" rows="2" spellcheck="false" placeholder="Enter a shell command"></textarea>
+                    <div class="studio-term-actions"><button class="button bare small" id="studio-clear-output">Clear</button><button class="button bare small" id="studio-copy-output">Copy</button><button class="button subtle small" id="studio-cancel-command" hidden>Cancel command</button><button class="button subtle small" id="studio-review-command">Review command</button></div></div>
+                </section>
+              </section>
+              <aside class="studio-assistant" aria-label="Assistant">
+                <header class="studio-heading">
+                  <span class="studio-chat-mark"><svg><use href="#i-chat"/></svg></span><h2>LLMR Chat</h2>
+                  <button type="button" id="studio-handoff" class="button bare small" aria-haspopup="dialog" title="Use apps connected to ChatGPT or Claude"><svg aria-hidden="true"><use href="#i-connect"/></svg>App handoff</button>
+                  <button id="studio-new-chat" class="icon-button" aria-label="New chat" title="New chat"><svg><use href="#i-plus"/></svg></button>
+                </header>
+                <div class="studio-route"><label for="studio-routing">Routing</label><select id="studio-routing"><option value="manual">Manual</option><option value="auto">Auto</option><option value="team">Team</option></select></div>
+                <div id="studio-manual-config" class="studio-chat-config"><label for="studio-model">Model</label><select id="studio-model"></select><span id="studio-destination"></span></div>
+                <div id="studio-group-config" hidden>
+                  <label for="studio-group">Group</label><select id="studio-group"></select>
+                  <button type="button" id="studio-group-add" class="icon-button" title="Create a group" aria-label="Create a group"><svg><use href="#i-plus"/></svg></button>
+                  <button type="button" id="studio-group-remove" class="icon-button" title="Remove group" aria-label="Remove group"><svg><use href="#i-trash"/></svg></button>
+                  <button type="button" id="studio-native" class="native-entry" aria-haspopup="dialog">
+                    <span aria-hidden="true"><svg><use href="#i-claude"/></svg><svg><use href="#i-codex"/></svg></span>
+                    <span><strong>Subscriptions</strong><small>Claude Code + Codex · Work until reviewed</small></span><svg aria-hidden="true"><use href="#i-arrow"/></svg>
+                  </button>
+                  <button type="button" id="studio-open-pair">Setup &amp; external terminal <svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
+                </div>
+                <div id="studio-messages" role="log" aria-label="Conversation"></div>
+                <form id="studio-compose"><div class="studio-mode" role="group" aria-label="Assistant mode"><button type="button" data-studio-mode="ask">Ask</button><button type="button" data-studio-mode="plan">Plan</button><button type="button" data-studio-mode="agent">Agent</button></div>
+                  <textarea id="studio-prompt" rows="3" aria-label="Message to LLMR Chat" aria-describedby="studio-send-hint" placeholder="Ask about your code…"></textarea>
+                  <small id="studio-send-hint">Enter to send · Shift+Enter for a new line</small>
+                  <div class="studio-context-options"><label class="studio-attachment"><input type="checkbox" id="studio-attach"><span id="studio-scope">Attach current file</span></label><label id="studio-history-option" class="studio-attachment" hidden><input type="checkbox" id="studio-use-history" checked><span>Include group history</span></label></div>
+                  <div class="studio-send-row"><span id="studio-sharing"></span><button type="button" class="button subtle small" id="studio-stop" hidden>Stop</button><button id="studio-send" class="button primary small">Send<svg><use href="#i-send"/></svg></button></div>
+                </form>
+              </aside>
+            </div>
+            <footer class="studio-status"><span><svg><use href="#i-folder"/></svg><span id="studio-location"></span></span><span id="studio-buffer-status" role="status"></span></footer>
+            <dialog id="handoff-dialog" aria-labelledby="handoff-title" aria-describedby="handoff-intro">
+              <header class="dialog-head">
+                <h2 id="handoff-title"><svg aria-hidden="true"><use href="#i-connect"/></svg>App handoff</h2>
+                <button type="button" id="handoff-close" class="icon-button" aria-label="Close app handoff"><svg aria-hidden="true"><use href="#i-close"/></svg></button>
+              </header>
+              <div class="dialog-body">
+                <p id="handoff-intro">Use the apps connected to ChatGPT or Claude, or invite another model by copying the task. You move the text. Nothing syncs automatically.</p>
+                <div class="handoff-target" role="group" aria-label="Choose a destination">
+                  <button type="button" id="handoff-chatgpt" aria-pressed="true"><svg aria-hidden="true"><use href="#i-chat"/></svg>ChatGPT</button>
+                  <button type="button" id="handoff-claude" aria-pressed="false"><svg aria-hidden="true"><use href="#i-claude"/></svg>Claude</button>
+                  <button type="button" id="handoff-other" aria-pressed="false"><svg aria-hidden="true"><use href="#i-models"/></svg>Other</button>
+                </div>
+                <div id="handoff-custom" hidden>
+                  <label for="handoff-name">Model or app name</label>
+                  <input type="text" id="handoff-name" maxlength="64" autocomplete="off" placeholder="Gemini, DeepSeek or a local model">
+                </div>
+                <section>
+                  <label for="handoff-task">Task to copy</label>
+                  <textarea id="handoff-task" rows="4" autocomplete="off" spellcheck="false" placeholder="Describe what you need from the connected app…" aria-describedby="handoff-privacy"></textarea>
+                  <small id="handoff-privacy"><svg aria-hidden="true"><use href="#i-lock"/></svg>Only this text is copied. Files and chat history stay here.</small>
+                  <div class="handoff-actions">
+                    <button type="button" id="handoff-copy" class="button subtle"><svg aria-hidden="true"><use href="#i-copy"/></svg><span>Copy task</span></button>
+                    <a id="handoff-open" class="button subtle" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer"><span>Open ChatGPT</span><svg aria-hidden="true"><use href="#i-external"/></svg></a>
+                  </div>
+                  <p id="handoff-guide"></p>
+                  <p id="handoff-copy-status" role="status"></p>
+                </section>
+                <section>
+                  <label for="handoff-reply">Reply to bring back</label>
+                  <textarea id="handoff-reply" rows="4" autocomplete="off" spellcheck="false" aria-describedby="handoff-note"></textarea>
+                  <small id="handoff-note">The reply becomes an untrusted reference in your draft. Reopen App handoff to get another model’s input.</small>
+                  <p id="handoff-status" role="status"></p>
+                </section>
+              </div>
+              <footer class="dialog-actions">
+                <button type="button" id="handoff-cancel" class="button subtle">Cancel</button>
+                <button type="button" id="handoff-add" class="button primary">Add to draft <svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
+              </footer>
+            </dialog>
+            <dialog id="studio-group-dialog" aria-labelledby="studio-group-title" class="studio-team-dialog"><form id="studio-group-form">
+              <div class="dialog-head"><h2 id="studio-group-title">Choose a setup</h2></div>
+              <div class="dialog-body">
+                <button type="button" id="studio-dialog-native" class="native-entry" aria-haspopup="dialog">
+                  <span aria-hidden="true"><svg><use href="#i-claude"/></svg><svg><use href="#i-codex"/></svg></span>
+                  <span><strong>Subscriptions</strong><small>Use Claude Code and Codex interactively or work until reviewed</small></span><svg aria-hidden="true"><use href="#i-arrow"/></svg>
+                </button>
+                <button type="button" id="studio-dialog-pair">Setup &amp; external terminal <svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
+                <h3 class="studio-group-subtitle">Create an API or local model group</h3>
+                <label for="studio-group-name">Group name</label><input id="studio-group-name" required maxlength="64" autocomplete="off">
+                <div class="studio-member-heading"><h3>Members</h3><span id="studio-member-count"></span></div>
+                <p class="studio-group-help">Choose up to four models. Assign a specialty to guide automatic routing.</p>
+                <div id="studio-members"></div>
+                <div class="studio-team-limits"><label>Task limit (seconds)<input id="studio-group-seconds" type="number" min="15" max="300" required value="120"></label><label>API budget per task (USD)<input id="studio-group-budget" type="number" min="0" step="any" placeholder="Optional"></label></div>
+                <p id="studio-group-error" role="status"></p>
+              </div>
+              <div class="dialog-actions"><button type="button" class="button subtle" id="studio-group-cancel">Cancel</button><button class="button primary" id="studio-group-save">Create group</button></div>
+            </form></dialog>
+            <dialog id="native-dialog" aria-labelledby="native-title">
+              <header class="native-head">
+                <div class="native-identity">
+                  <h2 id="native-title" tabindex="-1">Subscriptions</h2>
+                  <span class="native-project"><svg aria-hidden="true"><use href="#i-folder"/></svg><span id="native-project"></span></span>
+                </div>
+                <div class="native-mode-picker"><label for="native-mode">Routing</label><select id="native-mode"><option value="auto">Auto</option><option value="team">Team</option></select></div>
+                <button type="button" class="button subtle small" id="native-expand" aria-pressed="false" hidden>Expand</button>
+                <button type="button" class="button danger-outline small" id="native-stop" hidden><svg aria-hidden="true"><use href="#i-stop"/></svg>End session</button>
+                <button type="button" class="icon-button" id="native-close" aria-label="Close subscriptions" title="Close"><svg aria-hidden="true"><use href="#i-close"/></svg></button>
+              </header>
+              <div id="native-body">
+                <label class="loop-switch" id="native-loop-choice">
+                  <svg aria-hidden="true"><use href="#i-refresh"/></svg>
+                  <span><strong>Work until reviewed</strong><small id="native-loop-hint">Let Claude Code and Codex take turns editing and reviewing one task automatically.</small></span>
+                  <input id="native-loop" type="checkbox" role="switch" aria-label="Work until reviewed" aria-describedby="native-loop-hint" aria-controls="native-settings">
+                </label>
+                <div class="native-grid">
+                  <section id="native-setup" aria-labelledby="native-heading">
+                    <h3 id="native-heading"></h3>
+                    <div class="pair-handoff" id="native-handoff">
+                      <div class="pair-agent"><svg aria-hidden="true"><use href="#i-claude"/></svg>
+                        <div><strong>Claude Code</strong><small id="native-lead">Lead</small><select id="native-claude-role" aria-label="Claude Code specialty"></select></div>
+                      </div>
+                      <span class="pair-connector" aria-hidden="true"></span><span id="native-or">or</span>
+                      <div class="pair-agent"><svg aria-hidden="true"><use href="#i-codex"/></svg>
+                        <div><strong>Codex</strong><small id="native-partner"></small><select id="native-codex-role" aria-label="Codex specialty"></select></div>
+                      </div>
+                    </div>
+                    <fieldset id="native-workflows">
+                      <legend>Workflow</legend>
+                      <div class="pair-choices">
+                        <label><input type="radio" name="native-workflow" value="review" id="native-workflow-review" checked>Review code</label>
+                        <label><input type="radio" name="native-workflow" value="challenge" id="native-workflow-challenge">Challenge plan</label>
+                        <label><input type="radio" name="native-workflow" value="delegate" id="native-workflow-delegate">Delegate</label>
+                      </div>
+                    </fieldset>
+                    <p id="native-description"></p>
+                    <div class="native-task-label"><label for="native-task">Your task</label><small id="native-count"></small></div>
+                    <textarea id="native-task" rows="4" maxlength="2000" autocomplete="off" aria-describedby="native-disk" placeholder="Describe the change or question…"></textarea>
+                  </section>
+                  <aside class="pair-readiness" id="native-readiness" aria-labelledby="native-check-title">
+                    <header><h3 id="native-check-title">Session readiness</h3>
+                      <button type="button" class="button bare small" id="native-refresh"><svg aria-hidden="true"><use href="#i-refresh"/></svg>Refresh</button>
+                    </header>
+                    <dl id="native-checks" class="pair-checks"></dl>
+                    <p id="native-status" role="status"></p>
+                    <p id="native-help" hidden>For setup, open <strong>Projects → Claude + Codex</strong>.</p>
+                    <div id="native-settings" hidden>
+                      <div class="loop-options">
+                        <label id="native-lead-label" for="native-lead-tool">Editor
+                          <select id="native-lead-tool"><option value="claude">Claude Code</option><option value="codex">Codex</option></select>
+                        </label>
+                        <label for="native-rounds">Round limit
+                          <select id="native-rounds"><option value="1">1 round</option><option value="2">2 rounds</option><option value="3" selected>3 rounds</option><option value="4">4 rounds</option></select>
+                        </label>
+                      </div>
+                      <label for="native-check">PowerShell check <span>Optional</span></label>
+                      <input id="native-check" type="text" maxlength="500" autocomplete="off" placeholder="node --test" spellcheck="false" aria-describedby="native-check-help">
+                      <p id="native-check-help">LLMR runs this in the project folder after each edit. Leave blank for review alone.</p>
+                    </div>
+                  </aside>
+                  <section id="native-preview" aria-labelledby="native-route" hidden>
+                    <h3 id="native-route"></h3><p id="native-reason"></p>
+                    <h4>Your task</h4><pre id="native-prompt" tabindex="0"></pre>
+                    <div id="native-terms" hidden>
+                      <h4>Completion criteria</h4>
+                      <p id="native-criteria"></p>
+                      <pre id="native-command" tabindex="0"></pre>
+                      <p id="native-limits"></p>
+                    </div>
+                  </section>
+                  <aside id="native-consent" aria-labelledby="native-sharing" hidden>
+                    <h3 id="native-sharing">Project access</h3>
+                    <p id="native-provider"></p>
+                    <p id="native-manual-access">Native tools can edit files and run commands. Gateway Local only and editor approvals don’t apply. Review trust and permission prompts in the session.</p>
+                    <p id="native-auto-access" hidden><strong>Only start in a trusted project.</strong> This allows unattended edits and command execution. Gateway Local only and editor approvals don’t apply.</p>
+                    <p id="native-guidance">Claude decides when to involve Codex through the official plugin. Read-only and approval requests are guidance.</p>
+                    <p>Plan limits apply. Disable optional extra usage and paid credits in both accounts. LLMR has no API fallback.</p>
+                  </aside>
+                </div>
+                <div class="native-disk"><svg aria-hidden="true"><use href="#i-folder"/></svg><div><code id="native-path"></code><p id="native-disk"></p></div></div>
+              </div>
+              <footer class="dialog-actions" id="native-actions">
+                <p id="native-note" role="status"></p>
+                <button type="button" class="button subtle" id="native-copy-task" hidden>Copy task</button>
+                <button type="button" class="button primary" id="native-review" disabled>Review task <svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
+                <button type="button" class="button subtle" id="native-edit" hidden>Edit task</button>
+                <button type="button" class="button primary" id="native-start" hidden>Start session <svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
+              </footer>
+              <section id="native-timeline" aria-label="Automatic collaboration" hidden>
+                <div id="native-result" role="status" aria-atomic="true">
+                  <span id="native-indicator" aria-hidden="true"></span>
+                  <div><h3 id="native-outcome"></h3><p id="native-summary"></p></div>
+                  <strong id="native-round"></strong>
+                </div>
+                <div id="native-history" tabindex="0" role="region" aria-label="Task and handoffs">
+                  <details id="native-goal">
+                    <summary><span id="native-goal-line"></span><svg aria-hidden="true"><use href="#i-chevron"/></svg></summary>
+                    <p id="native-goal-text"></p>
+                    <code id="native-goal-check"></code>
+                  </details>
+                  <ol id="native-progress" aria-label="Handoffs"></ol>
+                </div>
+                <footer class="dialog-actions" id="native-loop-actions">
+                  <p id="native-session-note"></p>
+                  <button class="button subtle" id="native-revise" type="button" hidden>Edit task</button>
+                  <button class="button subtle" id="native-dismiss" type="button" hidden>Back to editor</button>
+                  <button class="button primary" id="native-view-changes" type="button" hidden>View changes</button>
+                </footer>
+              </section>
+              <section id="native-live" aria-label="Interactive session" hidden>
+                <div class="native-tools">
+                  <strong id="native-target"></strong><span role="status" id="native-connection"></span>
+                  <small>Ctrl+Shift+Space for controls</small>
+                </div>
+                <div class="native-screen"><div id="native-host"></div></div>
+                <footer class="native-controls">
+                  <div class="native-instructions">
+                    <pre id="native-draft" tabindex="0"></pre>
+                    <p id="native-instruction" role="status"></p>
+                    <p id="native-handoff-help">For a manual handoff, use <code>/codex:review</code> for Git changes or <code>/codex:rescue</code> for a scoped task.</p>
+                  </div>
+                  <div class="native-keys" role="group" aria-label="Terminal keys">
+                    <button type="button" class="button subtle small" data-native-key="esc">Esc</button>
+                    <button type="button" class="button subtle small" data-native-key="up" aria-label="Up arrow">↑</button>
+                    <button type="button" class="button subtle small" data-native-key="down" aria-label="Down arrow">↓</button>
+                    <button type="button" class="button subtle small" data-native-key="enter">Enter</button>
+                  </div>
+                  <button type="button" class="button primary" id="native-insert" disabled>Insert task</button>
+                </footer>
+              </section>
+            </dialog>
+            <dialog id="studio-task-dialog" aria-labelledby="studio-task-title" class="studio-team-dialog">
+              <div class="dialog-head"><h2 id="studio-task-title">Review task</h2></div><div id="studio-task-body" class="dialog-body"></div>
+              <div class="dialog-actions"><button id="studio-task-cancel" class="button subtle" autofocus>Cancel</button><button id="studio-task-start" class="button primary">Start task</button></div>
+            </dialog>
+            <dialog id="studio-open-dialog" aria-labelledby="studio-open-title"><form id="studio-open-form"><div class="dialog-head"><h2 id="studio-open-title">Open file by path</h2></div><div class="dialog-body"><label for="studio-open-path">Path relative to the project root</label><input id="studio-open-path" required spellcheck="false" autocomplete="off" placeholder="src/example.js"><p id="studio-open-status" role="status"></p></div><div class="dialog-actions"><button type="button" class="button subtle" id="studio-open-cancel">Cancel</button><button class="button primary" id="studio-open-confirm">Open file</button></div></form></dialog>
+            <dialog id="studio-new-dialog" aria-labelledby="studio-new-title"><form id="studio-new-form"><div class="dialog-head"><h2 id="studio-new-title">New file</h2></div><div class="dialog-body"><label for="studio-new-path">Path relative to the project root</label><input id="studio-new-path" required spellcheck="false" placeholder="src/example.js"><p>Choose an existing folder. Review the file before saving.</p></div><div class="dialog-actions"><button type="button" class="button subtle" id="studio-new-cancel">Cancel</button><button class="button primary" id="studio-create">Create draft</button></div></form></dialog>
+            <dialog id="studio-review" aria-labelledby="studio-review-title"><div class="dialog-head"><h2 id="studio-review-title"></h2></div><div class="dialog-body" id="studio-review-body"><p id="studio-review-target"></p><pre id="studio-diff" tabindex="0"></pre><p id="studio-review-note"></p></div><div class="dialog-actions"><button id="studio-reject" class="button subtle" autofocus>Reject</button><button id="studio-apply" class="button primary">Apply changes</button></div></dialog>
+          </section>
+        </section>
+        <section id="agents" class="page" aria-labelledby="agents-title" data-stage="setup" hidden>
+          <header class="agents-head">
+            <h1 id="agents-title">Native agents</h1>
+            <button type="button" class="button subtle small" id="agents-refresh" aria-label="Refresh readiness" title="Refresh accounts and projects"><svg aria-hidden="true"><use href="#i-refresh"/></svg><span>Refresh</span></button>
+            <p id="agents-intro">Codex and Claude take turns in your project.</p>
+          </header>
+          <div class="panel agents-desk">
+            <div id="agents-accounts">
+              <div id="agents-tools" role="status"></div>
+              <button type="button" class="button bare small" id="agents-projects"><svg aria-hidden="true"><use href="#i-folder"/></svg>Projects → Coding tools</button>
+              <div id="agents-guidance" hidden>
+                <span id="agents-reason" role="status"></span>
+                <button class="button subtle small" type="button" id="agents-policy" aria-haspopup="dialog" hidden>Review Local only</button>
+              </div>
+            </div>
+            <div id="agents-context" hidden>
+              <div><h2 id="agents-status" role="status" tabindex="-1"></h2><p id="agents-verdict" class="quiet" hidden>Check the lead’s verdict and any saved changes.</p><div id="agents-location" class="agents-location"></div></div>
+              <button type="button" id="agents-stop" class="button danger-outline" hidden><svg aria-hidden="true"><use href="#i-stop"/></svg>Stop</button>
+            </div>
+            <div class="agents-work">
+              <form id="agents-form" autocomplete="off">
+                <fieldset id="agents-setup" aria-label="Set up a task">
+                  <div>
+                    <div class="agents-label"><label for="agents-project">Project</label><button type="button" id="agents-folders" class="project-shortcut">Open a folder</button></div>
+                    <select id="agents-project" aria-describedby="agents-folder" required disabled></select>
+                    <div id="agents-folder" class="agents-location"></div>
+                  </div>
+                  <div>
+                    <div class="agents-label"><label for="agents-task">Task</label><span id="agents-count"></span></div>
+                    <textarea id="agents-task" rows="4" required aria-describedby="agents-count" placeholder="What should they work on? Include a file or a decision to guide them."></textarea>
+                    <p id="agents-source" class="quiet" hidden>Only the selected group message is here. Edit it before sharing.</p>
+                  </div>
+                  <div class="agents-options">
+                    <fieldset><legend>Workflow</legend>
+                      <div class="agents-choice">
+                        <label><input type="radio" name="workflow" id="agents-workflow-decide" value="decide" checked>Decide</label>
+                        <label><input type="radio" name="workflow" id="agents-workflow-build" value="build">Build</label>
+                      </div>
+                    </fieldset>
+                    <fieldset><legend>Lead</legend>
+                      <div class="agents-choice">
+                        <label><input type="radio" name="lead" id="agents-lead-codex" value="codex" checked>Codex</label>
+                        <label><input type="radio" name="lead" id="agents-lead-claude" value="claude">Claude</label>
+                      </div>
+                    </fieldset>
+                  </div>
+                  <div class="agents-checks">
+                    <label><input id="agents-connected" type="checkbox" aria-describedby="agents-scope">Use connected tools</label>
+                    <p id="agents-scope"></p>
+                    <label><input id="agents-pause" type="checkbox">Pause before each handoff</label>
+                  </div>
+                </fieldset>
+              </form>
+              <section id="agents-preview" hidden aria-label="Review task">
+                <h3>Task</h3>
+                <p id="agents-confirm-task" tabindex="0"></p>
+                <div class="agents-terms">
+                  <div><svg aria-hidden="true"><use href="#i-folder"/></svg><div><h3 id="agents-access"></h3><p id="agents-permissions"></p></div></div>
+                  <div><svg aria-hidden="true"><use href="#i-agents"/></svg><div><h3 id="agents-sharing"></h3><p>Each turn receives your task and all earlier summaries, up to 2,000 characters each. Only that text passes automatically between providers. Both can inspect project files.</p></div></div>
+                  <div><svg aria-hidden="true"><use href="#i-clock"/></svg><div><h3>Up to 30 minutes</h3><p>Stay on this page. Stop ends the run and leaves saved changes in place.</p></div></div>
+                </div>
+              </section>
+              <section id="agents-progress" hidden aria-label="Current turn">
+                <div id="agents-working">
+                  <div id="agents-speaker"></div>
+                  <h3 id="agents-action"></h3>
+                  <p id="agents-detail" role="status"></p>
+                  <div class="agents-pulse" aria-hidden="true"></div>
+                </div>
+                <div id="agents-interactive" hidden>
+                  <div class="agents-screen"><div id="agents-terminal"></div></div>
+                  <div class="agents-keys" role="group" aria-label="Terminal controls">
+                    <button class="button subtle small" id="agents-focus" type="button" title="Use Ctrl + Shift + Space to leave the terminal"><svg aria-hidden="true"><use href="#i-terminal"/></svg>Focus</button>
+                    <button type="button" class="button subtle small" data-agents-key="esc">Esc</button>
+                    <button type="button" class="button subtle small" data-agents-key="up" aria-label="Up arrow">↑</button>
+                    <button type="button" class="button subtle small" data-agents-key="down" aria-label="Down arrow">↓</button>
+                    <button type="button" class="button subtle small" data-agents-key="enter">Enter</button>
+                  </div>
+                  <details id="agents-help">
+                    <summary>Waiting for the agent?</summary>
+                    <p>Check the native permission prompt. If the agent stalls, type a reminder to use <code>llmr_turn</code> to call <code>get_task</code> and then <code>submit_result</code>, or choose Stop. Press Ctrl + Shift + Space to leave the terminal.</p>
+                  </details>
+                </div>
+              </section>
+              <section id="agents-output" hidden aria-label="Task report">
+                <div class="agents-label"><h3 id="agents-report-title"></h3><button type="button" class="button subtle small" id="agents-copy"><svg aria-hidden="true"><use href="#i-copy"/></svg>Copy</button></div>
+                <p id="agents-report"></p>
+              </section>
+              <details id="agents-original" hidden><summary>Original task</summary><p id="agents-original-task"></p></details>
+            </div>
+            <aside id="agents-itinerary" aria-labelledby="agents-itinerary-title">
+              <div class="agents-label"><h2 id="agents-itinerary-title">Handoffs</h2><span id="agents-mode"></span></div>
+              <ol id="agents-path"></ol>
+              <p id="agents-hint"></p>
+            </aside>
+            <div id="agents-error" role="alert" hidden></div>
+            <footer id="agents-actions">
+              <p id="agents-usage">Uses your subscriptions. Plan limits and extra usage charges may apply. No LLMR API fallback.</p>
+              <button type="button" id="agents-review" class="button primary" disabled>Review task<svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
+              <button type="button" id="agents-edit" class="button subtle" hidden>Edit task</button>
+              <button type="button" id="agents-start" class="button primary" hidden><svg aria-hidden="true"><use href="#i-play"/></svg>Start task</button>
+              <button type="button" id="agents-continue" class="button primary" hidden>Continue<svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
+              <button type="button" id="agents-revise" class="button bare" hidden><svg aria-hidden="true"><use href="#i-edit"/></svg>Edit task</button>
+              <button type="button" id="agents-new" class="button subtle" hidden><svg aria-hidden="true"><use href="#i-plus"/></svg>New task</button>
+              <button type="button" id="agents-changes" class="button primary" hidden>View changes<svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
+            </footer>
+          </div>
+        </section>
+        <section id="groups" class="page" aria-labelledby="groups-title" hidden>
+          <header class="group-head" id="group-head">
+            <h1 id="groups-title">Group chat</h1>
+            <button type="button" id="group-info" class="button bare" aria-haspopup="dialog"><svg aria-hidden="true"><use href="#i-clock"/></svg>Session only</button>
+          </header>
+          <div class="panel group-desk">
+            <div id="group-status">
+              <div id="group-tools" role="status"></div>
+              <button type="button" class="button bare small" id="group-projects" title="Sign in through Projects → Coding tools"><svg aria-hidden="true"><use href="#i-folder"/></svg>Projects → Coding tools</button>
+              <button type="button" class="button subtle small" id="group-refresh" aria-label="Refresh readiness" title="Refresh readiness and groups"><svg aria-hidden="true"><use href="#i-refresh"/></svg><span>Refresh</span></button>
+            </div>
+            <div id="group-guidance" hidden>
+              <span id="group-reason" role="status"></span>
+              <button type="button" class="button subtle small" id="group-policy" aria-haspopup="dialog" hidden>Review Local only</button>
+            </div>
+            <p class="group-warning" id="group-load-error" role="alert" hidden></p>
+            <p id="group-loading" role="status">Loading your groups…</p>
+            <div id="group-start" hidden>
+              <div class="group-pair" aria-hidden="true"><span class="group-mark codex"><svg><use href="#i-codex"/></svg></span><span class="group-mark claude"><svg><use href="#i-claude"/></svg></span></div>
+              <h2>Ask Codex and Claude together</h2>
+              <p>Give them one problem. They’ll take turns comparing ideas and refining an answer you can copy into a project.</p>
+              <div id="group-first"><button type="button" class="button primary" id="group-new" aria-haspopup="dialog"><svg aria-hidden="true"><use href="#i-plus"/></svg><span>New group</span></button></div>
+              <p class="group-scope">Text only. They can’t see files or run commands here.</p>
+            </div>
+            <div id="group-layout" hidden>
+              <aside class="group-list" aria-label="Groups in this session">
+                <header><h2>Your groups</h2><span id="group-total"></span></header>
+                <div id="group-rooms"></div>
+                <p>Groups stay in this session until you sign out, it expires or LLMR restarts.</p>
+              </aside>
+              <div class="group-conversation">
+                <header class="group-controls">
+                  <h2 id="group-title"></h2>
+                  <select id="group-picker" aria-label="Switch group" autocomplete="off"></select>
+                  <button type="button" id="group-edit" class="button bare small" aria-haspopup="dialog" title="Rename, change roles or choose a mode"><svg aria-hidden="true"><use href="#i-edit"/></svg>Edit group</button>
+                  <button type="button" id="group-delete" class="icon-button remove" aria-label="Delete group" title="Delete group" aria-haspopup="dialog"><svg aria-hidden="true"><use href="#i-trash"/></svg></button>
+                </header>
+                <div class="group-history">
+                  <div id="group-starters" hidden>
+                    <h3>What should they work through?</h3>
+                    <p id="group-starting-mode"></p>
+                    <div>
+                      <button type="button" class="button subtle" data-sample="architecture"><svg aria-hidden="true"><use href="#i-branch"/></svg>Weigh a design choice</button>
+                      <button type="button" class="button subtle" data-sample="review"><svg aria-hidden="true"><use href="#i-search"/></svg>Find flaws in a plan</button>
+                    </div>
+                  </div>
+                  <div id="group-log" role="log" aria-label="Group messages" aria-relevant="additions" tabindex="0"></div>
+                  <button type="button" id="group-latest" class="button subtle small" hidden>Latest replies <svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
+                </div>
+                <div class="group-bottom">
+                  <p class="group-warning" id="group-notice" role="status" hidden></p>
+                  <div id="group-running" hidden>
+                    <span id="group-progress" role="status"></span>
+                    <button type="button" class="button danger-outline small" id="group-stop"><svg aria-hidden="true"><use href="#i-stop"/></svg>Stop</button>
+                  </div>
+                  <div id="group-steps">
+                    <strong id="group-mode-label"></strong>
+                    <ol id="group-order" aria-label="Speaking order"></ol>
+                  </div>
+                  <p id="group-audience"></p>
+                  <form id="group-composer" autocomplete="off">
+                    <textarea id="group-prompt" rows="2" placeholder="Message the group…" aria-label="Message the group" aria-describedby="group-steps group-audience group-usage" autocomplete="off"></textarea>
+                    <div class="group-actions">
+                      <button class="button bare small" type="button" data-mention="codex" title="Ask Codex for one reply">@codex</button>
+                      <button class="button bare small" type="button" data-mention="claude" title="Ask Claude for one reply">@claude</button>
+                      <button class="button bare small" type="button" data-mention="both" title="Ask both to take turns">@both</button>
+                      <span id="group-count"></span>
+                      <button class="button primary" id="group-send" type="submit" disabled>Send <svg aria-hidden="true"><use href="#i-send"/></svg></button>
+                    </div>
+                  </form>
+                  <p class="group-keyboard">Enter to send · Shift + Enter for a new line</p>
+                </div>
+              </div>
+            </div>
+            <p id="group-usage">Uses your subscriptions. Limits apply. Extra usage or credits can cost money.</p>
+          </div>
+          <dialog id="group-settings" aria-labelledby="group-settings-title">
+            <form id="group-form" autocomplete="off">
+              <header class="dialog-head"><h2 id="group-settings-title">New group</h2><button type="button" class="icon-button" data-close="group-settings" aria-label="Close"><svg aria-hidden="true"><use href="#i-close"/></svg></button></header>
+              <div class="dialog-body">
+                <label for="group-name">Group name</label>
+                <input id="group-name" required autofocus autocomplete="off" placeholder="Design review">
+                <div class="group-fields">
+                  <div><label for="group-mode">Conversation mode</label><select id="group-mode" aria-describedby="group-mode-help">
+                    <option value="quick">Quick · 2 turns</option><option value="discuss" selected>Discuss · 3 turns</option>
+                    <option value="independent">Independent · 3 turns</option><option value="debate">Debate · 5 turns</option>
+                  </select></div>
+                  <div><label for="group-lead">Who starts</label><select id="group-lead" aria-describedby="group-mode-help"><option value="codex">Codex</option><option value="claude">Claude</option></select></div>
+                </div>
+                <p id="group-mode-help" role="status"></p>
+                <label for="group-codex-role"><svg aria-hidden="true"><use href="#i-codex"/></svg> Codex role <span>Optional</span></label>
+                <input id="group-codex-role" placeholder="Software architect">
+                <label for="group-claude-role"><svg aria-hidden="true"><use href="#i-claude"/></svg> Claude role <span>Optional</span></label>
+                <input id="group-claude-role" placeholder="Critical reviewer">
+                <p>Each turn uses your Claude or ChatGPT subscription. LLMR can’t check extra charges. To avoid them, check both accounts and turn off paid extra usage and automatic credit purchases.</p>
+                <p id="group-form-error" class="message error" role="alert" hidden></p>
+              </div>
+              <footer class="dialog-actions"><button class="button subtle" type="button" data-close="group-settings">Cancel</button><button class="button primary" type="submit" id="group-save">Create group</button></footer>
+            </form>
+          </dialog>
+          <dialog id="group-delete-dialog" aria-labelledby="group-delete-title">
+            <header class="dialog-head"><h2 id="group-delete-title">Delete group?</h2></header>
+            <div class="dialog-body"><p id="group-delete-copy"></p><p id="group-delete-error" class="message error" role="alert" hidden></p></div>
+            <footer class="dialog-actions"><button class="button subtle" type="button" data-close="group-delete-dialog" autofocus>Cancel</button><button class="button danger-outline" type="button" id="group-delete-confirm">Delete group</button></footer>
+          </dialog>
+          <dialog id="group-about" aria-labelledby="group-about-title">
+            <header class="dialog-head"><h2 id="group-about-title">How group chat works</h2><button type="button" class="icon-button" data-close="group-about" aria-label="Close"><svg aria-hidden="true"><use href="#i-close"/></svg></button></header>
+            <div class="dialog-body">
+              <h3>Session only</h3>
+              <p>LLMR keeps groups in memory across reloads in this signed-in session. Signing out, session expiry or an LLMR restart clears them. Drafts only live in this tab until reload.</p>
+              <h3>Shared text</h3>
+              <p>On Send, Claude Code and Codex take turns automatically. Each receives both roles, your message and up to 16,000 characters of recent history. Providers may retain text under their own policies. Keep secrets out of chat.</p>
+              <p>Start with <strong>@claude</strong>, <strong>@codex</strong> or <strong>@chatgpt</strong> for one reply. That exchange stays in shared history. Start with <strong>@both</strong> or skip the mention for a full discussion.</p>
+              <p>They can’t read files or run commands here. Copy a reply into your project when you’re ready.</p>
+              <h3>Two sign-ins</h3>
+              <p>You need Claude and ChatGPT subscriptions through the coding tools, even for one reply. No provider API key is needed. Each turn counts toward usage limits. Check extra usage and credit settings in both accounts to avoid surprise charges.</p>
+            </div>
+            <footer class="dialog-actions"><button class="button subtle" type="button" data-close="group-about">Close</button></footer>
+          </dialog>
+        </section>
+        <section id="chat" class="page" aria-labelledby="chat-title" hidden>
+          <header class="chat-head">
+            <h1 id="chat-title">Chat</h1>
+            <button class="button bare" type="button" id="chat-groups" data-go="groups"><svg aria-hidden="true"><use href="#i-groups"/></svg> Group chat</button>
+            <button class="button subtle" type="button" id="chat-history" aria-haspopup="dialog"><svg><use href="#i-clock"/></svg> Chats <span id="chat-count"></span></button>
+            <button class="button subtle" type="button" id="chat-new"><svg><use href="#i-plus"/></svg> New chat</button>
+            <button class="button subtle" type="button" id="chat-providers" aria-haspopup="dialog"><svg><use href="#i-connect"/></svg> Providers</button>
+          </header>
+          <div id="chat-project-bar" hidden><button id="chat-project-chip" type="button" class="button subtle small"></button><button id="chat-exit-project" type="button" class="button bare small">Exit project</button><span>Chat sees only the text you share.</span></div>
+          <div class="panel chat-pane">
+            <div id="chat-banner" role="status" hidden><span></span><button class="button subtle small" type="button" id="chat-retry">Retry</button></div>
+            <div id="chat-loading" role="status">Loading your models…</div>
+            <div id="chat-welcome" hidden>
+              <div class="chat-mark"><svg aria-hidden="true"><use href="#i-mark"/></svg></div>
+              <h2 id="chat-welcome-title"></h2>
+              <p id="chat-welcome-copy"></p>
+              <div class="row">
+                <button type="button" class="button primary" id="chat-connect"><svg><use href="#i-plus"/></svg> Connect a provider</button>
+                <button type="button" class="button primary" id="chat-browse"><svg><use href="#i-models"/></svg> Choose a model</button>
+                <button type="button" class="button subtle" id="chat-try"><svg><use href="#i-play"/></svg> Try the demo</button>
+              </div>
+            </div>
+            <div id="chat-log" role="log" aria-label="Messages" aria-relevant="additions" tabindex="0" hidden></div>
+            <div class="chat-bottom">
+              <p id="chat-file-review" role="status" hidden></p>
+              <div id="chat-error" class="message error" role="alert" hidden></div>
+              <form id="chat-composer" autocomplete="off">
+                <textarea id="chat-input" autocomplete="off" spellcheck="false" rows="2" placeholder="Write a message…" aria-label="Message" aria-describedby="chat-destination" disabled></textarea>
+                <div class="chat-controls">
+                  <button class="button subtle small" id="chat-choose" type="button" aria-haspopup="dialog" disabled><svg><use href="#i-models"/></svg><span>Choose model</span><svg><use href="#i-chevron"/></svg></button>
+                  <button type="button" class="button bare small" id="chat-add-file" hidden>Add text file</button><input id="chat-file-input" type="file" hidden>
+                  <span id="chat-destination"></span>
+                  <button type="submit" class="button primary" id="chat-send" aria-label="Send message" title="Send message (Enter)" disabled><svg><use href="#i-send"/></svg></button>
+                  <button class="button danger-outline" id="chat-stop" type="button" aria-label="Stop response" title="Stop response" hidden><svg><use href="#i-stop"/></svg></button>
+                </div>
+              </form>
+              <div class="chat-hint"><span><svg aria-hidden="true"><use href="#i-lock"/></svg> Chats clear on reload or sign out.</span><span>Shift + Enter for a new line</span></div>
+            </div>
+          </div>
+        </section>
+        <section id="models" class="page" aria-labelledby="models-title" hidden>
+          <div class="page-head"><div><h1 id="models-title">Your models</h1><p>Choose a verified connection for requests to <code>auto</code>. Existing agent sessions keep their binding.</p></div><div class="row page-actions model-page-actions"><button class="button subtle" data-go="chat"><svg><use href="#i-chat"/></svg> Chat</button><button class="button subtle" data-go="claude"><svg><use href="#i-claude"/></svg> Claude Code</button><button id="add-model" class="button primary"><svg><use href="#i-plus"/></svg> Add model</button></div></div>
+          <div class="policy-bar panel"><div class="policy-summary"><span class="policy-icon"><svg><use href="#i-shield"/></svg></span><div><h2 id="models-policy-title">Local only</h2><p id="models-policy-description">Only trusted loopback endpoints are eligible. LLMR cannot verify the runtime's own network access.</p></div></div><button class="button subtle" id="model-policy-action">Change policy</button></div>
+          <section class="panel model-panel" aria-labelledby="connections-title">
+            <header class="panel-head"><div><h2 id="connections-title">Connections <span id="model-count" class="counter"></span></h2><p>Saving a connection never sends a prompt. Discover models on a running local server.</p></div><div class="row"><button id="models-undo" class="button subtle small" hidden><svg><use href="#i-undo"/></svg> Undo pin</button><button id="discover" aria-label="Discover Ollama" class="button subtle small"><svg><use href="#i-search"/></svg> Ollama</button><button id="discover-lmstudio" aria-label="Discover LM Studio" class="button subtle small"><svg><use href="#i-search"/></svg> LM Studio</button><button id="discover-llamacpp" aria-label="Discover llama.cpp" class="button subtle small"><svg><use href="#i-search"/></svg> llama.cpp</button></div></header>
+            <div id="model-list" class="model-list"></div>
+            <footer class="model-footer"><svg><use href="#i-info"/></svg> Verification checks transport. Model quality remains unverified until evaluated.</footer>
+          </section>
+        </section>
+        <section id="connect" class="page" aria-labelledby="connect-title" hidden>
+          <div class="page-head"><div><h1 id="connect-title">Connect an app</h1><p>Point your existing OpenAI- or Anthropic-compatible client at LLMR.</p></div><button class="button subtle" data-go="overview"><svg><use href="#i-home"/></svg> Back to overview</button></div>
+          <div class="practice-connect-entry"><span>Rehearse a connection and recovery with simulated models.</span><button id="practice-connect-open" type="button" class="button bare small" data-go="practice">Practice setup <svg aria-hidden="true"><use href="#i-arrow"/></svg></button></div>
+          <div class="connect-agent-entry panel">
+            <span class="node-icon"><svg><use href="#i-codex"/></svg></span>
+            <div><h2>Connect Codex</h2><p>Use a named Codex CLI profile with Responses, session continuity and a reversible setup.</p></div>
+            <button class="button subtle" data-go="codex">Open Codex setup <svg><use href="#i-arrow"/></svg></button>
+          </div>
+          <div class="connect-agent-entry panel">
+            <span class="node-icon"><svg><use href="#i-claude"/></svg></span>
+            <div><h2>Connect Claude Code</h2><p>Launch Claude Code using a dedicated Messages connection through LLMR.</p></div>
+            <button class="button subtle" data-go="claude">Open Claude Code setup <svg><use href="#i-arrow"/></svg></button>
+          </div>
+          <div class="connect-layout">
+            <section class="panel credentials" aria-labelledby="connection-title">
+              <header class="panel-head"><div><h2 id="connection-title">Connection settings</h2><p>Use the same settings across compatible clients.</p></div></header>
+              <dl class="config-list">
+                <div><dt>Base URL</dt><dd><code id="connect-url"></code><button class="icon-button" id="connect-copy" aria-label="Copy base URL"><svg><use href="#i-copy"/></svg></button></dd></div>
+                <div><dt>Model alias</dt><dd><code>auto</code><button class="icon-button" id="alias-copy" aria-label="Copy model alias"><svg><use href="#i-copy"/></svg></button></dd></div>
+                <div><dt>API key</dt><dd class="key-field"><code id="key-text" aria-live="polite">••••••••••••••••</code><button class="icon-button" id="key-reveal" aria-label="Reveal inference key" aria-pressed="false"><svg><use href="#i-eye"/></svg></button><button class="icon-button" id="key-copy" aria-label="Copy inference key"><svg><use href="#i-copy"/></svg></button></dd></div>
+              </dl>
+              <div class="cfg-note"><svg><use href="#i-lock"/></svg><p>Use the inference key in your app. It can submit requests but cannot manage your gateway.</p></div>
+              <section class="selected-summary"><div class="field-caption">ACTIVE DESTINATION</div><strong id="connect-dest"></strong><p id="connect-dest-description"></p></section>
+            </section>
+            <section class="panel code-panel" aria-labelledby="integration-title">
+              <header class="panel-head"><div><h2 id="integration-title">Client example</h2><p>Set <code>LLMR_KEY</code> to your inference key in the app's environment.</p></div><span id="snippet-protocol" class="tag">Chat Completions</span></header>
+              <div class="code-tabs" role="tablist" aria-label="Choose programming language">
+                <button role="tab" id="tab-python" aria-controls="code-content" data-lang="python" aria-selected="true">Python</button>
+                <button role="tab" id="tab-js" aria-controls="code-content" data-lang="js" aria-selected="false">JavaScript</button>
+                <button role="tab" id="tab-curl" aria-controls="code-content" data-lang="curl" aria-selected="false">curl</button>
+                <button role="tab" id="tab-powershell" aria-controls="code-content" data-lang="powershell" aria-selected="false">PowerShell</button>
+              </div>
+              <div class="code-slab" id="code-content" tabindex="0" role="tabpanel" aria-labelledby="tab-python"><button id="snippet-copy" class="button code-copy small"><svg><use href="#i-copy"/></svg> Copy</button><pre><code id="snippet"></code></pre></div>
+              <div class="code-foot"><svg><use href="#i-info"/></svg><span id="snippet-foot">Configure the base URL, key and model alias in your existing SDK or environment.</span></div>
+            </section>
+          </div>
+          <section id="chat-cli-panel" class="panel cli-panel" aria-labelledby="cli-title">
+            <header class="panel-head"><div><h2 id="cli-title">Connect with the command line</h2><p>Create or update a <code>.env</code> file with a reversible change.</p></div><span class="test-icon"><svg><use href="#i-terminal"/></svg></span></header>
+            <ol class="command-steps">
+              <li><span class="step-number">1</span><div><h3>Preview the change</h3><p>Run from your application's directory.</p><div class="command"><code>llmr connect -file .env</code><button class="icon-button" data-copy="llmr connect -file .env" aria-label="Copy preview command"><svg><use href="#i-copy"/></svg></button></div></div></li>
+              <li><span class="step-number">2</span><div><h3>Apply the settings</h3><p>Review the change and restart your app. Apply sends one streaming test (up to 32 generated tokens) to the selected model and may incur a charge.</p><div class="command"><code>llmr connect -file .env -apply</code><button class="icon-button" data-copy="llmr connect -file .env -apply" aria-label="Copy apply command"><svg><use href="#i-copy"/></svg></button></div></div></li>
+              <li><span class="step-number">3</span><div><h3>Restore when needed</h3><p>Disconnect and preserve unrelated changes.</p><div class="command"><code>llmr disconnect -file .env</code><button class="icon-button" data-copy="llmr disconnect -file .env" aria-label="Copy disconnect command"><svg><use href="#i-copy"/></svg></button></div></div></li>
+            </ol>
+          </section>
+        </section>
+        <section id="codex" class="page codex-page" aria-labelledby="codex-title" hidden>
+          <div class="page-head">
+            <div><h1 id="codex-title">Codex gateway configuration</h1><p>Route Codex through an LLMR endpoint. For account sign-in and folder sessions, open <a href="#projects">Projects</a>.</p></div>
+            <span id="codex-health" class="tag pending" role="status">Checking setup</span>
+          </div>
+          <div id="codex-attention" class="codex-attention" role="status" hidden></div>
+          <div class="codex-grid">
+            <section class="panel codex-setup" aria-labelledby="codex-setup-title">
+              <header class="panel-head"><div><h2 id="codex-setup-title">Codex setup</h2><p id="codex-setup-message">Check your model and profile.</p></div><span class="test-icon"><svg><use href="#i-codex"/></svg></span></header>
+              <div class="codex-journey">
+                <ol class="codex-steps">
+                  <li id="codex-step-client" class="codex-step"><span class="codex-step-icon"><svg><use href="#i-codex"/></svg></span><div><h3>Codex CLI</h3><p id="codex-client-detail">Checking installation</p></div><span id="codex-client-status" class="tag">Checking</span></li>
+                  <li id="codex-step-model" class="codex-step"><span class="codex-step-icon"><svg><use href="#i-mark"/></svg></span><div><h3>Responses route</h3><p id="codex-model-detail">Choose a model</p></div><span id="codex-model-status" class="tag">Required</span></li>
+                  <li id="codex-step-profile" class="codex-step"><span class="codex-step-icon"><svg><use href="#i-tool"/></svg></span><div><h3>Named profile</h3><p id="codex-profile-detail">Install the LLMR profile</p></div><span id="codex-profile-status" class="tag">Pending</span></li>
+                </ol>
+                <div id="codex-primary" class="codex-next"></div>
+                <div id="codex-options" class="codex-options" hidden></div>
+                <div id="codex-message" class="codex-message" hidden></div>
+              </div>
+              <footer class="codex-setup-footer"><svg><use href="#i-shield"/></svg><p>This profile is for the Codex CLI, with web search disabled. Codex retains its tool permissions and LLMR preserves the route of each session.</p></footer>
+            </section>
+            <section class="panel codex-run" aria-labelledby="codex-run-title">
+              <header class="panel-head"><div><h2 id="codex-run-title">Start a session</h2><p id="codex-run-note">Connect the profile first to run Codex through LLMR.</p></div><span class="test-icon"><svg><use href="#i-terminal"/></svg></span></header>
+              <div id="codex-run-body">
+                <div class="codex-terminal">
+                  <div class="terminal-top"><span id="codex-shell">TERMINAL</span><span class="terminal-dot"></span></div>
+                  <div class="terminal-command"><span id="codex-shell-prompt" aria-hidden="true">$</span><code id="codex-launch-text">llmr codex run</code><button id="codex-launch-copy" class="icon-button" data-copy="llmr codex run" aria-label="Copy Codex run command"><svg><use href="#i-copy"/></svg></button></div>
+                </div>
+                <p class="codex-run-help" id="codex-run-help">Run in your project directory with <code>llmr</code> on your PATH. The launcher supplies a temporary launch key to that Codex process.</p>
+                <details class="codex-command-details"><summary>One-shot command</summary><div class="command"><code id="codex-exec-text">llmr codex run -- exec "Explain this project"</code><button id="codex-exec-copy" class="icon-button" data-copy='llmr codex run -- exec "Explain this project"' aria-label="Copy Codex exec command"><svg><use href="#i-copy"/></svg></button></div></details>
+                <details class="codex-command-details"><summary>Manage from the CLI</summary><div class="command"><code id="codex-preview-text">llmr codex connect</code><button id="codex-preview-copy" class="icon-button" data-copy="llmr codex connect" aria-label="Copy profile preview command"><svg><use href="#i-copy"/></svg></button></div><div class="command"><code id="codex-apply-text">llmr codex connect -apply</code><button id="codex-apply-copy" class="icon-button" data-copy="llmr codex connect -apply" aria-label="Copy profile install command"><svg><use href="#i-copy"/></svg></button></div><div class="command"><code id="codex-disconnect-text">llmr codex disconnect</code><button id="codex-disconnect-copy" class="icon-button" data-copy="llmr codex disconnect" aria-label="Copy disconnect command"><svg><use href="#i-copy"/></svg></button></div></details>
+              </div>
+              <div id="codex-route-facts" class="codex-route-facts"></div>
+            </section>
+          </div>
+          <section class="panel codex-sessions" aria-labelledby="codex-sessions-title">
+            <header class="panel-head"><div><h2 id="codex-sessions-title">Agent sessions <span id="codex-session-count" class="counter">0</span></h2><p>Inspect the bound deployment, budget and tool recovery state.</p></div><button class="button subtle small" data-go="activity">Decision history <svg><use href="#i-arrow"/></svg></button></header>
+            <div id="codex-session-list" class="session-list"></div>
+          </section>
+        </section>
+        <section id="claude" class="page claude-page" aria-labelledby="claude-title" hidden>
+          <div class="page-head">
+            <div><h1 id="claude-title">Claude Code gateway configuration</h1><p>Route Claude Code through an LLMR endpoint. For account sign-in and folder sessions, open <a href="#projects">Projects</a>.</p></div>
+            <span id="claude-health" class="tag pending" role="status">Checking setup</span>
+          </div>
+          <section class="panel claude-path-panel" aria-labelledby="claude-path-title">
+            <header class="panel-head">
+              <div><div class="row gap"><h2 id="claude-path-title">Claude Code route</h2><span id="claude-boundary" class="tag">Awaiting model</span></div><p id="claude-path-note">Choose a connection to preview the complete request path.</p></div>
+              <button id="claude-refresh" class="button subtle small" type="button"><svg><use href="#i-undo"/></svg> Refresh</button>
+            </header>
+            <div class="claude-path">
+              <article class="claude-path-node">
+                <span class="node-icon"><svg><use href="#i-claude"/></svg></span>
+                <div><h3>Claude Code</h3><p id="claude-client-detail">Checking installation</p></div>
+                <span id="claude-client-status" class="tag pending">Checking</span>
+              </article>
+              <span class="claude-path-link" aria-hidden="true"><svg><use href="#i-arrow"/></svg></span>
+              <article class="claude-path-node claude-gateway">
+                <span class="node-icon"><svg><use href="#i-mark"/></svg></span>
+                <div><h3>LLMR</h3><p>Dedicated launcher</p></div>
+                <span id="claude-route-state" class="tag">Setup required</span>
+              </article>
+              <span class="claude-path-link" aria-hidden="true"><svg><use href="#i-arrow"/></svg></span>
+              <article class="claude-path-node claude-destination">
+                <span class="node-icon"><svg><use id="claude-dest-icon" href="#i-models"/></svg></span>
+                <div><h3 id="claude-route-label">Messages model</h3><p id="claude-route-detail">Choose a deployment</p></div>
+                <span id="claude-route-status" class="tag pending">Awaiting model</span>
+              </article>
+            </div>
+            <div class="claude-path-foot"><svg><use href="#i-shield"/></svg><p>Claude Code uses the saved LLMR launcher choice. Its requests follow the data policy and stay separate from your default model pin.</p><button id="claude-quick" class="button subtle small" type="button">Continue setup <svg><use href="#i-arrow"/></svg></button></div>
+          </section>
+          <div class="codex-grid claude-grid">
+            <section class="panel" aria-labelledby="claude-setup-title">
+              <header class="panel-head"><div><h2 id="claude-setup-title">Set up the launcher</h2><p>Choose any verified Messages connection for Claude Code.</p></div><span class="test-icon"><svg><use href="#i-claude"/></svg></span></header>
+              <div class="claude-setup-body">
+                <div class="claude-select-label"><label for="claude-model">Messages deployment</label><button id="claude-add" class="button bare small" type="button"><svg><use href="#i-plus"/></svg> Add Messages model</button></div>
+                <select id="claude-model"></select>
+                <p id="claude-model-detail" class="helper"></p>
+                <div class="claude-next">
+                  <strong id="claude-next-title">Checking setup</strong>
+                  <p id="claude-next-detail"></p>
+                  <div class="claude-controls">
+                    <button id="claude-connect" class="button primary" type="button"><svg><use href="#i-connect"/></svg><span>Connect launcher</span></button>
+                    <button id="claude-verify" class="button primary" type="button" hidden><svg><use href="#i-check"/></svg> Verify model</button>
+                    <button id="claude-check" class="button subtle" type="button"><svg><use href="#i-check"/></svg> Run check</button>
+                    <button id="claude-review" class="button subtle" type="button" hidden>Review connection <svg><use href="#i-arrow"/></svg></button>
+                    <button id="claude-disconnect" class="button danger-outline" type="button" hidden>Disconnect</button>
+                  </div>
+                </div>
+                <p id="claude-message" class="codex-message" role="status" hidden></p>
+              </div>
+              <footer class="codex-setup-footer"><svg><use href="#i-shield"/></svg><p>LLMR saves the launcher destination locally. Claude Code settings and your saved login are preserved. Connecting sends zero provider calls.</p></footer>
+            </section>
+            <section class="panel claude-run" aria-labelledby="claude-run-title">
+              <header class="panel-head"><div><h2 id="claude-run-title">Start Claude Code</h2><p id="claude-run-note">Connect a Messages deployment to enable the launcher.</p></div><span class="test-icon"><svg><use href="#i-terminal"/></svg></span></header>
+              <div class="claude-run-body">
+                <div class="codex-terminal">
+                  <div class="terminal-top"><span id="claude-shell">TERMINAL</span><span class="terminal-dot"></span></div>
+                  <div class="terminal-command"><span id="claude-shell-prompt" aria-hidden="true">$</span><code id="claude-launch-text">llmr claude run</code><button id="claude-launch-copy" class="icon-button" aria-label="Copy Claude Code launch command" type="button" disabled><svg><use href="#i-copy"/></svg></button></div>
+                </div>
+                <p class="codex-run-help">Run in your project's terminal. Check the CLI path with <code>where.exe claude</code> on Windows or <code>command -v claude</code> on macOS or Linux.</p>
+                <details class="codex-command-details"><summary>One-shot prompt</summary><div class="command"><code id="claude-oneshot-text">llmr claude run -- -p "Explain this project"</code><button id="claude-oneshot-copy" class="icon-button" data-copy='llmr claude run -- -p "Explain this project"' aria-label="Copy Claude Code one-shot command"><svg><use href="#i-copy"/></svg></button></div></details>
+                <details class="codex-command-details"><summary>Check and recover</summary><p>Run a check to exercise token counting and a short synthetic tool exchange. If the route becomes unavailable, restore or verify the saved connection before launching again. Disconnect to revoke future launch access.</p></details>
+              </div>
+            </section>
+          </div>
+          <section class="panel codex-sessions" aria-labelledby="claude-sessions-title">
+            <header class="panel-head"><div><h2 id="claude-sessions-title">Claude Code sessions <span id="claude-session-count" class="counter">0</span></h2><p>Inspect journaled session routes, limits and outstanding tool effects.</p></div><button class="button subtle small" data-go="activity">Decision history <svg><use href="#i-arrow"/></svg></button></header>
+            <div id="claude-session-list" class="session-list"></div>
+          </section>
+        </section>
+        <section id="activity" class="page" aria-labelledby="activity-title" hidden>
+          <div class="page-head"><div><h1 id="activity-title">Activity</h1><p>Inspect destinations, usage and outcomes for recent requests.</p></div><button class="button subtle" id="clear-history"><svg><use href="#i-trash"/></svg> Clear history</button></div>
+          <div class="panel"><header class="panel-head"><div><h2>Decision receipts</h2><p>Prompt and response content are excluded. Open a receipt for its route, model, and available tool names.</p></div><span id="receipt-count" class="counter"></span></header><div id="receipt-list" class="receipts"></div></div>
+          <section class="panel activity-journal"><header class="panel-head"><div><h2>Agent session journals</h2><p>Inspect bound deployments, tool recovery and session status.</p></div></header><div class="activity-journal-actions"><button class="button subtle" data-go="codex">Codex sessions <svg><use href="#i-arrow"/></svg></button><button class="button subtle" data-go="claude">Claude Code sessions <svg><use href="#i-arrow"/></svg></button></div></section>
+        </section>
+        <section id="outcomes" class="page outcomes-page" aria-labelledby="outcomes-title" hidden>
+          <div class="page-head">
+            <div><h1 id="outcomes-title">Outcomes</h1><p>See which feedback contributes to invoice rollout evidence.</p></div>
+            <div class="row page-actions outcomes-actions"><button id="outcomes-demo" class="button subtle" type="button"><svg><use href="#i-eye"/></svg> Explore example</button><button id="outcomes-refresh" class="button subtle" type="button">Refresh</button></div>
+          </div>
+          <div class="rollout-preview-bar" id="outcomes-preview-bar" hidden><div><strong>Example outcomes</strong><p>Read-only sample data for a 5% invoice pilot. No live feedback or key changes.</p></div><button id="outcomes-exit" class="button subtle small" type="button">Exit example</button></div>
+          <div id="outcomes-error" class="message error" role="alert" hidden></div>
+          <p id="outcomes-loading" class="panel rollout-loading" role="status">Loading outcomes…</p>
+          <div id="outcomes-content" hidden>
+            <section class="panel outcomes-summary" aria-labelledby="outcomes-status-title">
+              <header class="outcomes-summary-head"><div><span id="outcomes-mode" class="tag">Off</span><h2 id="outcomes-status-title"></h2><p id="outcomes-status-detail"></p></div><div class="outcomes-status-actions"><button id="outcomes-go-compare" class="button subtle small" type="button" data-go="compare" hidden>Open Compare <svg><use href="#i-arrow"/></svg></button><button id="outcomes-go-rollout" class="button subtle small" type="button" data-go="rollout" hidden>Open Rollout <svg><use href="#i-arrow"/></svg></button></div></header>
+              <div class="outcomes-evidence">
+                <section class="outcomes-sample" aria-labelledby="outcomes-sample-title">
+                  <div class="outcomes-section-label"><h3 id="outcomes-sample-title">Independent correctness reviews</h3><span id="outcomes-stage" class="field-caption"></span></div>
+                  <div id="outcomes-sample-active" hidden>
+                    <div class="outcomes-sample-total"><strong id="outcomes-reviewed">0</strong><span id="outcomes-target">/ 60 correct</span></div>
+                    <div id="outcomes-sample-bar" class="outcomes-sample-bar" aria-hidden="true"><span class="outcomes-segment graded"></span><span class="outcomes-segment operator"></span><span class="outcomes-segment pending"></span><span class="outcomes-segment uncollected"></span></div>
+                    <dl class="outcomes-legend">
+                      <div><dt><span class="outcomes-swatch graded"></span>Grader</dt><dd id="outcomes-graded">0</dd></div>
+                      <div><dt><span class="outcomes-swatch operator"></span>Operator</dt><dd id="outcomes-operator">0</dd></div>
+                      <div><dt><span class="outcomes-swatch pending"></span>Awaiting review</dt><dd id="outcomes-pending">0</dd></div>
+                      <div><dt><span class="outcomes-swatch uncollected"></span><span id="outcomes-uncollected-label">Not yet collected</span></dt><dd id="outcomes-uncollected">0</dd></div>
+                    </dl>
+                  </div>
+                  <p id="outcomes-sample-empty" class="outcomes-sample-empty" hidden>When the pilot begins, the first 60 completed challenger decisions in each stage form its review sample.</p>
+                  <p class="outcomes-sample-note" id="outcomes-next-step"></p>
+                </section>
+                <section class="outcomes-ratings" aria-labelledby="outcomes-ratings-title"><div class="outcomes-section-label"><h3 id="outcomes-ratings-title">App ratings</h3><span class="tag outcomes-rating-tag">Personal feedback</span></div><dl class="outcomes-rating-counts"><div><dd id="outcomes-helpful">0</dd><dt><span class="outcomes-rating-dot"></span>Helpful</dt></div><div><dd id="outcomes-unhelpful">0</dd><dt><span class="outcomes-rating-dot muted"></span>Unhelpful</dt></div></dl><p>Ratings have no effect on routing or independent review counts. Totals include retained Activity receipts.</p></section>
+              </div>
+            </section>
+            <section class="panel outcomes-grader" aria-labelledby="outcomes-grader-title">
+              <header class="panel-head"><div><h2 id="outcomes-grader-title">Independent grader</h2><p>Connect a service that checks the original invoice answer and reports correctness.</p></div><span id="outcomes-grant-status" class="tag"></span></header>
+              <div class="outcomes-grader-body">
+                <div><dl class="outcomes-grader-facts"><div><dt>Evaluator version</dt><dd id="outcomes-current-version">—</dd></div><div><dt>Key expiry</dt><dd id="outcomes-key-expiry">—</dd></div></dl><p id="outcomes-grant-note" class="outcomes-grant-note"></p><button id="outcomes-jump-examples" class="button bare small" type="button">View request examples <svg><use href="#i-arrow"/></svg></button></div>
+                <form id="outcomes-grader-form" class="outcomes-grader-form"><div id="outcomes-version-field" hidden><label for="outcomes-evaluator-version">Evaluator version</label><input id="outcomes-evaluator-version" value="invoice-v1" required maxlength="64" pattern="[A-Za-z0-9][A-Za-z0-9._\-]*" autocomplete="off" spellcheck="false"><p class="helper" id="outcomes-version-hint">Use a stable identifier for your independent evaluator.</p></div><div class="outcomes-grader-controls"><button id="outcomes-issue" class="button primary" type="submit" hidden>Create grader key</button><button id="outcomes-revoke" class="button danger-outline" type="button" hidden>Revoke key</button></div></form>
+              </div>
+              <div class="outcomes-cli-hint"><svg><use href="#i-terminal"/></svg><div><strong>Check an invoice locally</strong><code>llmr outcomes check -expected truth.json -actual answer.json</code><p>Compare two local four-field invoice files. Sending a grade requires explicitly adding <code>-send</code> and the request identifiers.</p></div></div>
+            </section>
+            <section class="panel outcomes-log" aria-labelledby="outcomes-log-title">
+              <header class="panel-head"><div><h2 id="outcomes-log-title">Recent outcomes</h2><p>Correctness reviews and app ratings, newest first. Match decision IDs to your application's original requests.</p></div><span id="outcomes-result-count" class="counter" aria-live="polite"></span></header>
+              <div class="outcomes-filters"><div><label for="outcomes-source-filter">Source</label><select id="outcomes-source-filter"><option value="all">All sources</option><option value="grader">Grader</option><option value="operator">Operator</option><option value="rating">App rating</option></select></div><div><label for="outcomes-result-filter">Result</label><select id="outcomes-result-filter"><option value="all">All results</option><option value="correct">Correct</option><option value="incorrect">Incorrect</option><option value="helpful">Helpful</option><option value="unhelpful">Unhelpful</option></select></div></div>
+              <div id="outcomes-rows"></div>
+              <footer id="outcomes-log-footer" class="rollout-review-footer" hidden><span id="outcomes-log-page"></span><div class="row"><button id="outcomes-prev" type="button" class="button subtle small">Previous</button><button id="outcomes-next" type="button" class="button subtle small">Next</button></div></footer>
+              <p class="outcomes-log-note"><svg><use href="#i-lock"/></svg> LLMR stores outcome metadata, keeping task IDs, prompts and answers out of the record.</p>
+            </section>
+            <section class="panel outcomes-integration" aria-labelledby="outcomes-integration-title">
+              <header class="panel-head"><div><h2 id="outcomes-integration-title" tabindex="-1">Send feedback from your app</h2><p>Submit outcomes for completed requests using your own evaluation results. No inference is triggered.</p></div><span class="tag">POST · JSON</span></header>
+              <div class="outcomes-integration-body"><div class="outcomes-endpoint"><code id="outcomes-endpoint"></code><button id="outcomes-endpoint-copy" class="button bare small" type="button" aria-label="Copy outcomes endpoint"><svg><use href="#i-copy"/></svg> Copy URL</button></div>
+                <p>Use the response's <code>X-LLMR-Decision-ID</code> and the original explicit <code>X-LLMR-Task</code> value from a request without session headers.</p>
+                <div class="outcomes-snippets">
+                  <section class="outcomes-snippet" aria-labelledby="outcomes-rating-example-title"><div class="outcomes-snippet-head"><h3 id="outcomes-rating-example-title">App rating</h3><button id="outcomes-rating-copy" class="button subtle small" type="button" aria-label="Copy app rating example"><svg><use href="#i-copy"/></svg> Copy JSON</button></div><p>Authenticate with the application key from your <code>LLMR_APP_KEY</code> environment variable. Choose <code>helpful</code> or <code>unhelpful</code>.</p><pre id="outcomes-rating-example"></pre></section>
+                  <section class="outcomes-snippet" aria-labelledby="outcomes-grade-example-title"><div class="outcomes-snippet-head"><h3 id="outcomes-grade-example-title">Independent grade</h3><button id="outcomes-grade-copy" class="button subtle small" type="button" aria-label="Copy independent grade example"><svg><use href="#i-copy"/></svg> Copy JSON</button></div><p>Authenticate with the scoped grader key from your <code>LLMR_GRADER_KEY</code> environment variable. Choose <code>correct</code> or <code>incorrect</code>.</p><pre id="outcomes-grade-example"></pre></section>
+                </div><p>Set <code>Content-Type: application/json</code> and <code>Authorization: Bearer &lt;key from environment&gt;</code>. Replace both IDs with your own request values. Identical submissions are idempotent.</p><p>Completed, task-tagged Chat, Responses and Messages requests can receive app ratings, including demo requests. Grader results apply to challenger completions in the active invoice pilot. Correct grades outside the sample are recorded without contributing to the review requirement. Earlier-stage sampled grades apply to their original stage. Any incorrect grader result pauses the rollout.</p>
+              </div>
+            </section>
+            <p id="outcomes-updated" class="rollout-updated"></p>
+          </div>
+        </section>
+      </div>
+      <footer class="main-footer"><span>LLMR</span><span>Local gateway · Pinned routing</span></footer>
+    </main>
+  </div>
+  <dialog id="project-dialog" aria-labelledby="project-dialog-title">
+    <form id="project-form" autocomplete="off">
+      <div class="dialog-head"><h2 id="project-dialog-title"></h2><button type="button" class="icon-button" data-close="project-dialog" aria-label="Close"><svg><use href="#i-close"/></svg></button></div>
+      <div class="dialog-body"><p id="project-dialog-note"></p>
+        <div id="project-repo-field"><label for="project-repo">GitHub HTTPS URL</label><input id="project-repo" type="url" placeholder="https://github.com/owner/repository" spellcheck="false"></div>
+        <div id="project-github-field" hidden><label><input type="checkbox" id="project-github-sign-in"> Use GitHub sign-in for a private repository</label><p>Git Credential Manager handles authentication.</p></div>
+        <div id="project-name-field"><label for="project-name">Folder name</label><input id="project-name" spellcheck="false"></div>
+        <label for="project-path" id="project-path-label">Folder path</label><div class="project-path-row"><input id="project-path" required spellcheck="false"><button type="button" class="button subtle" id="project-browse">Browse…</button></div>
+        <p id="project-form-error" class="message error" role="alert" hidden></p>
+      </div><div class="dialog-actions"><button class="button subtle" type="button" data-close="project-dialog">Cancel</button><button id="project-submit" class="button primary">Open folder</button></div>
+    </form></dialog>
+  <dialog id="project-review" aria-labelledby="project-review-title"><div class="dialog-head"><h2 id="project-review-title"></h2></div><div class="dialog-body" id="project-review-body"></div><div class="dialog-actions"><button type="button" data-close="project-review" class="button subtle" autofocus>Cancel</button><button type="button" id="project-confirm" class="button primary"></button></div></dialog>
+  <dialog id="pair-dialog" aria-labelledby="pair-dialog-title">
+    <div class="dialog-head"><h2 id="pair-dialog-title"></h2></div>
+    <div class="dialog-body" id="pair-dialog-body"></div>
+    <div class="dialog-actions"><button type="button" id="pair-cancel" class="button subtle" autofocus>Cancel</button><button type="button" id="pair-confirm" class="button primary" disabled></button></div>
+  </dialog>
+  <dialog id="chat-list" class="chat-dialog" aria-labelledby="chat-list-title">
+    <div class="dialog-head"><h2 id="chat-list-title">Chats in this tab</h2><button class="icon-button" type="button" data-close="chat-list" aria-label="Close chat list"><svg><use href="#i-close"/></svg></button></div>
+    <div class="dialog-body"><p>Reloading or signing out clears these chats and drafts.</p><div id="chat-threads"></div></div>
+  </dialog>
+  <dialog id="chat-transfer" class="chat-dialog" aria-labelledby="chat-transfer-title">
+    <div class="dialog-head"><h2 id="chat-transfer-title">Switch models?</h2><button class="icon-button" type="button" data-close="chat-transfer" aria-label="Cancel model change"><svg><use href="#i-close"/></svg></button></div>
+    <div class="dialog-body"><p id="chat-target"></p><p id="chat-context"></p></div>
+    <div class="dialog-actions"><button class="button subtle" type="button" id="chat-fresh">Start fresh</button><button class="button primary" type="button" id="chat-share">Share history on next send</button></div>
+  </dialog>
+  <dialog id="chat-picker" class="chat-dialog" aria-labelledby="chat-picker-title">
+    <div class="dialog-head"><h2 id="chat-picker-title">Choose a model</h2><button class="icon-button" type="button" data-close="chat-picker" aria-label="Close model picker"><svg><use href="#i-close"/></svg></button></div>
+    <p class="chat-catalog-note">Catalog checks run locally and send no test prompt.</p>
+    <div class="chat-search-wrap"><svg aria-hidden="true"><use href="#i-search"/></svg><input type="search" id="chat-search" placeholder="Search models or providers" aria-label="Search models or providers" spellcheck="false" autocomplete="off" autofocus></div>
+    <p id="chat-picker-error" class="message error" role="alert" hidden></p>
+    <p id="chat-check-status" role="status" hidden></p>
+    <div id="chat-options"></div>
+    <section class="chat-tools-switch"><h3>Coding tools · open in Projects</h3><div><button type="button" id="chat-tool-claude" class="button subtle small"><svg><use href="#i-claude"/></svg>Claude Code</button><button type="button" id="chat-tool-codex" class="button subtle small"><svg><use href="#i-codex"/></svg>Codex</button></div></section>
+    <div class="dialog-actions"><span>Applies to this chat only.</span><button class="button subtle small" type="button" id="chat-more"><svg><use href="#i-connect"/></svg> Providers</button></div>
+  </dialog>
+  <dialog id="chat-check" class="chat-dialog" aria-labelledby="chat-check-title" aria-describedby="chat-check-body">
+    <div class="dialog-head"><h2 id="chat-check-title">Check reply?</h2><button class="icon-button" type="button" data-close="chat-check" aria-label="Close reply check"><svg><use href="#i-close"/></svg></button></div>
+    <div id="chat-check-body" class="dialog-body">
+      <p id="chat-check-target"></p>
+      <p>LLMR will send “Reply only OK” once, without your draft or chat history. It won’t retry automatically.</p>
+      <p id="chat-check-cost"></p>
+    </div>
+    <div class="dialog-actions">
+      <button type="button" class="button subtle" data-close="chat-check" autofocus>Cancel</button>
+      <button type="button" class="button primary" id="chat-check-confirm">Send one test</button>
+    </div>
+  </dialog>
+  <dialog id="chat-plan-welcome" class="chat-dialog" aria-labelledby="chat-plan-title">
+    <div class="dialog-head"><h2 id="chat-plan-title">ChatGPT connected</h2></div>
+    <div class="dialog-body">
+      <p>Eligible requests in LLMR Chat use your ChatGPT plan allowance or approved credits. Your plan limits apply.</p>
+      <p>Plan access stays in this workspace. If you reach a limit, LLMR stops and keeps your draft. It won’t switch to paid API calls.</p>
+      <a class="chat-usage" href="https://chatgpt.com/settings/usage" target="_blank" rel="noopener noreferrer">Manage usage</a>
+      <p id="chat-plan-error" class="message error" role="alert" hidden></p>
+    </div>
+    <div class="dialog-actions">
+      <button type="button" class="button subtle" id="chat-plan-dismiss">Dismiss</button>
+      <button type="button" class="button primary" id="chat-plan-continue">Choose a model <svg><use href="#i-arrow"/></svg></button>
+    </div>
+  </dialog>
+  <dialog id="chat-accounts" class="chat-dialog" aria-labelledby="chat-accounts-title">
+    <div class="dialog-head"><div class="row"><button class="icon-button" type="button" id="chat-back" hidden aria-label="All providers"><svg><use href="#i-arrow"/></svg></button><h2 id="chat-accounts-title">Providers</h2></div><button class="icon-button" type="button" data-close="chat-accounts" aria-label="Close providers"><svg><use href="#i-close"/></svg></button></div>
+    <div class="dialog-body">
+      <div id="chat-provider-list"></div>
+      <div id="chat-provider-detail" hidden></div>
+      <form id="chat-link-form" autocomplete="off" hidden>
+        <p id="chat-link-description"></p>
+        <div id="chat-plan-profiles" hidden>
+          <label for="chat-plan-profile">ChatGPT account</label>
+          <select id="chat-plan-profile" aria-describedby="chat-profile-note"></select>
+          <p class="helper" id="chat-profile-note">This device keeps sign-in registrations so you can reconnect. A saved name alone grants no access.</p>
+        </div>
+        <div id="chat-key-field">
+          <label for="chat-key" id="chat-key-label">API key</label>
+          <input type="password" autocomplete="off" id="chat-key" spellcheck="false" maxlength="8192" placeholder="Paste your API key">
+        </div>
+        <label id="chat-remember-label"><input type="checkbox" id="chat-remember"> Remember with Windows account protection</label>
+        <label><input type="checkbox" id="chat-auto"> Check for new models every 6 hours while Chat is open</label>
+        <p id="chat-link-privacy"></p>
+        <button class="button primary full" type="submit" id="chat-link"></button>
+      </form>
+      <div id="chat-signing" hidden>
+        <h3>Finish signing in with OpenAI</h3>
+        <p>Approve ChatGPT plan use in the browser and return here. You can cancel at any time.</p>
+        <a class="button primary full" target="_blank" rel="noreferrer noopener" id="chat-signin-url" hidden>Open ChatGPT sign-in <svg><use href="#i-arrow"/></svg></a>
+        <button class="button subtle full" type="button" id="chat-cancel-login">Cancel sign-in</button>
+      </div>
+      <p id="chat-accounts-error" class="message error" role="alert" hidden></p>
+      <p id="chat-accounts-status" role="status" hidden></p>
+    </div>
+  </dialog>
+  <dialog id="model-dialog" aria-labelledby="model-dialog-title">
+    <div class="dialog-head"><div><div class="eyebrow">MODEL CONNECTION</div><h2 id="model-dialog-title">Add a model</h2></div><button class="icon-button" type="button" data-close="model-dialog" aria-label="Close model editor"><svg><use href="#i-close"/></svg></button></div>
+    <form id="model-form">
+      <div class="dialog-body">
+        <label for="kind">Connection type</label>
+        <select id="kind" required><option value="ollama">Ollama · Local runtime</option><option value="lmstudio">LM Studio · Local runtime</option><option value="llamacpp">llama.cpp · Local runtime</option><option value="vllm">vLLM · Compatible runtime</option><option value="openai">OpenAI · Hosted provider</option><option value="anthropic">Anthropic · Hosted provider</option><option value="gemini">Gemini · Hosted provider</option><option value="custom">Custom · Compatible endpoint</option></select>
+        <label for="model-protocol">API protocol</label>
+        <select id="model-protocol" required><option value="chat">Chat Completions</option><option value="responses">Responses · Codex</option><option value="messages">Messages · Claude Code</option></select>
+        <p class="helper protocol-helper" id="protocol-helper">Use Chat Completions for chat applications and local servers that support it.</p>
+        <div class="input-grid"><div><label for="model-label">Display name</label><input id="model-label" required maxlength="120" placeholder="My coding model"></div><div><label for="model-id">Provider model ID</label><input id="model-id" required maxlength="200" placeholder="llama3.2" spellcheck="false"></div></div>
+        <label for="model-url">API base URL</label><input id="model-url" type="url" required spellcheck="false" placeholder="http://127.0.0.1:11434/v1">
+        <div id="destination-preview" class="cfg-note model-boundary"><svg><use href="#i-shield"/></svg><span></span></div>
+        <label for="credential-type">Provider authentication</label>
+        <select id="credential-type"><option value="none">No credential</option><option value="env">Environment variable</option><option value="secret">Temporary API key</option><option id="credential-linked" value="linked" hidden disabled>Linked provider credential</option></select>
+        <div id="key-env-wrap" hidden><label for="model-key-env">Environment variable name</label><input id="model-key-env" spellcheck="false" autocomplete="off" placeholder="OPENAI_API_KEY" maxlength="128" pattern="([A-Z][A-Z0-9_]*_API_KEY|LLMR_PROVIDER_[A-Z0-9_]+)"><p class="helper">The running LLMR process needs this variable. Use a name ending in _API_KEY or starting with LLMR_PROVIDER_.</p></div>
+        <div id="secret-wrap" hidden><label for="model-secret">Temporary provider key</label><input id="model-secret" type="password" spellcheck="false" autocomplete="off"><p class="helper">A temporary credential may need to be entered again after a restart.</p></div>
+        <details class="pricing"><summary>Optional pricing estimates</summary><div class="input-grid"><div><label for="input-rate">Input · USD / 1M tokens</label><input id="input-rate" type="number" min="0" max="1000000" step="any" placeholder="Unknown"></div><div><label for="output-rate">Output · USD / 1M tokens</label><input id="output-rate" type="number" min="0" max="1000000" step="any" placeholder="Unknown"></div></div><p class="helper">Enter both rates or leave both blank.</p></details>
+        <details id="limit-fields" class="pricing limit-fields"><summary>Budget and shared GPU limits</summary>
+          <div class="input-grid"><div><label for="budget-usd">Budget (USD)</label><input id="budget-usd" type="number" min="0" max="1000000" step="any" placeholder="Off"></div><div><label for="output-limit">Max output tokens</label><input id="output-limit" type="number" min="1" max="1000000" step="1" placeholder="e.g. 4096"></div></div>
+          <p class="helper">Both token prices and an output cap are required when setting a budget. Reservations estimate input conservatively and rely on the provider enforcing its output limit.</p>
+          <div><label for="deadline-seconds">Deadline (seconds)</label><input id="deadline-seconds" type="number" min="10" max="86400" step="1" placeholder="Default"></div>
+          <p class="helper">For identified tasks or sessions, limits cover the whole job. Otherwise they apply per request.</p>
+          <div class="input-grid"><div><label for="gpu-group">Local GPU group</label><input id="gpu-group" maxlength="80" spellcheck="false" placeholder="e.g. laptop-gpu"></div><div><label for="gpu-slots">GPU slots</label><input id="gpu-slots" type="number" min="1" max="32" value="1" step="1"></div></div>
+          <p class="helper">Give local models on the same device the same group and slot limit to share capacity.</p>
+        </details>
+        <p id="model-form-error" class="message error" hidden role="alert"></p>
+      </div>
+      <div class="dialog-actions"><button type="button" class="button subtle" data-close="model-dialog">Cancel</button><button class="button primary" id="save-model" type="submit">Save connection <svg><use href="#i-arrow"/></svg></button></div>
+    </form>
+  </dialog>
+  <dialog id="outcomes-key-dialog" aria-labelledby="outcomes-key-title">
+    <div class="dialog-head"><h2 id="outcomes-key-title">Your grader key</h2></div>
+    <div class="dialog-body"><p>Save this one-time key in your independent grader's secret environment variable <code>LLMR_GRADER_KEY</code>. The gateway cannot show it again after dismissal.</p><div class="outcomes-secret"><code id="outcomes-key-text" aria-label="Grader key">••••••••••••••••</code></div><div class="row outcomes-secret-actions"><button id="outcomes-key-reveal" class="button subtle" type="button"><svg><use href="#i-eye"/></svg> Reveal key</button><button id="outcomes-key-copy" class="button subtle" type="button" disabled><svg><use href="#i-copy"/></svg> Copy key</button></div><p class="outcomes-secret-warning"><svg><use href="#i-lock"/></svg> Keep this key private. It can submit correctness grades and pause the active invoice rollout.</p></div>
+    <div class="dialog-actions"><button id="outcomes-key-dismiss" class="button primary" type="button">Dismiss key</button></div>
+  </dialog>
+  <dialog id="action-dialog" aria-labelledby="action-title">
+    <div class="dialog-head"><h2 id="action-title"></h2><button type="button" class="icon-button" aria-label="Close dialog" data-close="action-dialog"><svg><use href="#i-close"/></svg></button></div>
+    <div id="action-body" class="dialog-body"></div>
+    <p id="action-error" class="message error dialog-error" hidden role="alert"></p>
+    <div class="dialog-actions"><button class="button subtle" type="button" data-close="action-dialog">Cancel</button><button class="button primary" id="action-confirm" type="button"></button></div>
+  </dialog>
+  <dialog id="discover-dialog" aria-labelledby="discover-title">
+    <div class="dialog-head"><h2 id="discover-title">Ollama discovery</h2><button type="button" class="icon-button" aria-label="Close discovery" data-close="discover-dialog"><svg><use href="#i-close"/></svg></button></div>
+    <div id="discover-body" class="dialog-body"></div>
+    <div class="dialog-actions"><button class="button subtle" type="button" data-close="discover-dialog">Done</button></div>
+  </dialog>
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+</body>
+</html>

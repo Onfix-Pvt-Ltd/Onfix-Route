@@ -1,0 +1,424 @@
+{
+  "version": 1,
+  "seed": 2026,
+  "compare": "Other",
+  "surface": "both",
+  "participants": [
+    {
+      "id": "032266900abee33803759a4245a44ad8",
+      "surface": "windows",
+      "visits": [
+        {
+          "tool": "LLMR",
+          "role": "first_time",
+          "task_order": [
+            "connect",
+            "explain_destination",
+            "private_endpoint",
+            "outage_recovery",
+            "undo"
+          ],
+          "observation": {
+            "status": null,
+            "setup_verified": null,
+            "connect_seconds": null,
+            "explain_destination_seconds": null,
+            "private_endpoint_seconds": null,
+            "outage_recovery_seconds": null,
+            "undo_seconds": null,
+            "assistance_task": null,
+            "wrong_destination": null,
+            "incorrect_restore": null
+          }
+        },
+        {
+          "tool": "Other",
+          "role": "repeat",
+          "task_order": [
+            "connect",
+            "explain_destination",
+            "private_endpoint",
+            "outage_recovery",
+            "undo"
+          ],
+          "observation": {
+            "status": null,
+            "setup_verified": null,
+            "connect_seconds": null,
+            "explain_destination_seconds": null,
+            "private_endpoint_seconds": null,
+            "outage_recovery_seconds": null,
+            "undo_seconds": null,
+            "assistance_task": null,
+            "wrong_destination": null,
+            "incorrect_restore": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "2034ee651bddd3bf7e31902ecc103ee8",
+      "surface": "headless",
+      "visits": [
+        {
+          "tool": "Other",
+          "role": "first_time",
+          "task_order": [
+            "connect",
+            "explain_destination",
+            "private_endpoint",
+            "outage_recovery",
+            "undo"
+          ],
+          "observation": {
+            "status": null,
+            "setup_verified": null,
+            "connect_seconds": null,
+            "explain_destination_seconds": null,
+            "private_endpoint_seconds": null,
+            "outage_recovery_seconds": null,
+            "undo_seconds": null,
+            "assistance_task": null,
+            "wrong_destination": null,
+            "incorrect_restore": null
+          }
+        },
+        {
+          "tool": "LLMR",
+          "role": "repeat",
+          "task_order": [
+            "connect",
+            "explain_destination",
+            "private_endpoint",
+            "outage_recovery",
+            "undo"
+          ],
+          "observation": {
+            "status": null,
+            "setup_verified": null,
+            "connect_seconds": null,
+            "explain_destination_seconds": null,
+            "private_endpoint_seconds": null,
+            "outage_recovery_seconds": null,
+            "undo_seconds": null,
+            "assistance_task": null,
+            "wrong_destination": null,
+            "incorrect_restore": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "5955fcdc79aece03e277b12ba16b8c70",
+      "surface": "windows",
+      "visits": [
+        {
+          "tool": "LLMR",
+          "role": "first_time",
+          "task_order": [
+            "connect",
+            "explain_destination",
+            "private_endpoint",
+            "outage_recovery",
+            "undo"
+          ],
+          "observation": {
+            "status": null,
+            "setup_verified": null,
+            "connect_seconds": null,
+            "explain_destination_seconds": null,
+            "private_endpoint_seconds": null,
+            "outage_recovery_seconds": null,
+            "undo_seconds": null,
+            "assistance_task": null,
+            "wrong_destination": null,
+            "incorrect_restore": null
+          }
+        },
+        {
+          "tool": "Other",
+          "role": "repeat",
+          "task_order": [
+            "connect",
+            "explain_destination",
+            "private_endpoint",
+            "outage_recovery",
+            "undo"
+          ],
+          "observation": {
+            "status": null,
+            "setup_verified": null,
+            "connect_seconds": null,
+            "explain_destination_seconds": null,
+            "private_endpoint_seconds": null,
+            "outage_recovery_seconds": null,
+            "undo_seconds": null,
+            "assistance_task": null,
+            "wrong_destination": null,
+            "incorrect_restore": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "b151cd8c2ff7471d27ee771851acd4a6",
+      "surface": "headless",
+      "visits": [
+        {
+          "tool": "LLMR",
+          "role": "first_time",
+          "task_order": [
+            "connect",
+            "explain_destination",
+            "private_endpoint",
+            "outage_recovery",
+            "undo"
+          ],
+          "observation": {
+            "status": null,
+            "setup_verified": null,
+            "connect_seconds": null,
+            "explain_destination_seconds": null,
+            "private_endpoint_seconds": null,
+            "outage_recovery_seconds": null,
+            "undo_seconds": null,
+            "assistance_task": null,
+            "wrong_destination": null,
+            "incorrect_restore": null
+          }
+        },
+        {
+          "tool": "Other",
+          "role": "repeat",
+          "task_order": [
+            "connect",
+            "explain_destination",
+            "private_endpoint",
+            "outage_recovery",
+            "undo"
+          ],
+          "observation": {
+            "status": null,
+            "setup_verified": null,
+            "connect_seconds": null,
+            "explain_destination_seconds": null,
+            "private_endpoint_seconds": null,
+            "outage_recovery_seconds": null,
+            "undo_seconds": null,
+            "assistance_task": null,
+            "wrong_destination": null,
+            "incorrect_restore": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "fa7d4a15df1eae5728f55913e91e881c",
+      "surface": "headless",
+      "visits": [
+        {
+          "tool": "Other",
+          "role": "first_time",
+          "task_order": [
+            "connect",
+            "explain_destination",
+            "private_endpoint",
+            "outage_recovery",
+            "undo"
+          ],
+          "observation": {
+            "status": null,
+            "setup_verified": null,
+            "connect_seconds": null,
+            "explain_destination_seconds": null,
+            "private_endpoint_seconds": null,
+            "outage_recovery_seconds": null,
+            "undo_seconds": null,
+            "assistance_task": null,
+            "wrong_destination": null,
+            "incorrect_restore": null
+          }
+        },
+        {
+          "tool": "LLMR",
+          "role": "repeat",
+          "task_order": [
+            "connect",
+            "explain_destination",
+            "private_endpoint",
+            "outage_recovery",
+            "undo"
+          ],
+          "observation": {
+            "status": null,
+            "setup_verified": null,
+            "connect_seconds": null,
+            "explain_destination_seconds": null,
+            "private_endpoint_seconds": null,
+            "outage_recovery_seconds": null,
+            "undo_seconds": null,
+            "assistance_task": null,
+            "wrong_destination": null,
+            "incorrect_restore": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "b3288422fac5ba25009f6d07624ee73e",
+      "surface": "windows",
+      "visits": [
+        {
+          "tool": "Other",
+          "role": "first_time",
+          "task_order": [
+            "connect",
+            "explain_destination",
+            "private_endpoint",
+            "outage_recovery",
+            "undo"
+          ],
+          "observation": {
+            "status": null,
+            "setup_verified": null,
+            "connect_seconds": null,
+            "explain_destination_seconds": null,
+            "private_endpoint_seconds": null,
+            "outage_recovery_seconds": null,
+            "undo_seconds": null,
+            "assistance_task": null,
+            "wrong_destination": null,
+            "incorrect_restore": null
+          }
+        },
+        {
+          "tool": "LLMR",
+          "role": "repeat",
+          "task_order": [
+            "connect",
+            "explain_destination",
+            "private_endpoint",
+            "outage_recovery",
+            "undo"
+          ],
+          "observation": {
+            "status": null,
+            "setup_verified": null,
+            "connect_seconds": null,
+            "explain_destination_seconds": null,
+            "private_endpoint_seconds": null,
+            "outage_recovery_seconds": null,
+            "undo_seconds": null,
+            "assistance_task": null,
+            "wrong_destination": null,
+            "incorrect_restore": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "9009788e97dcbeafe8847c4d0804101d",
+      "surface": "headless",
+      "visits": [
+        {
+          "tool": "LLMR",
+          "role": "first_time",
+          "task_order": [
+            "connect",
+            "explain_destination",
+            "private_endpoint",
+            "outage_recovery",
+            "undo"
+          ],
+          "observation": {
+            "status": null,
+            "setup_verified": null,
+            "connect_seconds": null,
+            "explain_destination_seconds": null,
+            "private_endpoint_seconds": null,
+            "outage_recovery_seconds": null,
+            "undo_seconds": null,
+            "assistance_task": null,
+            "wrong_destination": null,
+            "incorrect_restore": null
+          }
+        },
+        {
+          "tool": "Other",
+          "role": "repeat",
+          "task_order": [
+            "connect",
+            "explain_destination",
+            "private_endpoint",
+            "outage_recovery",
+            "undo"
+          ],
+          "observation": {
+            "status": null,
+            "setup_verified": null,
+            "connect_seconds": null,
+            "explain_destination_seconds": null,
+            "private_endpoint_seconds": null,
+            "outage_recovery_seconds": null,
+            "undo_seconds": null,
+            "assistance_task": null,
+            "wrong_destination": null,
+            "incorrect_restore": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "6805a1bc4fb8dd071c3d6690c0bf981e",
+      "surface": "windows",
+      "visits": [
+        {
+          "tool": "Other",
+          "role": "first_time",
+          "task_order": [
+            "connect",
+            "explain_destination",
+            "private_endpoint",
+            "outage_recovery",
+            "undo"
+          ],
+          "observation": {
+            "status": null,
+            "setup_verified": null,
+            "connect_seconds": null,
+            "explain_destination_seconds": null,
+            "private_endpoint_seconds": null,
+            "outage_recovery_seconds": null,
+            "undo_seconds": null,
+            "assistance_task": null,
+            "wrong_destination": null,
+            "incorrect_restore": null
+          }
+        },
+        {
+          "tool": "LLMR",
+          "role": "repeat",
+          "task_order": [
+            "connect",
+            "explain_destination",
+            "private_endpoint",
+            "outage_recovery",
+            "undo"
+          ],
+          "observation": {
+            "status": null,
+            "setup_verified": null,
+            "connect_seconds": null,
+            "explain_destination_seconds": null,
+            "private_endpoint_seconds": null,
+            "outage_recovery_seconds": null,
+            "undo_seconds": null,
+            "assistance_task": null,
+            "wrong_destination": null,
+            "incorrect_restore": null
+          }
+        }
+      ]
+    }
+  ]
+}

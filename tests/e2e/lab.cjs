@@ -1,0 +1,142 @@
+// Exercise the actual embedded dashboard with isolated loopback providers.
+const assert = require("node:assert/strict");
+const fs = require("node:fs");
+const path = require("node:path");
+const {chromium} = require("playwright-core");
+
+async function exercise(browser) {
+  const ctl = JSON.parse(fs.readFileSync(process.env.LLMR_CONTROL));
+  const origin = "http://127.0.0.1:" + ctl.port;
+  const context = await browser.newContext({viewport:{width:1440,height:960},reducedMotion:"reduce"});
+  const page = await context.newPage();
+  const errors = [];
+  page.setDefaultTimeout(10000);
+  page.on("pageerror",e=>errors.push(e.message));
+  await context.route("**/*",route=>{
+    if (new URL(route.request().url()).origin===origin) return route.continue();
+    errors.push("unexpected browser egress");
+    return route.abort();
+  });
+  const el = selector=>page.locator(selector);
+  const shot = async name=>{
+    if (!process.env.LLMR_SCREENSHOTS) return;
+    await el("#toast").waitFor({state:"hidden"});
+    if (name==="lab-mobile") await el(".lab-evidence").evaluate(panel=>{
+      const offset = document.querySelector(".sidebar").getBoundingClientRect().height;
+      window.scrollBy(0, panel.getBoundingClientRect().top-offset-8);
+    });
+    else await page.evaluate(()=>window.scrollTo(0,0));
+    await page.screenshot({path:path.join(process.env.LLMR_SCREENSHOTS,name+".png"),fullPage:false,animations:"disabled"});
+  };
+
+  let requests = 0;
+  page.on("request", req => {if (req.url()===origin+"/admin/lab/replay") requests++;});
+  const ready = async () => {
+    await el("#lab-results").waitFor();
+    assert.equal(await el("#lab-policies tbody tr").count(), 6);
+    assert(await el("#lab-export").isEnabled());
+  };
+  const checkFit = async () => assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+  await page.goto(origin+"/#token="+ctl.token);
+  await el("#overview-title").waitFor();
+  assert.equal(requests,0);
+  await el('[data-page="lab"]').click();
+  await ready();
+  assert.equal(await el("#lab-source").inputValue(),"sample");
+  assert.match(await el("#lab-kind").innerText(),/Simulated/i);
+  await el("#lab-chart svg").waitFor();
+  await checkFit();
+  await shot("lab");
+  await page.setViewportSize({width:390,height:844});
+  await checkFit();
+  await shot("lab-mobile");
+  await page.setViewportSize({width:768,height:1024});
+  await checkFit();
+  await el("#lab-policies tbody button").last().focus();
+  await page.keyboard.press("Enter");
+  assert.equal(await el("#lab-policy").inputValue(),"escalation");
+  await page.setViewportSize({width:375,height:812});
+  await el("#lab-policy").selectOption("escalation");
+  assert.match(await el("#lab-selected").innerText(),/False accepts/i);
+  await el("#lab-filter").selectOption("changed");
+  await el("#lab-next").click();
+  assert.match(await el("#lab-page-info").innerText(),/21/);
+  await el("#lab-prev").click();
+  await checkFit();
+  await el("#lab-family").selectOption("invoice");
+  assert(await el("#lab-results").isHidden());
+  assert(await el("#lab-export").isDisabled());
+  await el("#lab-assumptions > summary").click();
+  await el("#lab-first").fill("20000");
+  await el("#lab-run").click();
+  assert(await el("#lab-total").evaluate(el=>!el.validity.valid));
+  await el("#lab-first").fill("2000");
+  await el("#lab-router-ms").fill("3.5");
+  await el("#lab-volume").fill("1000");
+  const challengers=el("#lab-models input:enabled");
+  await challengers.last().uncheck();
+  await challengers.first().uncheck();
+  assert(await el("#lab-run").isDisabled());
+  await challengers.first().check();
+  await checkFit();
+  assert.equal(requests,1);
+  await el("#lab-run").click();
+  await ready();
+  assert.equal(requests,2);
+  const download=async()=>{
+    const [d]=await Promise.all([page.waitForEvent("download"),el("#lab-export").click()]);
+    const out=fs.readFileSync(await d.path(),"utf8");
+    assert(!out.includes(ctl.token) && !/UI fixture|test-1"|SH-1|"(?:messages|answer|group_index|shape|origin|revision|secret)"/.test(out));
+    return JSON.parse(out);
+  };
+  const data=await download();
+  assert.equal(data.tasks,180);
+  assert.equal(data.scenario.router_ms,3.5);
+  assert.equal(data.scenario.volume,1000);
+  assert.equal(data.by_family.invoice.predictions,360);
+  assert.equal(data.scenario.omit.length,1);
+  assert(data.policies.every(p=>p.rows.length===180 && !p.chosen[data.scenario.omit[0]]));
+  await el("#lab-reset").click();
+  await ready();
+  assert.equal(await el("#lab-family").inputValue(),"");
+  assert.equal(await el("#lab-volume").inputValue(),"0");
+  await page.setViewportSize({width:1440,height:960});
+  await el('[data-page="compare"]').click();
+  await el("#compare-real").click();
+  await el("#compare-suite").selectOption("study");
+  await el("#compare-challengers input:enabled").first().check();
+  await el("#compare-cap").fill("1");
+  await el("#compare-file").setInputFiles(process.env.LLMR_BROWSER_CASES);
+  assert(await el("#compare-independent").isHidden());
+  assert(await el("#compare-study-note").isVisible());
+  await el("#compare-preview").click();
+  await el("#compare-start").waitFor();
+  assert.match(await el("#compare-review").innerText(),/distinct groups/i);
+  await el("#compare-start").click();
+  await el("#compare-open-lab").click();
+  await ready();
+  assert.match(await el("#lab-report-meta").innerText(),/12 tasks.*11 groups/);
+  const saved=await download();
+  assert.equal(saved.source.suite,"study");
+  assert.equal(saved.source.illustrative,false);
+  await page.reload();
+  await ready();
+  assert.equal(await el("#lab-source").inputValue(),saved.source.id);
+  await el("#lab-source").selectOption("sample");
+  await ready();
+  assert.match(await el("#lab-report-meta").innerText(),/300 tasks/);
+  // A failed replay must not leave stale results on screen or disable recovery.
+  await page.route("**/admin/lab/replay",route=>route.fulfill({status:429,contentType:"application/json",body:JSON.stringify({error:{message:"Lab busy"}})}),{times:1});
+  await el("#lab-reset").click();
+  await el("#lab-retry").waitFor();
+  assert(await el("#lab-results").isHidden());
+  assert(await el("#lab-export").isDisabled());
+  await el("#lab-retry").click();
+  await ready();
+  assert.deepEqual(errors,[]);
+  console.log("Passed sample, deadlines, overhead, pool, mobile, paging, sanitized exports, private study and saved replay.");
+}
+(async()=>{
+  const browser = await chromium.launch({executablePath:process.env.LLMR_CHROME,headless:true,args:["--disable-background-networking"]});
+  try {await exercise(browser);} finally {await browser.close();}
+})().catch(e=>{console.error(e.message.replace(/#token=\S+|(?:llmr_|admin_)[A-Za-z0-9_-]{20,}/g,"[redacted]"));process.exitCode=1;});

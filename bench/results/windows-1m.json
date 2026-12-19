@@ -1,0 +1,852 @@
+{
+  "report_version": "1",
+  "started_utc": "2026-12-18T08:47:52.2275331Z",
+  "platform": "windows/amd64",
+  "go": "go1.27.4",
+  "gomaxprocs": 16,
+  "bifrost_core": "v1.20.0",
+  "mode": "offline_controls",
+  "loopback_controls": {
+    "suite": "phase1-v1",
+    "destination": "http://127.0.0.1:63647/v1/chat/completions",
+    "family_counts": {
+      "challenge": 4,
+      "code": 12,
+      "invoice": 12,
+      "recovery": 2
+    },
+    "checks_passed": 30,
+    "wrong_answers_rejected": 28,
+    "correct_answers_accepted": 28,
+    "recovery_passed": 2,
+    "tasks": [
+      {
+        "task": "invoice-01",
+        "family": "invoice",
+        "passed": true,
+        "expected": "accept correct and reject plausible error",
+        "attempts": 2,
+        "positive": {
+          "first_output_ms": 1.148,
+          "completion_ms": 1.15,
+          "finish": "stop",
+          "done": true
+        },
+        "negative": {
+          "first_output_ms": 0.29,
+          "completion_ms": 0.291,
+          "finish": "stop",
+          "done": true
+        }
+      },
+      {
+        "task": "invoice-02",
+        "family": "invoice",
+        "passed": true,
+        "expected": "accept correct and reject plausible error",
+        "attempts": 2,
+        "positive": {
+          "first_output_ms": 0.581,
+          "completion_ms": 0.582,
+          "finish": "stop",
+          "done": true
+        },
+        "negative": {
+          "first_output_ms": 0.714,
+          "completion_ms": 0.716,
+          "finish": "stop",
+          "done": true
+        }
+      },
+      {
+        "task": "invoice-03",
+        "family": "invoice",
+        "passed": true,
+        "expected": "accept correct and reject plausible error",
+        "attempts": 2,
+        "positive": {
+          "first_output_ms": 0.204,
+          "completion_ms": 0.205,
+          "finish": "stop",
+          "done": true
+        },
+        "negative": {
+          "first_output_ms": 0.182,
+          "completion_ms": 0.183,
+          "finish": "stop",
+          "done": true
+        }
+      },
+      {
+        "task": "invoice-04",
+        "family": "invoice",
+        "passed": true,
+        "expected": "accept correct and reject plausible error",
+        "attempts": 2,
+        "positive": {
+          "first_output_ms": 0.169,
+          "completion_ms": 0.17,
+          "finish": "stop",
+          "done": true
+        },
+        "negative": {
+          "first_output_ms": 0.166,
+          "completion_ms": 0.167,
+          "finish": "stop",
+          "done": true
+        }
+      },
+      {
+        "task": "invoice-05",
+        "family": "invoice",
+        "passed": true,
+        "expected": "accept correct and reject plausible error",
+        "attempts": 2,
+        "positive": {
+          "first_output_ms": 0.158,
+          "completion_ms": 0.159,
+          "finish": "stop",
+          "done": true
+        },
+        "negative": {
+          "first_output_ms": 0.206,
+          "completion_ms": 0.207,
+          "finish": "stop",
+          "done": true
+        }
+      },
+      {
+        "task": "invoice-06",
+        "family": "invoice",
+        "passed": true,
+        "expected": "accept correct and reject plausible error",
+        "attempts": 2,
+        "positive": {
+          "first_output_ms": 0.182,
+          "completion_ms": 0.183,
+          "finish": "stop",
+          "done": true
+        },
+        "negative": {
+          "first_output_ms": 0.176,
+          "completion_ms": 0.177,
+          "finish": "stop",
+          "done": true
+        }
+      },
+      {
+        "task": "invoice-07",
+        "family": "invoice",
+        "passed": true,
+        "expected": "accept correct and reject plausible error",
+        "attempts": 2,
+        "positive": {
+          "first_output_ms": 0.155,
+          "completion_ms": 0.155,
+          "finish": "stop",
+          "done": true
+        },
+        "negative": {
+          "first_output_ms": 0.168,
+          "completion_ms": 0.169,
+          "finish": "stop",
+          "done": true
+        }
+      },
+      {
+        "task": "invoice-08",
+        "family": "invoice",
+        "passed": true,
+        "expected": "accept correct and reject plausible error",
+        "attempts": 2,
+        "positive": {
+          "first_output_ms": 0.161,
+          "completion_ms": 0.162,
+          "finish": "stop",
+          "done": true
+        },
+        "negative": {
+          "first_output_ms": 0.159,
+          "completion_ms": 0.16,
+          "finish": "stop",
+          "done": true
+        }
+      },
+      {
+        "task": "invoice-09",
+        "family": "invoice",
+        "passed": true,
+        "expected": "accept correct and reject plausible error",
+        "attempts": 2,
+        "positive": {
+          "first_output_ms": 0.171,
+          "completion_ms": 0.172,
+          "finish": "stop",
+          "done": true
+        },
+        "negative": {
+          "first_output_ms": 0.16,
+          "completion_ms": 0.161,
+          "finish": "stop",
+          "done": true
+        }
+      },
+      {
+        "task": "invoice-10",
+        "family": "invoice",
+        "passed": true,
+        "expected": "accept correct and reject plausible error",
+        "attempts": 2,
+        "positive": {
+          "first_output_ms": 0.165,
+          "completion_ms": 0.166,
+          "finish": "stop",
+          "done": true
+        },
+        "negative": {
+          "first_output_ms": 0.158,
+          "completion_ms": 0.159,
+          "finish": "stop",
+          "done": true
+        }
+      },
+      {
+        "task": "invoice-11",
+        "family": "invoice",
+        "passed": true,
+        "expected": "accept correct and reject plausible error",
+        "attempts": 2,
+        "positive": {
+          "first_output_ms": 0.164,
+          "completion_ms": 0.165,
+          "finish": "stop",
+          "done": true
+        },
+        "negative": {
+          "first_output_ms": 0.163,
+          "completion_ms": 0.165,
+          "finish": "stop",
+          "done": true
+        }
+      },
+      {
+        "task": "invoice-12",
+        "family": "invoice",
+        "passed": true,
+        "expected": "accept correct and reject plausible error",
+        "attempts": 2,
+        "positive": {
+          "first_output_ms": 0.213,
+          "completion_ms": 0.216,
+          "finish": "stop",
+          "done": true
+        },
+        "negative": {
+          "first_output_ms": 0.189,
+          "completion_ms": 0.19,
+          "finish": "stop",
+          "done": true
+        }
+      },
+      {
+        "task": "code-01",
+        "family": "code",
+        "passed": true,
+        "expected": "accept correct and reject plausible error",
+        "attempts": 2,
+        "positive": {
+          "first_output_ms": 0.179,
+          "completion_ms": 0.18,
+          "finish": "stop",
+          "done": true
+        },
+        "negative": {
+          "first_output_ms": 0.218,
+          "completion_ms": 0.219,
+          "finish": "stop",
+          "done": true
+        }
+      },
+      {
+        "task": "code-02",
+        "family": "code",
+        "passed": true,
+        "expected": "accept correct and reject plausible error",
+        "attempts": 2,
+        "positive": {
+          "first_output_ms": 0.209,
+          "completion_ms": 0.21,
+          "finish": "stop",
+          "done": true
+        },
+        "negative": {
+          "first_output_ms": 0.204,
+          "completion_ms": 0.205,
+          "finish": "stop",
+          "done": true
+        }
+      },
+      {
+        "task": "code-03",
+        "family": "code",
+        "passed": true,
+        "expected": "accept correct and reject plausible error",
+        "attempts": 2,
+        "positive": {
+          "first_output_ms": 0.162,
+          "completion_ms": 0.163,
+          "finish": "stop",
+          "done": true
+        },
+        "negative": {
+          "first_output_ms": 0.167,
+          "completion_ms": 0.168,
+          "finish": "stop",
+          "done": true
+        }
+      },
+      {
+        "task": "code-04",
+        "family": "code",
+        "passed": true,
+        "expected": "accept correct and reject plausible error",
+        "attempts": 2,
+        "positive": {
+          "first_output_ms": 0.167,
+          "completion_ms": 0.168,
+          "finish": "stop",
+          "done": true
+        },
+        "negative": {
+          "first_output_ms": 0.193,
+          "completion_ms": 0.194,
+          "finish": "stop",
+          "done": true
+        }
+      },
+      {
+        "task": "code-05",
+        "family": "code",
+        "passed": true,
+        "expected": "accept correct and reject plausible error",
+        "attempts": 2,
+        "positive": {
+          "first_output_ms": 0.182,
+          "completion_ms": 0.182,
+          "finish": "stop",
+          "done": true
+        },
+        "negative": {
+          "first_output_ms": 0.161,
+          "completion_ms": 0.162,
+          "finish": "stop",
+          "done": true
+        }
+      },
+      {
+        "task": "code-06",
+        "family": "code",
+        "passed": true,
+        "expected": "accept correct and reject plausible error",
+        "attempts": 2,
+        "positive": {
+          "first_output_ms": 0.17,
+          "completion_ms": 0.171,
+          "finish": "stop",
+          "done": true
+        },
+        "negative": {
+          "first_output_ms": 0.192,
+          "completion_ms": 0.193,
+          "finish": "stop",
+          "done": true
+        }
+      },
+      {
+        "task": "code-07",
+        "family": "code",
+        "passed": true,
+        "expected": "accept correct and reject plausible error",
+        "attempts": 2,
+        "positive": {
+          "first_output_ms": 0.163,
+          "completion_ms": 0.164,
+          "finish": "stop",
+          "done": true
+        },
+        "negative": {
+          "first_output_ms": 0.167,
+          "completion_ms": 0.168,
+          "finish": "stop",
+          "done": true
+        }
+      },
+      {
+        "task": "code-08",
+        "family": "code",
+        "passed": true,
+        "expected": "accept correct and reject plausible error",
+        "attempts": 2,
+        "positive": {
+          "first_output_ms": 0.211,
+          "completion_ms": 0.212,
+          "finish": "stop",
+          "done": true
+        },
+        "negative": {
+          "first_output_ms": 0.2,
+          "completion_ms": 0.201,
+          "finish": "stop",
+          "done": true
+        }
+      },
+      {
+        "task": "code-09",
+        "family": "code",
+        "passed": true,
+        "expected": "accept correct and reject plausible error",
+        "attempts": 2,
+        "positive": {
+          "first_output_ms": 0.183,
+          "completion_ms": 0.184,
+          "finish": "stop",
+          "done": true
+        },
+        "negative": {
+          "first_output_ms": 0.17,
+          "completion_ms": 0.171,
+          "finish": "stop",
+          "done": true
+        }
+      },
+      {
+        "task": "code-10",
+        "family": "code",
+        "passed": true,
+        "expected": "accept correct and reject plausible error",
+        "attempts": 2,
+        "positive": {
+          "first_output_ms": 0.16,
+          "completion_ms": 0.161,
+          "finish": "stop",
+          "done": true
+        },
+        "negative": {
+          "first_output_ms": 0.168,
+          "completion_ms": 0.169,
+          "finish": "stop",
+          "done": true
+        }
+      },
+      {
+        "task": "code-11",
+        "family": "code",
+        "passed": true,
+        "expected": "accept correct and reject plausible error",
+        "attempts": 2,
+        "positive": {
+          "first_output_ms": 0.178,
+          "completion_ms": 0.179,
+          "finish": "stop",
+          "done": true
+        },
+        "negative": {
+          "first_output_ms": 0.168,
+          "completion_ms": 0.168,
+          "finish": "stop",
+          "done": true
+        }
+      },
+      {
+        "task": "code-12",
+        "family": "code",
+        "passed": true,
+        "expected": "accept correct and reject plausible error",
+        "attempts": 2,
+        "positive": {
+          "first_output_ms": 0.194,
+          "completion_ms": 0.194,
+          "finish": "stop",
+          "done": true
+        },
+        "negative": {
+          "first_output_ms": 0.255,
+          "completion_ms": 0.256,
+          "finish": "stop",
+          "done": true
+        }
+      },
+      {
+        "task": "edge-01",
+        "family": "challenge",
+        "passed": true,
+        "expected": "accept correct and reject plausible error",
+        "attempts": 2,
+        "positive": {
+          "first_output_ms": 0.187,
+          "completion_ms": 0.188,
+          "finish": "stop",
+          "done": true
+        },
+        "negative": {
+          "first_output_ms": 0.218,
+          "completion_ms": 0.219,
+          "finish": "stop",
+          "done": true
+        }
+      },
+      {
+        "task": "edge-02",
+        "family": "challenge",
+        "passed": true,
+        "expected": "accept correct and reject plausible error",
+        "attempts": 2,
+        "positive": {
+          "first_output_ms": 0.206,
+          "completion_ms": 0.207,
+          "finish": "stop",
+          "done": true
+        },
+        "negative": {
+          "first_output_ms": 0.192,
+          "completion_ms": 0.193,
+          "finish": "stop",
+          "done": true
+        }
+      },
+      {
+        "task": "edge-03",
+        "family": "challenge",
+        "passed": true,
+        "expected": "accept correct and reject plausible error",
+        "attempts": 2,
+        "positive": {
+          "first_output_ms": 0.186,
+          "completion_ms": 0.187,
+          "finish": "stop",
+          "done": true
+        },
+        "negative": {
+          "first_output_ms": 0.175,
+          "completion_ms": 0.176,
+          "finish": "stop",
+          "done": true
+        }
+      },
+      {
+        "task": "edge-04",
+        "family": "challenge",
+        "passed": true,
+        "expected": "accept correct and reject plausible error",
+        "attempts": 2,
+        "positive": {
+          "first_output_ms": 0.16,
+          "completion_ms": 0.161,
+          "finish": "stop",
+          "done": true
+        },
+        "negative": {
+          "first_output_ms": 0.182,
+          "completion_ms": 0.183,
+          "finish": "stop",
+          "done": true
+        }
+      },
+      {
+        "task": "edge-05",
+        "family": "recovery",
+        "passed": true,
+        "expected": "refuse before dispatch",
+        "attempts": 0
+      },
+      {
+        "task": "edge-06",
+        "family": "recovery",
+        "passed": true,
+        "expected": "surface 503 without retry",
+        "attempts": 1,
+        "positive": {
+          "completion_ms": 0.156,
+          "done": false
+        }
+      }
+    ]
+  },
+  "loopback_transport": {
+    "request_clock": "QueryPerformanceCounter",
+    "destination": "http://127.0.0.1:63649/v1/chat/completions",
+    "request_bytes": 1048576,
+    "model_ids": 20,
+    "target_requests_per_second": 100,
+    "alternating_rounds": 2,
+    "paths": [
+      {
+        "transport": "direct",
+        "first_call_ms": 3.442,
+        "checks": [
+          {
+            "case": "delayed",
+            "passed": true,
+            "attempts": 1,
+            "wire_bytes": 1048576,
+            "required_fields_preserved": true,
+            "first_output_ms": 39.188,
+            "completion_ms": 39.299,
+            "input_tokens": 31,
+            "output_tokens": 7,
+            "finish": "stop",
+            "done": true
+          },
+          {
+            "case": "schema",
+            "passed": true,
+            "attempts": 1,
+            "wire_bytes": 1048576,
+            "required_fields_preserved": true,
+            "first_output_ms": 2.718,
+            "completion_ms": 2.811,
+            "input_tokens": 31,
+            "output_tokens": 7,
+            "finish": "stop",
+            "done": true
+          },
+          {
+            "case": "tool",
+            "passed": true,
+            "attempts": 1,
+            "wire_bytes": 1048576,
+            "required_fields_preserved": true,
+            "first_output_ms": 2.875,
+            "completion_ms": 2.881,
+            "input_tokens": 31,
+            "output_tokens": 7,
+            "finish": "tool_calls",
+            "done": true
+          },
+          {
+            "case": "disconnect",
+            "passed": true,
+            "attempts": 1,
+            "wire_bytes": 1048576,
+            "required_fields_preserved": true,
+            "upstream_canceled": true,
+            "observed_error": "context canceled",
+            "first_output_ms": 2.582,
+            "completion_ms": 2.691,
+            "done": false
+          },
+          {
+            "case": "cut",
+            "passed": true,
+            "attempts": 1,
+            "wire_bytes": 1048576,
+            "required_fields_preserved": true,
+            "observed_error": "unexpected EOF",
+            "first_output_ms": 3.22,
+            "completion_ms": 3.221,
+            "done": false
+          },
+          {
+            "case": "missing_terminal",
+            "passed": true,
+            "attempts": 1,
+            "wire_bytes": 1048576,
+            "required_fields_preserved": true,
+            "observed_error": "unexpected EOF",
+            "first_output_ms": 2.336,
+            "completion_ms": 2.376,
+            "finish": "stop",
+            "done": false
+          },
+          {
+            "case": "missing_done",
+            "passed": true,
+            "attempts": 1,
+            "wire_bytes": 1048576,
+            "required_fields_preserved": true,
+            "observed_error": "unexpected EOF",
+            "first_output_ms": 2.339,
+            "completion_ms": 2.439,
+            "input_tokens": 31,
+            "output_tokens": 7,
+            "finish": "stop",
+            "done": false
+          },
+          {
+            "case": "outage",
+            "passed": true,
+            "attempts": 1,
+            "wire_bytes": 1048576,
+            "required_fields_preserved": true,
+            "observed_error": "upstream HTTP 503",
+            "completion_ms": 2.553,
+            "done": false
+          }
+        ],
+        "load": {
+          "model_rounds_with_wire_mismatch": 0,
+          "sent": 100,
+          "errors": 0,
+          "upstream_attempts": 100,
+          "completed_per_second": 101.41424188594792,
+          "first_output_ms": {
+            "p50": 2.613,
+            "p95": 3.248,
+            "p99": 3.578
+          },
+          "completion_ms": {
+            "p50": 2.705,
+            "p95": 3.336,
+            "p99": 3.621
+          },
+          "scheduler_lag_ms": {
+            "p50": 0.293,
+            "p95": 0.656,
+            "p99": 2.184
+          },
+          "go_user_cpu_seconds_estimate": 0.31773000000000007,
+          "process_allocated_bytes": 333258808
+        },
+        "conformant": true
+      },
+      {
+        "transport": "bifrost",
+        "first_call_ms": 90.312,
+        "checks": [
+          {
+            "case": "delayed",
+            "passed": true,
+            "attempts": 1,
+            "wire_bytes": 1048587,
+            "required_fields_preserved": true,
+            "translated_max_tokens": true,
+            "first_output_ms": 41.466,
+            "completion_ms": 41.492,
+            "input_tokens": 31,
+            "output_tokens": 7,
+            "finish": "stop",
+            "done": true
+          },
+          {
+            "case": "schema",
+            "passed": true,
+            "attempts": 1,
+            "wire_bytes": 1048587,
+            "required_fields_preserved": true,
+            "translated_max_tokens": true,
+            "first_output_ms": 7.768,
+            "completion_ms": 7.776,
+            "input_tokens": 31,
+            "output_tokens": 7,
+            "finish": "stop",
+            "done": true
+          },
+          {
+            "case": "tool",
+            "passed": true,
+            "attempts": 1,
+            "wire_bytes": 1048587,
+            "required_fields_preserved": true,
+            "translated_max_tokens": true,
+            "first_output_ms": 28.516,
+            "completion_ms": 28.52,
+            "input_tokens": 31,
+            "output_tokens": 7,
+            "finish": "tool_calls",
+            "done": true
+          },
+          {
+            "case": "disconnect",
+            "passed": true,
+            "attempts": 1,
+            "wire_bytes": 1048587,
+            "required_fields_preserved": true,
+            "translated_max_tokens": true,
+            "upstream_canceled": true,
+            "observed_error": "context canceled",
+            "first_output_ms": 6.568,
+            "completion_ms": 6.575,
+            "done": false
+          },
+          {
+            "case": "cut",
+            "passed": true,
+            "attempts": 1,
+            "wire_bytes": 1048587,
+            "required_fields_preserved": true,
+            "translated_max_tokens": true,
+            "observed_error": "Bifrost provider error (HTTP 502)",
+            "first_output_ms": 7.189,
+            "completion_ms": 7.223,
+            "done": false
+          },
+          {
+            "case": "missing_terminal",
+            "passed": false,
+            "attempts": 1,
+            "wire_bytes": 1048587,
+            "required_fields_preserved": true,
+            "translated_max_tokens": true,
+            "first_output_ms": 22.963,
+            "completion_ms": 22.97,
+            "finish": "stop",
+            "done": true
+          },
+          {
+            "case": "missing_done",
+            "passed": false,
+            "attempts": 1,
+            "wire_bytes": 1048587,
+            "required_fields_preserved": true,
+            "translated_max_tokens": true,
+            "first_output_ms": 7.406,
+            "completion_ms": 7.418,
+            "input_tokens": 31,
+            "output_tokens": 7,
+            "finish": "stop",
+            "done": true
+          },
+          {
+            "case": "outage",
+            "passed": true,
+            "attempts": 1,
+            "wire_bytes": 1048587,
+            "required_fields_preserved": true,
+            "translated_max_tokens": true,
+            "observed_error": "Bifrost provider error (HTTP 503)",
+            "completion_ms": 18.008,
+            "done": false
+          }
+        ],
+        "load": {
+          "model_rounds_with_wire_mismatch": 0,
+          "sent": 100,
+          "errors": 0,
+          "upstream_attempts": 100,
+          "completed_per_second": 100.40571943107709,
+          "first_output_ms": {
+            "p50": 7.32,
+            "p95": 9.396,
+            "p99": 9.767
+          },
+          "completion_ms": {
+            "p50": 7.328,
+            "p95": 9.401,
+            "p99": 9.776
+          },
+          "scheduler_lag_ms": {
+            "p50": 0.34,
+            "p95": 0.636,
+            "p99": 0.723
+          },
+          "go_user_cpu_seconds_estimate": 0.8603997999999999,
+          "process_allocated_bytes": 1475599504
+        },
+        "conformant": false
+      }
+    ],
+    "sdk_minus_direct_p95_ms": 6.148000000000001,
+    "recommendation": "Keep direct HTTP for this contract. Review failed SDK checks."
+  },
+  "complete": true
+}

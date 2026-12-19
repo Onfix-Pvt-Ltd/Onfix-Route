@@ -1,0 +1,182 @@
+const {chromium}=require("playwright-core");
+const assert=require("node:assert/strict");
+const path=require("node:path"),fs=require("node:fs");
+const ctl=JSON.parse(fs.readFileSync(process.env.LLMR_CONTROL));
+const base="http://127.0.0.1:"+ctl.port;
+const flag=path.join(process.env.LLMR_TEST_TOOLS,"api-key");
+const shots=process.env.LLMR_SCREENSHOTS;
+async function run(browser){
+  const context=await browser.newContext({viewport:{width:1440,height:900},reducedMotion:"reduce"});
+  const page=await context.newPage();
+  page.setDefaultTimeout(13000);
+  const el=s=>page.locator(s), click=s=>el(s).click(), fill=(s,t)=>el(s).fill(t);
+  const waitText=(s,txt)=>el(s).filter({hasText:txt}).first().waitFor();
+  const hidden=s=>el(s).waitFor({state:"hidden"});
+  const waitReady=()=>el("#group-refresh:enabled").waitFor();
+  const desktop={width:1440,height:900},mobile={width:390,height:844};
+  const errors=[], sends=[];
+  page.on("pageerror",e=>errors.push(e.message));
+  await context.addInitScript(()=>Object.defineProperty(navigator,"clipboard",{value:{writeText:async text=>window.fakeCopy=text}}));
+  await context.route("**/*",async route=>{
+    const req=route.request(),u=new URL(req.url()),p=u.pathname;
+    if(u.origin!==base||/^\/v1|^\/llmr|^\/admin\/(studio|chat|responses|workspace\/send|projects\/(launch|login))/.test(p)){
+      errors.push("unexpected request");return route.abort();
+    }
+    if(p==="/admin/groups/send")sends.push(req.postDataJSON());
+    return route.continue();
+  });
+  const shot=async name=>{
+    await hidden("#toast");
+    const layout=await page.evaluate(()=>({width:document.documentElement.scrollWidth,viewport:innerWidth,
+      height:document.documentElement.scrollHeight,screen:innerHeight}));
+    assert(layout.width<=layout.viewport+2,name+" horizontal overflow "+JSON.stringify(layout));
+    if(shots)await page.screenshot({path:path.join(shots,name+".png"),animations:"disabled"});
+  };
+  async function group(name,mode,lead="codex"){
+    await click("#group-new");
+    await fill("#group-name",name);
+    await el("#group-mode").selectOption(mode);
+    await el("#group-lead").selectOption(lead);
+    await fill("#group-codex-role","Software architect");
+    await fill("#group-claude-role","Critical reviewer");
+    if(name==="SmartServe")await shot("groups-setup");
+    await click("#group-save");
+    await hidden("#group-settings");
+    await waitText("#group-title",name);
+  }
+  async function send(text){
+    if(text!==undefined)await fill("#group-prompt",text);
+    await el("#group-send:enabled").waitFor();
+    await click("#group-send");
+  }
+  const articles=()=>el("#group-log [data-author]");
+  const order=()=>articles().evaluateAll(nodes=>nodes.map(n=>n.dataset.author+"/"+n.dataset.phase));
+  const complete=async count=>{
+    await articles().nth(count-1).waitFor();
+    await hidden("#group-running");
+    assert.equal(await articles().count(),count);
+  };
+  try{
+    await page.goto(base+"/#token="+ctl.token+"&page=groups");
+    await el("#group-new").waitFor();
+    await waitText("#group-tools","Claude Pro");
+    await waitText("#group-tools","ChatGPT");
+    await click("#group-policy");
+    await click("#action-confirm");
+    await hidden("#group-policy");
+    await waitReady();
+    await shot("groups-empty");
+    await group("SmartServe","discuss");
+    await click("#group-new");
+    await fill("#group-name","smartserve");
+    await click("#group-save");
+    await waitText("#group-form-error","already in use");
+    await page.keyboard.press("Escape");
+    await click('[data-sample="review"]');
+    assert((await el("#group-prompt").inputValue()).length>30);
+    assert.equal(sends.length,0);
+    const task="How can SmartServe prevent double bookings without slowing down checkout?";
+    await send(task);
+    await complete(4);
+    assert.deepEqual(await order(),["user/","codex/open","claude/critique","codex/conclude"]);
+    await waitText("#group-log","expiring hold");
+    assert.equal(await el("#group-log [data-copy-reply]").count(),3);
+    await el("#group-log [data-copy-reply]").last().click();
+    assert((await page.evaluate(()=>window.fakeCopy)).includes("expiring hold"));
+    const copied=await page.evaluate(()=>window.fakeCopy);
+    await el("#group-log .group-to-agents").last().click();
+    await el("#agents-source").waitFor();
+    assert.equal(await el("#agents-task").inputValue(),copied);
+    assert.equal(await el("#agents-connected").isChecked(),false);
+    assert.equal(sends.length,1);
+    await click('a[data-page="groups"]');
+    await waitText("#group-title","SmartServe");
+    await fill("#group-prompt","Keep this draft here");
+    await group("Design review","independent","claude");
+    assert.equal(await el("#group-prompt").inputValue(),"");
+    assert.equal(await articles().count(),0);
+    await send("What should we consider when designing a table reservation?");
+    await complete(4);
+    assert.deepEqual(await order(),["user/","claude/independent","codex/independent","claude/conclude"]);
+    await el("#group-rooms [data-room]").filter({hasText:"SmartServe"}).click();
+    assert.equal(await el("#group-prompt").inputValue(),"Keep this draft here");
+    await fill("#group-prompt","");
+    await el("#group-log").evaluate(e=>e.scrollTop=e.scrollHeight);
+    await page.setViewportSize({width:1440,height:1040});
+    await shot("groups-desktop");
+    await page.setViewportSize(mobile);
+    await el("#group-log").evaluate(e=>e.scrollTop=e.scrollHeight);
+    await shot("groups-mobile");
+    await fill("#group-prompt","How would you test that?");
+    await click('[data-mention="claude"]');
+    await waitText("#group-mode-label","1 turn");
+    await el("#group-prompt").press("Enter");
+    await complete(6);
+    await waitText("#group-log","Run a concurrent checkout test");
+    assert.equal((await order()).at(-1),"claude/direct");
+    await shot("groups-directed");
+    await el("#group-picker").selectOption({label:"Design review"});
+    assert.equal(await articles().count(),4);
+    await page.setViewportSize(desktop);
+    await click("#group-edit");
+    await el("#group-mode").selectOption("debate");
+    await fill("#group-name","Architecture");
+    await click("#group-save");await hidden("#group-settings");
+    await waitText("#group-title","Architecture");
+    await waitText("#group-mode-label","5 turns");
+    await send("Debate how best to handle expired reservations.");
+    await complete(10);
+    assert.deepEqual((await order()).slice(-5),["claude/open","codex/critique","claude/rebut","codex/check","claude/conclude"]);
+    await send("Hold this turn");await waitText("#group-progress","Turn 1");
+    await shot("groups-active");
+    await click("#group-stop");await hidden("#group-running");await waitText("#group-notice",/stopped/i);
+    assert.equal(await articles().count(),11);
+    await send("Trigger plan limit");await waitText("#group-notice",/usage limit/i);
+    await hidden("#group-running");
+    assert.equal(await articles().count(),12);
+    await send("Change billing during discussion");await waitText("#group-notice",/API key/i);
+    await hidden("#group-running");
+    assert.equal(await articles().count(),14);
+    assert(fs.existsSync(flag));
+    await click("#group-refresh");await waitText("#group-reason",/API key/i);
+    await fill("#group-prompt","No fallback");
+    assert(await el("#group-send").isDisabled());
+    await shot("groups-blocked");
+    fs.unlinkSync(flag);
+    await click("#group-refresh");await waitText("#group-tools","Claude Pro");
+    await fill("#group-prompt","");
+    await click("#group-delete");await click("#group-delete-confirm");
+    await hidden("#group-delete-dialog");await waitText("#group-title","SmartServe");
+    assert.equal(await articles().count(),6);
+    await page.reload();
+    await el("#group-title").filter({hasText:"SmartServe"}).waitFor();
+    await complete(6);
+    const second=await context.newPage();
+    await second.goto(base+"/#token="+ctl.token+"&page=groups");
+    await second.locator("#group-title").filter({hasText:"SmartServe"}).waitFor({timeout:7000});
+    assert.equal(await second.locator("#group-log [data-author]").count(),6);
+    await second.close();
+    await page.reload();await waitText("#group-title","SmartServe");await complete(6);
+    await group("Fast feedback","quick");
+    await send("@both Check how best to handle overlapping slots.");
+    await complete(3);
+    assert.deepEqual(await order(),["user/","codex/open","claude/respond"]);
+    assert.equal(sends.length,8);
+    for(const req of sends)assert.deepEqual(Object.keys(req).sort(),["id","text","version"]);
+    await click("#logout");
+    await el("#login").waitFor();
+    assert.equal(await articles().count(),0);
+    assert.deepEqual(errors,[]);
+    console.log("Offline Codex and Claude processes exchanged replies, follow-ups, independent answers and debate. Verified role changes, Stop, mid-run billing switch, usage limit, reload, deletion, sign-out and mobile.");
+  }catch(e){
+    if(shots)await page.screenshot({path:path.join(shots,"groups-debug.png")});
+    for(const s of ["#group-load-error","#group-reason","#group-form-error","#group-notice","#group-progress"]){
+      const v=await el(s).textContent({timeout:300}).catch(()=>"");
+      if(v)console.error(s,v.slice(0,190));
+    }
+    console.error("UI errors",errors,"sends",sends.length,"order",await order());
+    throw e;
+  }finally{await context.close();}
+}
+(async()=>{const browser=await chromium.launch({executablePath:process.env.LLMR_CHROME,headless:true,args:["--disable-background-networking"]});
+try{await run(browser);}finally{await browser.close();}})().catch(e=>{console.error(e.stack.replace(/#token=\S+/g,"[redacted]"));process.exitCode=1;});
